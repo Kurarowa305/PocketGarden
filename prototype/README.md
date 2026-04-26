@@ -1,57 +1,73 @@
-# Slumber Garden Prototype
+# Prototype APK Build
 
-`docs/service-overview.md` を元に作成したモバイル向けフロントエンドプロトタイプです。
+`prototype` の APK をローカルでビルドする手順です。
 
-## 実装範囲
-- フロントエンドのみ
-- バックエンド処理（睡眠評価・画像生成・保存）はすべてダミーデータ/擬似非同期
-- 3タブ構成
-  - `Home`: 箱庭表示、手動記録（おやすみ/おはよう）、スナップショット保存、ウィジェット反映表示
-  - `Log`: 週次/月次トレンド、データ取得方式切替、睡眠記録一覧
-  - `Library`: スナップショット一覧と詳細モーダル
+## 前提条件
 
-## 主要仕様との対応
-- 7日1サイクルの庭成長
-- Sランク週1回制御（2回目以降はA扱い）
-- スナップショット保存（画像ID/テーマ/経過日数/評価履歴）
-- OS連携想定（HealthKit / Health Connect）切替UI
-- ウィジェット更新状態の表示
+- Node.js 20 系
+- npm
+- JDK 17
+- Android SDK
+  - Android SDK Platform 36
+  - Android SDK Build-Tools 36.0.0
 
-## セットアップ
+## 1. Android SDK のパスを設定する
+
+`prototype/android/local.properties` に Android SDK のパスを書きます。
+
+```properties
+sdk.dir=/path/to/Android/Sdk
+```
+
+例:
+
+```properties
+sdk.dir=/home/yourname/android-sdk
+```
+
+## 2. 依存関係をインストールする
+
 ```bash
 cd prototype
-npm install
+npm ci
 ```
 
-## 実機での起動（開発）
+## 3. JDK 17 を使う
+
+`java -version` で JDK 17 になっていることを確認します。
+
 ```bash
-npm run start
+java -version
+export JAVA_HOME=/path/to/jdk-17
+export PATH="$JAVA_HOME/bin:$PATH"
 ```
-- Android: `a` キー
-- iOS: `i` キー（macOS + Xcode）
-- Expo Go でQR読み取りでも可
 
-## 型チェック
+Gradle は Java 17 必須です。Java 11 のままだと `Android Gradle plugin requires Java 17 to run.` で失敗します。
+
+## 4. APK をビルドする
+
 ```bash
-npm run typecheck
+cd prototype/android
+./gradlew assembleRelease
 ```
 
-## スマホ向けバイナリ生成
-`eas.json` を同梱済みです。
+## 5. 出力された APK を確認する
 
-### Android APK（配布テスト用）
+生成先:
+
+```text
+prototype/android/app/build/outputs/apk/release/app-release.apk
+```
+
+必要なら `dist` にコピーします。
+
 ```bash
-npm run build:android:preview
+cd prototype
+mkdir -p dist
+cp android/app/build/outputs/apk/release/app-release.apk dist/SlumberGarden-release.apk
 ```
 
-### iOS内部配布ビルド
-```bash
-npm run build:ios:preview
-```
+## 注意
 
-## ダミーデータ配置
-- `src/data/mockData.ts`
-  - 睡眠記録
-  - 箱庭状態
-  - スナップショット
-  - 擬似評価/擬似生成ロジック
+- `release` ビルドは現在 `prototype/android/app/build.gradle` で debug keystore 署名です。
+- 本番配布用ではなく、プロトタイプ確認用の APK として扱ってください。
