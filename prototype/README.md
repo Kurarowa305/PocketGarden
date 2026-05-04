@@ -51,6 +51,28 @@ cd prototype/android
 ./gradlew assembleRelease
 ```
 
+WSL / 低メモリ環境では、通常の `assembleRelease` はかなり重くなります。`newArchEnabled=true` と 4 ABI (`armeabi-v7a, arm64-v8a, x86, x86_64`) の組み合わせで React Native の C++ ビルドが並列に走るためです。
+
+その場合は、プロトタイプ確認用として arm64 向けの軽量ビルドを優先してください。
+
+```bash
+cd prototype
+npm run build:android:local:lowmem
+```
+
+このコマンドは次を行います。
+
+- `--no-daemon`: Gradle daemon の常駐を避ける
+- `-Dorg.gradle.workers.max=2`: 並列ワーカー数を抑える
+- `-PreactNativeArchitectures=arm64-v8a`: 物理端末向けの 1 ABI のみに絞る
+- `-PnewArchEnabled=false`: New Architecture の C++ codegen / native build を避ける
+
+補足:
+
+- この low-memory ビルドは arm64 Android 実機向けです。x86 / x86_64 エミュレータ用 APK にはなりません。
+- WSL 上で Ubuntu ごと落ちる場合は、まずこの low-memory ビルドを使ってください。
+- さらに安定性を優先するなら、ローカル release ビルドではなく `npm run build:android:preview` で EAS のリモートビルドを使うのが安全です。
+
 ## 5. 出力された APK を確認する
 
 生成先:
@@ -71,3 +93,4 @@ cp android/app/build/outputs/apk/release/app-release.apk dist/SlumberGarden-rele
 
 - `release` ビルドは現在 `prototype/android/app/build.gradle` で debug keystore 署名です。
 - 本番配布用ではなく、プロトタイプ確認用の APK として扱ってください。
+- `./gradlew clean assembleRelease` は New Architecture の codegen 参照で失敗することがあります。必要以上に `clean` を挟まず、ローカル確認では上記の low-memory ビルドを優先してください。

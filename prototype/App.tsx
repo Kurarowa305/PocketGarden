@@ -17,6 +17,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
+  AppState,
   Animated,
   Dimensions,
   Easing,
@@ -48,6 +49,8 @@ import {
   type Snapshot,
 } from './src/data/mockData';
 import { fonts, palette, rankColorMap } from './src/theme';
+import { loadPersistedWidgetState, persistWidgetState, widgetBridgeAvailable } from './src/widgetBridge';
+import { initialPersistedWidgetState, toPersistedSleepPhase, type PersistedWidgetState } from './src/widgetState';
 
 type RootTabParamList = {
   Home: undefined;
@@ -124,16 +127,10 @@ const rankStatusText = (rank: Rank): string => {
 
 const gardenDayLabel = (day: number) => `${day}日目`;
 
-const settingsSections: SettingsSection[] = [
+const buildSettingsSections = (): SettingsSection[] => [
   {
     title: '使い方',
     items: [
-      {
-        id: 'widget-guide',
-        title: 'ウィジェットの置き方説明',
-        description: 'ホーム画面やロック画面に睡眠ウィジェットを配置する手順を確認できます。',
-        icon: 'apps-outline',
-      },
       {
         id: 'health-sync',
         title: 'OS公式HealthKit / Health Connectとの連携',
@@ -375,10 +372,22 @@ const GardenCard = ({
   garden,
   sleepPhase,
   revealToken,
+  compact = false,
+  dayLabel,
+  showRevealFeedback = true,
+  onPressCard,
+  cardAccessibilityLabel,
+  floatingAction,
 }: {
   garden: GardenState;
   sleepPhase: SleepPhase;
   revealToken: number;
+  compact?: boolean;
+  dayLabel?: string;
+  showRevealFeedback?: boolean;
+  onPressCard?: () => void;
+  cardAccessibilityLabel?: string;
+  floatingAction?: React.ReactNode;
 }) => {
   const blackoutOpacity = useRef(new Animated.Value(0)).current;
   const growthPulse = useRef(new Animated.Value(0)).current;
@@ -511,68 +520,104 @@ const GardenCard = ({
   });
 
   return (
-    <View style={styles.gardenCard}>
+    <View style={[styles.gardenCard, compact && styles.gardenCardCompact]}>
       <Animated.View style={{ transform: [{ scale: revealScale }] }}>
-        <ImageBackground source={getGardenImage(garden.day)} style={styles.gardenImage} imageStyle={styles.gardenImageInner}>
-          <Animated.View
-            pointerEvents="none"
-            style={[
-              styles.gardenRevealGlow,
-              {
-                opacity: revealGlow,
-                transform: [{ scale: revealGlowScale }],
-              },
-            ]}
-          />
+        <ImageBackground
+          source={getGardenImage(garden.day)}
+          style={[styles.gardenImage, compact && styles.gardenImageCompact]}
+          imageStyle={styles.gardenImageInner}
+        >
+          {onPressCard ? (
+            <Pressable
+              accessibilityLabel={cardAccessibilityLabel}
+              accessibilityRole="button"
+              onPress={onPressCard}
+              style={StyleSheet.absoluteFill}
+            />
+          ) : null}
 
-          <Animated.View
-            pointerEvents="none"
-            style={[
-              styles.gardenRevealBadge,
-              {
-                opacity: revealBadgeOpacity,
-                transform: [{ translateY: revealBadgeTranslate }],
-              },
-            ]}
-          >
-            <Ionicons name="sparkles" size={15} color={palette.bgStart} />
-            <Text style={styles.gardenRevealBadgeText}>庭が育ちました</Text>
-          </Animated.View>
+          {showRevealFeedback ? (
+            <Animated.View
+              pointerEvents="none"
+              style={[
+                styles.gardenRevealGlow,
+                {
+                  opacity: revealGlow,
+                  transform: [{ scale: revealGlowScale }],
+                },
+              ]}
+            />
+          ) : null}
 
-          <View style={styles.gardenTopRow}>
-            <View style={styles.glassPill}>
-              <Text style={styles.glassPillText}>{gardenDayLabel(garden.day)}</Text>
+          {showRevealFeedback ? (
+            <Animated.View
+              pointerEvents="none"
+              style={[
+                styles.gardenRevealBadge,
+                {
+                  opacity: revealBadgeOpacity,
+                  transform: [{ translateY: revealBadgeTranslate }],
+                },
+              ]}
+            >
+              <Ionicons name="sparkles" size={15} color={palette.bgStart} />
+              <Text style={styles.gardenRevealBadgeText}>庭が育ちました</Text>
+            </Animated.View>
+          ) : null}
+
+          <View style={[styles.gardenTopRow, compact && styles.gardenTopRowCompact]} pointerEvents="box-none">
+            <View style={[styles.glassPill, compact && styles.glassPillCompact]} pointerEvents="none">
+              <Text style={[styles.glassPillText, compact && styles.glassPillTextCompact]}>{dayLabel ?? gardenDayLabel(garden.day)}</Text>
             </View>
+            {floatingAction ? <View style={styles.gardenTopActionSlot}>{floatingAction}</View> : null}
           </View>
 
-          <View style={styles.gardenOverlay}>
-            <View style={styles.sequenceRow}>
+          <View style={[styles.gardenOverlay, compact && styles.gardenOverlayCompact]} pointerEvents="none">
+            <View style={[styles.sequenceRow, compact && styles.sequenceRowCompact]}>
               {cycleRanks.map((_, index) => {
                 const active = index < garden.day;
 
-                return <View key={`segment-${index}`} style={[styles.sequenceChip, active ? styles.sequenceChipActive : styles.sequenceChipIdle]} />;
+                return (
+                  <View
+                    key={`segment-${index}`}
+                    style={[
+                      styles.sequenceChip,
+                      compact && styles.sequenceChipCompact,
+                      active ? styles.sequenceChipActive : styles.sequenceChipIdle,
+                    ]}
+                  />
+                );
               })}
             </View>
           </View>
 
           <Animated.View pointerEvents="none" style={[styles.gardenSleepOverlay, { opacity: blackoutOpacity }]}>
             {sleepPhase === 'sleeping' ? (
-              <View style={styles.growthCore}>
+              <View style={[styles.growthCore, compact && styles.growthCoreCompact]}>
                 <Animated.View
                   style={[
                     styles.growthHalo,
+                    compact && styles.growthHaloCompact,
                     {
                       opacity: growthHaloOpacity,
                       transform: [{ scale: growthHaloScale }],
                     },
                   ]}
                 />
-                <Text style={styles.growthLabel}>成長中</Text>
-                <Text style={styles.growthDescription}>朝になるまで、庭が静かに育っています。</Text>
-                <View style={styles.growthDotsRow}>
-                  <Animated.View style={[styles.growthDot, { opacity: dotOneOpacity, transform: [{ translateY: growthDotLift }] }]} />
-                  <Animated.View style={[styles.growthDot, { opacity: dotTwoOpacity, transform: [{ translateY: growthDotLift }] }]} />
-                  <Animated.View style={[styles.growthDot, { opacity: dotThreeOpacity, transform: [{ translateY: growthDotLift }] }]} />
+                <Text style={[styles.growthLabel, compact && styles.growthLabelCompact]}>成長中</Text>
+                <Text style={[styles.growthDescription, compact && styles.growthDescriptionCompact]}>
+                  朝になるまで、庭が静かに育っています。
+                </Text>
+                <View style={[styles.growthDotsRow, compact && styles.growthDotsRowCompact]}>
+                  <Animated.View
+                    style={[styles.growthDot, compact && styles.growthDotCompact, { opacity: dotOneOpacity, transform: [{ translateY: growthDotLift }] }]}
+                  />
+                  <Animated.View
+                    style={[styles.growthDot, compact && styles.growthDotCompact, { opacity: dotTwoOpacity, transform: [{ translateY: growthDotLift }] }]}
+                  />
+                  <Animated.View
+                    style={[styles.growthDot, compact && styles.growthDotCompact, { opacity: dotThreeOpacity, transform: [{ translateY: growthDotLift }] }]}
+                  />
                 </View>
               </View>
             ) : null}
@@ -580,6 +625,40 @@ const GardenCard = ({
         </ImageBackground>
       </Animated.View>
     </View>
+  );
+};
+
+const WidgetActionButton = ({
+  sleepPhase,
+  disabled,
+  onSleepPress,
+  onWakePress,
+}: {
+  sleepPhase: SleepPhase;
+  disabled: boolean;
+  onSleepPress: () => void;
+  onWakePress: () => void;
+}) => {
+  const isWakeAction = sleepPhase === 'sleeping';
+  const icon: keyof typeof Ionicons.glyphMap = isWakeAction ? 'sunny' : 'moon';
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      disabled={disabled}
+      onPress={isWakeAction ? onWakePress : onSleepPress}
+      style={({ pressed }) => [
+        styles.widgetActionButton,
+        isWakeAction ? styles.widgetActionButtonPrimary : styles.widgetActionButtonSecondary,
+        disabled && styles.actionButtonDisabled,
+        pressed && !disabled && styles.actionButtonPressed,
+      ]}
+    >
+      <Ionicons name={icon} size={14} color={isWakeAction ? palette.bgStart : palette.text} />
+      <Text style={isWakeAction ? styles.widgetActionPrimaryText : styles.widgetActionSecondaryText}>
+        {isWakeAction ? 'おはよう' : 'おやすみ'}
+      </Text>
+    </Pressable>
   );
 };
 
@@ -766,24 +845,52 @@ const ManualRecord = ({
   </View>
 );
 
-const SettingsRow = ({ item, isLast }: { item: SettingsItem; isLast: boolean }) => (
-  <View style={[styles.settingsRow, !isLast && styles.settingsRowBorder]}>
-    <View style={styles.settingsIconWrap}>
-      <Ionicons name={item.icon} size={18} color={palette.text} />
-    </View>
+const SettingsRow = ({
+  item,
+  isLast,
+  onPress,
+}: {
+  item: SettingsItem;
+  isLast: boolean;
+  onPress?: () => void;
+}) => {
+  const rowContent = (
+    <>
+      <View style={styles.settingsIconWrap}>
+        <Ionicons name={item.icon} size={18} color={palette.text} />
+      </View>
 
-    <View style={styles.settingsBody}>
-      <Text style={styles.settingsTitle}>{item.title}</Text>
-      {item.description ? <Text style={styles.settingsDescription}>{item.description}</Text> : null}
-    </View>
+      <View style={styles.settingsBody}>
+        <Text style={styles.settingsTitle}>{item.title}</Text>
+        {item.description ? <Text style={styles.settingsDescription}>{item.description}</Text> : null}
+      </View>
 
-    {item.value ? (
-      <Text style={styles.settingsValue}>{item.value}</Text>
-    ) : (
-      <Ionicons name="chevron-forward" size={18} color={palette.textMuted} />
-    )}
-  </View>
-);
+      {item.value ? (
+        <Text style={styles.settingsValue}>{item.value}</Text>
+      ) : (
+        <Ionicons name="chevron-forward" size={18} color={palette.textMuted} />
+      )}
+    </>
+  );
+
+  if (!onPress) {
+    return <View style={[styles.settingsRow, !isLast && styles.settingsRowBorder]}>{rowContent}</View>;
+  }
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.settingsRow,
+        !isLast && styles.settingsRowBorder,
+        pressed && styles.settingsRowPressed,
+      ]}
+    >
+      {rowContent}
+    </Pressable>
+  );
+};
 
 const GuideRow = ({ item, isLast }: { item: GuideItem; isLast: boolean }) => (
   <View style={[styles.guideRow, !isLast && styles.guideRowBorder]}>
@@ -798,26 +905,46 @@ const GuideRow = ({ item, isLast }: { item: GuideItem; isLast: boolean }) => (
   </View>
 );
 
-const SettingsScreen = ({ onClose }: { onClose: () => void }) => (
-  <ScreenShell
-    title="設定"
-    headerRight={<HeaderIconButton icon="close" onPress={onClose} accessibilityLabel="設定を閉じる" />}
-    contentPaddingBottom={36}
-  >
-    {settingsSections.map((section, index) => (
-      <AnimatedEntry key={section.title} delay={70 + index * 70}>
-        <View style={styles.settingsSection}>
-          <Text style={styles.settingsSectionLabel}>{section.title}</Text>
-          <View style={styles.card}>
-            {section.items.map((item, itemIndex) => (
-              <SettingsRow key={item.id} item={item} isLast={itemIndex === section.items.length - 1} />
-            ))}
+const SettingsScreen = ({
+  onClose,
+  onOpenAutoInput,
+}: {
+  onClose: () => void;
+  onOpenAutoInput: () => void;
+}) => {
+  const settingsSections = buildSettingsSections();
+
+  const getItemPressHandler = (itemId: string) => {
+    if (itemId === 'health-sync') return onOpenAutoInput;
+    return undefined;
+  };
+
+  return (
+    <ScreenShell
+      title="設定"
+      headerRight={<HeaderIconButton icon="close" onPress={onClose} accessibilityLabel="設定を閉じる" />}
+      contentPaddingBottom={36}
+    >
+      {settingsSections.map((section, index) => (
+        <AnimatedEntry key={section.title} delay={70 + index * 70}>
+          <View style={styles.settingsSection}>
+            <Text style={styles.settingsSectionLabel}>{section.title}</Text>
+            <View style={styles.card}>
+              {section.items.map((item, itemIndex) => (
+                <SettingsRow
+                  key={item.id}
+                  item={item}
+                  isLast={itemIndex === section.items.length - 1}
+                  onPress={getItemPressHandler(item.id)}
+                />
+              ))}
+            </View>
           </View>
-        </View>
-      </AnimatedEntry>
-    ))}
-  </ScreenShell>
-);
+        </AnimatedEntry>
+      ))}
+    </ScreenShell>
+  );
+};
 
 const AutoInputScreen = ({
   onClose,
@@ -1586,9 +1713,91 @@ export default function App() {
   const [completionSnapshot, setCompletionSnapshot] = useState<Snapshot | null>(null);
   const [absorbSnapshot, setAbsorbSnapshot] = useState<Snapshot | null>(null);
   const [launchPhase, setLaunchPhase] = useState<LaunchPhase>('animation');
+  const lastPersistedWidgetStateRef = useRef<PersistedWidgetState | null>(null);
 
   const weekly = useMemo(() => buildWeeklyTrend(records), [records]);
   const monthly = useMemo(() => buildMonthlyTrend(records), [records]);
+
+  const persistHomeWidgetState = ({
+    nextGarden = garden,
+    nextRecords = records,
+    nextSleepPhase = sleepPhase,
+    nextStatus = status,
+    nextInputMode = inputMode,
+  }: {
+    nextGarden?: GardenState;
+    nextRecords?: SleepRecord[];
+    nextSleepPhase?: SleepPhase;
+    nextStatus?: string;
+    nextInputMode?: InputMode;
+  }) => {
+    if (!widgetBridgeAvailable) return;
+
+    const nextState: PersistedWidgetState = {
+      garden: nextGarden,
+      records: nextRecords,
+      sleepPhase: toPersistedSleepPhase(nextSleepPhase),
+      status: nextStatus,
+      inputMode: nextInputMode,
+    };
+
+    lastPersistedWidgetStateRef.current = nextState;
+    void persistWidgetState(nextState);
+  };
+
+  useEffect(() => {
+    if (!widgetBridgeAvailable) return;
+
+    let active = true;
+
+    const applyPersistedState = (persistedState: PersistedWidgetState) => {
+      const previousState = lastPersistedWidgetStateRef.current;
+      const shouldReveal =
+        previousState?.sleepPhase === 'sleeping' &&
+        persistedState.sleepPhase === 'awake' &&
+        persistedState.garden.day !== previousState.garden.day;
+
+      lastPersistedWidgetStateRef.current = persistedState;
+      setGarden(persistedState.garden);
+      setRecords(persistedState.records);
+      setSleepPhase(persistedState.sleepPhase);
+      setStatus(persistedState.status);
+      setInputMode(persistedState.inputMode);
+
+      if (shouldReveal) {
+        setRevealToken((prev) => prev + 1);
+      }
+    };
+
+    const syncPersistedState = async (initializeIfMissing: boolean) => {
+      const persistedState = await loadPersistedWidgetState();
+      if (!active) return;
+
+      if (persistedState) {
+        applyPersistedState(persistedState);
+        return;
+      }
+
+      if (initializeIfMissing) {
+        const seedState = initialPersistedWidgetState;
+        lastPersistedWidgetStateRef.current = seedState;
+        void persistWidgetState(seedState);
+      }
+    };
+
+    void syncPersistedState(true);
+
+    const subscription = AppState.addEventListener('change', (nextState) => {
+      if (nextState === 'active') {
+        void syncPersistedState(false);
+      }
+    });
+
+    return () => {
+      active = false;
+      subscription.remove();
+    };
+  }, []);
 
   useEffect(() => {
     if (sleepPhase !== 'revealing') return;
@@ -1610,9 +1819,17 @@ export default function App() {
       return;
     }
 
+    const nextGarden: GardenState = { ...garden, generationState: 'generating' };
+    const nextStatus = 'おやすみなさい。庭が暗がりのなかで育ち始めました。';
+
     setSleepPhase('sleeping');
-    setGarden((prev) => ({ ...prev, generationState: 'generating' }));
-    setStatus('おやすみなさい。庭が暗がりのなかで育ち始めました。');
+    setGarden(nextGarden);
+    setStatus(nextStatus);
+    persistHomeWidgetState({
+      nextGarden,
+      nextSleepPhase: 'sleeping',
+      nextStatus,
+    });
   };
 
   const handleWakePress = async () => {
@@ -1647,6 +1864,13 @@ export default function App() {
     }
 
     setIsGenerating(false);
+
+    persistHomeWidgetState({
+      nextGarden,
+      nextRecords: [nextRecord, ...records],
+      nextSleepPhase: 'awake',
+      nextStatus: snapshot ? '庭が完成しました。ライブラリに保存して次の庭を始めましょう。' : rankStatusText(nextRecord.rank),
+    });
   };
 
   const handleAutoInputConnect = () => {
@@ -1654,6 +1878,11 @@ export default function App() {
     setAutoInputVisible(false);
     setSleepPhase('awake');
     setStatus('自動入力中です。次回の起床後に睡眠データを反映します。');
+    persistHomeWidgetState({
+      nextInputMode: 'auto',
+      nextSleepPhase: 'awake',
+      nextStatus: '自動入力中です。次回の起床後に睡眠データを反映します。',
+    });
   };
 
   const handleLaunchAnimationComplete = () => {
@@ -1663,6 +1892,10 @@ export default function App() {
   const handleSwitchToManualInput = () => {
     setInputMode('manual');
     setStatus('手動入力に切り替えました。');
+    persistHomeWidgetState({
+      nextInputMode: 'manual',
+      nextStatus: '手動入力に切り替えました。',
+    });
   };
 
   const handleSaveSnapshot = () => {
@@ -1682,6 +1915,11 @@ export default function App() {
     setGarden(initialGarden);
     setSleepPhase('awake');
     setStatus('ライブラリに保存しました。新しい庭を0日目から始めます。');
+    persistHomeWidgetState({
+      nextGarden: initialGarden,
+      nextSleepPhase: 'awake',
+      nextStatus: 'ライブラリに保存しました。新しい庭を0日目から始めます。',
+    });
   };
 
   if (!groteskLoaded || !notoLoaded) {
@@ -1707,7 +1945,11 @@ export default function App() {
             tabBarLabelStyle: styles.tabBarLabel,
             tabBarIcon: ({ color, size }) => {
               const iconName: keyof typeof Ionicons.glyphMap =
-                route.name === 'Home' ? 'leaf-outline' : route.name === 'Log' ? 'bar-chart-outline' : 'albums-outline';
+                route.name === 'Home'
+                  ? 'leaf-outline'
+                  : route.name === 'Log'
+                    ? 'bar-chart-outline'
+                    : 'albums-outline';
 
               return <Ionicons name={iconName} size={size} color={color} />;
             },
@@ -1741,7 +1983,10 @@ export default function App() {
         </Tab.Navigator>
 
         <Modal animationType="slide" visible={settingsVisible} onRequestClose={() => setSettingsVisible(false)}>
-          <SettingsScreen onClose={() => setSettingsVisible(false)} />
+          <SettingsScreen
+            onClose={() => setSettingsVisible(false)}
+            onOpenAutoInput={() => setAutoInputVisible(true)}
+          />
         </Modal>
 
         <Modal animationType="slide" visible={autoInputVisible} onRequestClose={() => setAutoInputVisible(false)}>
@@ -1839,10 +2084,16 @@ const styles = StyleSheet.create({
     borderColor: palette.borderStrong,
     backgroundColor: palette.card,
   },
+  gardenCardCompact: {
+    borderRadius: 24,
+  },
   gardenImage: {
     minHeight: 430,
     position: 'relative',
     justifyContent: 'space-between',
+  },
+  gardenImageCompact: {
+    minHeight: 220,
   },
   gardenImageInner: {
     resizeMode: 'cover',
@@ -1873,6 +2124,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     padding: 16,
+    zIndex: 4,
+  },
+  gardenTopRowCompact: {
+    paddingHorizontal: 14,
+    paddingTop: 14,
+    paddingBottom: 10,
+  },
+  gardenTopActionSlot: {
+    alignItems: 'flex-end',
   },
   glassPill: {
     paddingHorizontal: 12,
@@ -1882,25 +2142,42 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.16)',
   },
+  glassPillCompact: {
+    paddingHorizontal: 11,
+    paddingVertical: 6,
+  },
   glassPillText: {
     color: palette.text,
     fontSize: 12,
     fontFamily: fonts.heading,
   },
+  glassPillTextCompact: {
+    fontSize: 11,
+  },
   gardenOverlay: {
     backgroundColor: palette.overlay,
     padding: 16,
+    zIndex: 2,
+  },
+  gardenOverlayCompact: {
+    paddingHorizontal: 14,
+    paddingVertical: 12,
   },
   gardenSleepOverlay: {
     ...StyleSheet.absoluteFillObject,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: 'rgba(0,0,0,0.82)',
+    zIndex: 3,
   },
   growthCore: {
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
+  },
+  growthCoreCompact: {
+    gap: 6,
+    paddingHorizontal: 24,
   },
   growthHalo: {
     position: 'absolute',
@@ -1909,10 +2186,18 @@ const styles = StyleSheet.create({
     borderRadius: 75,
     backgroundColor: 'rgba(255,255,255,0.18)',
   },
+  growthHaloCompact: {
+    width: 112,
+    height: 112,
+    borderRadius: 56,
+  },
   growthLabel: {
     color: palette.text,
     fontSize: 26,
     fontFamily: fonts.headingBold,
+  },
+  growthLabelCompact: {
+    fontSize: 20,
   },
   growthDescription: {
     color: 'rgba(245,247,244,0.78)',
@@ -1921,10 +2206,18 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontFamily: fonts.body,
   },
+  growthDescriptionCompact: {
+    fontSize: 11,
+    lineHeight: 17,
+  },
   growthDotsRow: {
     flexDirection: 'row',
     gap: 10,
     marginTop: 4,
+  },
+  growthDotsRowCompact: {
+    gap: 8,
+    marginTop: 2,
   },
   growthDot: {
     width: 9,
@@ -1932,14 +2225,24 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     backgroundColor: palette.text,
   },
+  growthDotCompact: {
+    width: 7,
+    height: 7,
+  },
   sequenceRow: {
     flexDirection: 'row',
     gap: 6,
+  },
+  sequenceRowCompact: {
+    gap: 5,
   },
   sequenceChip: {
     flex: 1,
     borderRadius: 999,
     minHeight: 8,
+  },
+  sequenceChipCompact: {
+    minHeight: 6,
   },
   sequenceChipActive: {
     backgroundColor: palette.progressFill,
@@ -1958,6 +2261,33 @@ const styles = StyleSheet.create({
     position: 'absolute',
     right: 18,
     bottom: 102,
+  },
+  widgetActionButton: {
+    minHeight: 36,
+    paddingHorizontal: 12,
+    borderRadius: 999,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+  },
+  widgetActionButtonPrimary: {
+    backgroundColor: palette.text,
+  },
+  widgetActionButtonSecondary: {
+    backgroundColor: 'rgba(15,17,16,0.86)',
+    borderWidth: 1,
+    borderColor: palette.borderStrong,
+  },
+  widgetActionPrimaryText: {
+    color: palette.bgStart,
+    fontSize: 12,
+    fontFamily: fonts.bodyBold,
+  },
+  widgetActionSecondaryText: {
+    color: palette.text,
+    fontSize: 12,
+    fontFamily: fonts.bodyBold,
   },
   actionRow: {
     flexDirection: 'row',
@@ -2109,6 +2439,21 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: fonts.bodyBold,
   },
+  secondaryButton: {
+    minHeight: 44,
+    paddingHorizontal: 16,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: palette.borderStrong,
+    backgroundColor: 'rgba(255,255,255,0.04)',
+  },
+  secondaryButtonText: {
+    color: palette.text,
+    fontSize: 13,
+    fontFamily: fonts.bodyBold,
+  },
   inlineNote: {
     flexDirection: 'row',
     gap: 10,
@@ -2140,6 +2485,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
     paddingVertical: 14,
+  },
+  settingsRowPressed: {
+    backgroundColor: 'rgba(255,255,255,0.03)',
   },
   settingsRowBorder: {
     borderBottomWidth: 1,

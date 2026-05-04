@@ -125,7 +125,7 @@
   "effectiveEvaluations": {
     "1": "A",
     "2": "S",
-    "3": "A"
+    "3": "AA"
   },
   "sUsed": true,
   "status": "active",
@@ -141,7 +141,7 @@
 | `evaluationRank`          | 睡眠データから算出された本来の評価 |
 | `effectiveEvaluationRank` | 庭の成長・画像生成に実際に使う評価 |
 
-Sランクは1サイクルに1回のみ有効なため、2回目以降のSは内部的にAとして扱う。
+Sランクは1サイクルに1回のみ有効なため、2回目以降のSは内部的にAAとして扱う。
 
 ---
 
