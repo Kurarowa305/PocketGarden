@@ -3,6 +3,32 @@ function finiteNumber(value, fallback = 0) {
   return Number.isFinite(number) ? number : fallback;
 }
 
+export const MASK_UPWARD_EXTENSION = 3;
+
+export function upwardExtendedMaskEllipse(centerX, centerY, maskWidth, maskHeight, { upwardExtension = MASK_UPWARD_EXTENSION } = {}) {
+  const x = finiteNumber(centerX, 0);
+  const y = finiteNumber(centerY, 0);
+  const radiusX = Math.max(0, finiteNumber(maskWidth, 0) / 2);
+  const baseRadiusY = Math.max(0, finiteNumber(maskHeight, 0) / 2);
+  const upwardRadiusY = baseRadiusY * Math.max(1, finiteNumber(upwardExtension, MASK_UPWARD_EXTENSION));
+  const downwardRadiusY = baseRadiusY;
+  const radiusY = (upwardRadiusY + downwardRadiusY) / 2;
+  const ellipseCenterY = y - (upwardRadiusY - downwardRadiusY) / 2;
+
+  return {
+    centerX: x,
+    centerY: ellipseCenterY,
+    radiusX,
+    radiusY,
+    left: x - radiusX,
+    right: x + radiusX,
+    top: ellipseCenterY - radiusY,
+    bottom: ellipseCenterY + radiusY,
+    upwardRadiusY,
+    downwardRadiusY,
+  };
+}
+
 function maskPixelEnabled(data, pixelIndex, threshold) {
   const rgbaIndex = pixelIndex * 4;
   if (rgbaIndex + 3 < data.length) {

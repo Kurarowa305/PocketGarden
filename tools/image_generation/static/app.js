@@ -1,4 +1,4 @@
-import { candidateFootprintPathOverlap } from "./placement.mjs";
+import { candidateFootprintPathOverlap, upwardExtendedMaskEllipse } from "./placement.mjs";
 
 const INPAINTING_TARGET = 7;
 const INITIAL_SECTION = "初期状態生成プロンプト";
@@ -634,7 +634,7 @@ function renderDayStrip() {
     button.className = "day-pill";
     button.textContent = `D${record.day} ${record.rank}`;
     button.classList.toggle("active", Number(record.day) === Number(state.selectedDay));
-    button.classList.toggle("done", record.status === "generated" || record.status === "saved");
+    button.classList.toggle("done", isGeneratedDayRecord(record));
     button.addEventListener("click", () => selectDay(record.day, { apply: true }));
     els.dayStrip.appendChild(button);
   }
@@ -648,7 +648,7 @@ function renderCycleProgress() {
     item.type = "button";
     item.className = "cycle-day";
     item.classList.toggle("active", Number(record.day) === Number(state.selectedDay));
-    item.classList.toggle("done", record.status === "generated" || record.status === "saved");
+    item.classList.toggle("done", isGeneratedDayRecord(record));
     item.innerHTML = `<strong>D${record.day}</strong>`;
     item.addEventListener("click", () => {
       selectDay(record.day, { apply: true });
@@ -724,16 +724,12 @@ function isGeneratedRun(run) {
   return Boolean(run?.images?.[0] && run?.section && !["マスク生成", "配置・マスク生成"].includes(run.section));
 }
 
-function isInpaintingRun(run) {
-  if (!isGeneratedRun(run)) return false;
-  const mode = run?.metadata?.server_values?.mode;
-  if (mode) return mode === "inpainting";
-  return !isInitialSection(run?.section || "");
+function isGeneratedDayRecord(record) {
+  return record?.status === "generated";
 }
 
 function getInpaintingRunCount() {
-  const completedDays = state.dayPlan.filter((record) => record.status === "generated" || record.status === "saved").length;
-  return completedDays || state.runs.filter(isInpaintingRun).length;
+  return state.dayPlan.filter(isGeneratedDayRecord).length;
 }
 
 function latestGeneratedRun() {
@@ -749,7 +745,7 @@ function currentStepInfo() {
   if (!state.layoutData) return { stepId: "step2", stepLabel: "OpenCV解析", inpaintingIndex: completed + 1 };
   if (!currentRank() || !selectedObject()) return { stepId: "step3", stepLabel: "生成条件設定", inpaintingIndex: completed + 1 };
   if (!state.placementData || !state.maskImage) return { stepId: "step4", stepLabel: "配置・マスク生成", inpaintingIndex: completed + 1 };
-  if (!state.latestGeneratedRun && record?.status !== "generated" && record?.status !== "saved") {
+  if (!state.latestGeneratedRun && !isGeneratedDayRecord(record)) {
     return { stepId: "step5", stepLabel: "AI inpainting", inpaintingIndex: completed + 1 };
   }
   return { stepId: "step5", stepLabel: "AI inpainting", inpaintingIndex: completed };
@@ -1107,13 +1103,14 @@ function renderRegionDiagram(svg, values) {
   const visualY = Math.max(1, Number(values.visualRadiusY || 1));
   const footprintX = Math.max(1, Number(values.footprintRadiusX || 1));
   const footprintY = Math.max(1, Number(values.footprintRadiusY || 1));
-  const maxX = Math.max(maskW / 2, visualX, footprintX);
-  const maxY = Math.max(maskH / 2, visualY, footprintY);
+  const mask = upwardExtendedMaskEllipse(0, 0, maskW, maskH);
+  const maxX = Math.max(Math.abs(mask.left), Math.abs(mask.right), visualX, footprintX);
+  const maxY = Math.max(Math.abs(mask.top), Math.abs(mask.bottom), visualY, footprintY);
   const scale = Math.min(118 / maxX, 62 / maxY);
   const cx = 160;
   const cy = 88;
   svg.innerHTML = `
-    <ellipse cx="${cx}" cy="${cy}" rx="${(maskW / 2) * scale}" ry="${(maskH / 2) * scale}" class="svg-mask"></ellipse>
+    <ellipse cx="${cx + mask.centerX * scale}" cy="${cy + mask.centerY * scale}" rx="${mask.radiusX * scale}" ry="${mask.radiusY * scale}" class="svg-mask"></ellipse>
     <ellipse cx="${cx}" cy="${cy}" rx="${visualX * scale}" ry="${visualY * scale}" class="svg-visual"></ellipse>
     <ellipse cx="${cx}" cy="${cy}" rx="${footprintX * scale}" ry="${footprintY * scale}" class="svg-footprint"></ellipse>
     <line x1="${cx}" y1="20" x2="${cx}" y2="156" class="svg-crosshair"></line>
@@ -1140,12 +1137,13 @@ function renderConditionGardenDiagram(svg, values) {
   const visualY = Math.max(1, Number(values.visualRadiusY || 1));
   const footprintX = Math.max(1, Number(values.footprintRadiusX || 1));
   const footprintY = Math.max(1, Number(values.footprintRadiusY || 1));
+  const mask = upwardExtendedMaskEllipse(0, 0, maskW, maskH);
 
   svg.innerHTML = `
     <rect x="${gardenLeft}" y="${gardenTop}" width="${gardenSize}" height="${gardenSize}" rx="4" class="svg-foundation-flat"></rect>
     <line x1="${gardenLeft}" y1="${cy}" x2="${gardenLeft + gardenSize}" y2="${cy}" class="svg-grid-line"></line>
     <line x1="${cx}" y1="${gardenTop}" x2="${cx}" y2="${gardenTop + gardenSize}" class="svg-grid-line"></line>
-    <ellipse cx="${cx}" cy="${cy}" rx="${(maskW / 2) * radiusScaleX}" ry="${(maskH / 2) * radiusScaleY}" class="svg-mask"></ellipse>
+    <ellipse cx="${cx + mask.centerX * radiusScaleX}" cy="${cy + mask.centerY * radiusScaleY}" rx="${mask.radiusX * radiusScaleX}" ry="${mask.radiusY * radiusScaleY}" class="svg-mask"></ellipse>
     <ellipse cx="${cx}" cy="${cy}" rx="${visualX * radiusScaleX}" ry="${visualY * radiusScaleY}" class="svg-visual"></ellipse>
     <ellipse cx="${cx}" cy="${cy}" rx="${footprintX * radiusScaleX}" ry="${footprintY * radiusScaleY}" class="svg-footprint"></ellipse>
     <circle cx="${cx}" cy="${cy}" r="5" class="svg-current-point"></circle>
@@ -1179,6 +1177,7 @@ function renderConditionImageDiagram(svg, values) {
   const visualY = Math.max(1, Number(values.visualRadiusY || 1));
   const footprintX = Math.max(1, Number(values.footprintRadiusX || 1));
   const footprintY = Math.max(1, Number(values.footprintRadiusY || 1));
+  const mask = upwardExtendedMaskEllipse(0, 0, maskW, maskH);
   const layoutPolygon = state.layoutData?.foundationTopPolygon || null;
   const polygonPoints = layoutPolygon
     ? ["top", "right", "bottom", "left"]
@@ -1194,7 +1193,7 @@ function renderConditionImageDiagram(svg, values) {
   svg.innerHTML = `
     <rect x="${imageLeft}" y="${imageTop}" width="${imageBoxW}" height="${imageBoxH}" rx="6" class="svg-image-frame"></rect>
     ${polygonPoints ? `<polygon points="${polygonPoints}" class="svg-foundation-iso muted-fill"></polygon>` : ""}
-    <ellipse cx="${cx}" cy="${cy}" rx="${(maskW / imageWidth) * imageBoxW * 0.5}" ry="${(maskH / imageHeight) * imageBoxH * 0.5}" class="svg-mask"></ellipse>
+    <ellipse cx="${cx + (mask.centerX / imageWidth) * imageBoxW}" cy="${cy + (mask.centerY / imageHeight) * imageBoxH}" rx="${(mask.radiusX / imageWidth) * imageBoxW}" ry="${(mask.radiusY / imageHeight) * imageBoxH}" class="svg-mask"></ellipse>
     <ellipse cx="${cx}" cy="${cy}" rx="${(visualX / imageWidth) * imageBoxW}" ry="${(visualY / imageHeight) * imageBoxH}" class="svg-visual"></ellipse>
     <ellipse cx="${cx}" cy="${cy}" rx="${(footprintX / imageWidth) * imageBoxW}" ry="${(footprintY / imageHeight) * imageBoxH}" class="svg-footprint"></ellipse>
     <circle cx="${cx}" cy="${cy}" r="5" class="svg-current-point"></circle>
@@ -1324,10 +1323,11 @@ function renderDiagrams(values) {
     : "";
   const markerX = imageLeft + (imageX / imageWidth) * imageBoxW;
   const markerY = imageTop + (imageY / imageHeight) * imageBoxH;
-  const maskX = imageLeft + (maskCenterX / imageWidth) * imageBoxW;
-  const maskY = imageTop + (maskCenterY / imageHeight) * imageBoxH;
-  const maskRx = Math.max(3, (Number(values.maskWidth || 1) / imageWidth) * imageBoxW * 0.5);
-  const maskRy = Math.max(3, (Number(values.maskHeight || 1) / imageHeight) * imageBoxH * 0.5);
+  const mask = upwardExtendedMaskEllipse(maskCenterX, maskCenterY, Number(values.maskWidth || 1), Number(values.maskHeight || 1));
+  const maskX = imageLeft + (mask.centerX / imageWidth) * imageBoxW;
+  const maskY = imageTop + (mask.centerY / imageHeight) * imageBoxH;
+  const maskRx = Math.max(3, (mask.radiusX / imageWidth) * imageBoxW);
+  const maskRy = Math.max(3, (mask.radiusY / imageHeight) * imageBoxH);
   const imageEntryPoint = (entry) => {
     if (Number.isFinite(entry.imageX) && Number.isFinite(entry.imageY)) {
       return { x: entry.imageX, y: entry.imageY };
@@ -1412,7 +1412,7 @@ function stepDoneMap() {
       generationConditionsReady &&
       (generationConditionsConfirmed || Boolean(state.placementData) || record?.status === "generated" || record?.status === "saved"),
     step4: Boolean(state.placementData && state.maskImage),
-    step5: Boolean(record?.status === "generated" || record?.status === "saved"),
+    step5: isGeneratedDayRecord(record),
   };
 }
 
@@ -1896,12 +1896,14 @@ async function createMaskFromControls({ save = true } = {}) {
   ctx.fillRect(0, 0, width, height);
   ctx.fillStyle = "#fff";
   ctx.beginPath();
-  ctx.ellipse(centerX, centerY, maskWidth / 2, maskHeight / 2, 0, 0, Math.PI * 2);
+  const mask = upwardExtendedMaskEllipse(centerX, centerY, maskWidth, maskHeight);
+  ctx.ellipse(mask.centerX, mask.centerY, mask.radiusX, mask.radiusY, 0, 0, Math.PI * 2);
   ctx.fill();
   if (isPairSection() && state.placementData?.pairPlacements?.[1]) {
     const second = state.placementData.pairPlacements[1];
+    const secondMask = upwardExtendedMaskEllipse(second.imageCenterX, second.imageCenterY, maskWidth, maskHeight);
     ctx.beginPath();
-    ctx.ellipse(second.imageCenterX, second.imageCenterY, maskWidth / 2, maskHeight / 2, 0, 0, Math.PI * 2);
+    ctx.ellipse(secondMask.centerX, secondMask.centerY, secondMask.radiusX, secondMask.radiusY, 0, 0, Math.PI * 2);
     ctx.fill();
   }
   const dataUrl = canvas.toDataURL("image/png");
@@ -2076,8 +2078,8 @@ async function generate() {
     setStatus("inpaintingには前回画像とmaskが必要です。", true);
     return;
   }
-  if (!isInitial && getInpaintingRunCount() >= INPAINTING_TARGET) {
-    setStatus(`inpaintingは既に ${INPAINTING_TARGET}/${INPAINTING_TARGET} 件完了しています。`, true);
+  if (!isInitial && isGeneratedDayRecord(selectedDayRecord())) {
+    setStatus(`Day ${state.selectedDay} のinpaintingは既に完了しています。`, true);
     return;
   }
 

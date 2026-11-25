@@ -1,0 +1,206 @@
+[
+  {
+    "id": "01_base",
+    "name": "正方形の土台",
+    "category": "地形",
+    "unit": "土層付き台座1面",
+    "dimensions": [
+      10.43,
+      10.43,
+      0.78
+    ],
+    "png": "assets/png/01_base.png"
+  },
+  {
+    "id": "02_limestone_paver",
+    "name": "石灰岩の舗装板",
+    "category": "舗装",
+    "unit": "舗装板1枚",
+    "dimensions": [
+      0.46,
+      0.46,
+      0.09
+    ],
+    "png": "assets/png/02_limestone_paver.png"
+  },
+  {
+    "id": "03_stone_edge",
+    "name": "石の縁石",
+    "category": "舗装",
+    "unit": "縁石1個",
+    "dimensions": [
+      0.38,
+      0.16,
+      0.18
+    ],
+    "png": "assets/png/03_stone_edge.png"
+  },
+  {
+    "id": "04_water_basin",
+    "name": "円形の石製水盤",
+    "category": "構造物",
+    "unit": "水面付き水盤1基",
+    "dimensions": [
+      1.65,
+      1.65,
+      0.702
+    ],
+    "png": "assets/png/04_water_basin.png"
+  },
+  {
+    "id": "05_white_rose",
+    "name": "白いシュラブローズ",
+    "category": "花木",
+    "unit": "低木1株",
+    "dimensions": [
+      1.555,
+      1.441,
+      1.366
+    ],
+    "png": "assets/png/05_white_rose.png"
+  },
+  {
+    "id": "06_delphinium",
+    "name": "白いデルフィニウム",
+    "category": "宿根草",
+    "unit": "植栽1株",
+    "dimensions": [
+      0.687,
+      0.634,
+      1.432
+    ],
+    "png": "assets/png/06_delphinium.png"
+  },
+  {
+    "id": "07_salvia",
+    "name": "白いサルビア",
+    "category": "宿根草",
+    "unit": "植栽1株",
+    "dimensions": [
+      0.742,
+      0.776,
+      0.859
+    ],
+    "png": "assets/png/07_salvia.png"
+  },
+  {
+    "id": "08_geranium",
+    "name": "白い宿根フウロ",
+    "category": "宿根草",
+    "unit": "植栽1株",
+    "dimensions": [
+      0.81,
+      0.838,
+      0.516
+    ],
+    "png": "assets/png/08_geranium.png"
+  },
+  {
+    "id": "09_lambs_ear",
+    "name": "ラムズイヤー",
+    "category": "宿根草",
+    "unit": "植栽1株",
+    "dimensions": [
+      0.833,
+      0.823,
+      0.379
+    ],
+    "png": "assets/png/09_lambs_ear.png"
+  },
+  {
+    "id": "10_cosmos",
+    "name": "白いコスモス",
+    "category": "草花",
+    "unit": "植栽1株",
+    "dimensions": [
+      0.816,
+      0.698,
+      1.076
+    ],
+    "png": "assets/png/10_cosmos.png"
+  },
+  {
+    "id": "11_alyssum",
+    "name": "アリッサム",
+    "category": "草花",
+    "unit": "植栽1株",
+    "dimensions": [
+      0.646,
+      0.622,
+      0.36
+    ],
+    "png": "assets/png/11_alyssum.png"
+  },
+  {
+    "id": "12_yew",
+    "name": "イチイの生垣",
+    "category": "常緑樹",
+    "unit": "生垣1区間",
+    "dimensions": [
+      0.658,
+      1.05,
+      0.918
+    ],
+    "png": "assets/png/12_yew.png"
+  },
+  {
+    "id": "13_conical_boxwood",
+    "name": "円錐形のツゲ",
+    "category": "常緑樹",
+    "unit": "刈り込み低木1株",
+    "dimensions": [
+      0.834,
+      0.828,
+      1.234
+    ],
+    "png": "assets/png/13_conical_boxwood.png"
+  },
+  {
+    "id": "14_stone_bench",
+    "name": "石製ベンチ",
+    "category": "構造物",
+    "unit": "ベンチ1脚",
+    "dimensions": [
+      1.75,
+      0.605,
+      1.185
+    ],
+    "png": "assets/png/14_stone_bench.png"
+  },
+  {
+    "id": "15_rose_trellis",
+    "name": "白いつるバラのトレリス",
+    "category": "構造物",
+    "unit": "壁面トレリスとつるバラ一式",
+    "dimensions": [
+      2.501,
+      0.383,
+      2.42
+    ],
+    "png": "assets/png/15_rose_trellis.png"
+  },
+  {
+    "id": "16_stone_wall",
+    "name": "低い石積み壁",
+    "category": "構造物",
+    "unit": "壁1区間",
+    "dimensions": [
+      1.96,
+      0.43,
+      0.84
+    ],
+    "png": "assets/png/16_stone_wall.png"
+  },
+  {
+    "id": "17_stone_planter",
+    "name": "白花入り石製鉢",
+    "category": "小物",
+    "unit": "鉢植え1個",
+    "dimensions": [
+      0.71,
+      0.71,
+      0.876
+    ],
+    "png": "assets/png/17_stone_planter.png"
+  }
+]
