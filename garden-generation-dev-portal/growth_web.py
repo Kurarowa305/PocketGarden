@@ -15,7 +15,7 @@ PAGES = TOOL / "web"
 RESULTS = TOOL / "generated" / "growth-results"
 RESULT_PATH = re.compile(r"/growth-results/([a-f0-9]{32})")
 THEMES = {"cottage": TOOL / "growth-plants.json"}
-THEME_PAGES = {"spring-natural", "early-summer-white", "midsummer-knot", "autumn-border"}
+THEME_PAGES = {"spring-natural", "spring-rose", "early-summer-white", "midsummer-knot", "autumn-border"}
 STATIC = {"seeds.html", "generate.html", "growth.css", "growth-data.js", "growth-engine.js",
           "growth-sprites.js", "growth-ui.js", "site-nav.js"} | {
               f"{theme}.html" for theme in THEME_PAGES

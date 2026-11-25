@@ -67,9 +67,15 @@ blender -b --python-exit-code 1 --python garden-generation-dev-portal/render.py 
 
 ## テーマページ
 
-配置の生成手順と植物以外のアセット一覧はテーマごとに掲載します。現在、生成を試せるのは初夏の英国コテージガーデンです。次の4テーマには章見出しを用意しています。
+配置の生成手順と植物以外のアセット一覧はテーマごとに掲載します。現在、生成を試せるのは初夏の英国コテージガーデンです。春の英国ローズガーデンの資料では、共通アセットとビオラの成長段階を参照できます。
+
+- [春の英国ローズガーデン](web/spring-rose.html) `/themes/spring-rose`
+
+次の4テーマには章見出しを用意しています。
 
 - 春の英国ナチュラルガーデン `/themes/spring-natural`
 - 初夏の英国ホワイトガーデン `/themes/early-summer-white`
 - 盛夏の英国ノットガーデン `/themes/midsummer-knot`
 - 秋の英国ボーダーガーデン `/themes/autumn-border`
+
+コテージガーデンの非植物アセット、ローズガーデンのレンガ縁とビオラの見本画像は、`blender -b --python-exit-code 1 --python garden-generation-dev-portal/render_theme_asset_previews.py` で再描画できます。
