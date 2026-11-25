@@ -1,6 +1,6 @@
 # Slumber Garden DynamoDB設計資料
 
-`GenerationJob.baseImageId` を使う生成ジョブは従来の画像編集方式を前提とした設計。3Dシーン方式のPoCでは、シーン状態と成長履歴の保存を検証し、本番のシーン参照やスキーマは検証後に検討する。詳細は[画像生成設計](画像生成設計.md)を参照。
+3Dシーン方式のPoCでは、シーン状態と成長履歴の保存を検証し、本番のシーン参照やスキーマは検証後に検討する。詳細は[画像生成設計](画像生成設計.md)を参照。
 
 ## 1. 設計方針
 
@@ -126,8 +126,8 @@
   },
   "effectiveEvaluations": {
     "1": "A",
-    "2": "S",
-    "3": "AA"
+    "2": "S - ランドマーク",
+    "3": "S"
   },
   "sUsed": true,
   "status": "active",
@@ -143,7 +143,7 @@
 | `evaluationRank`          | 睡眠データから算出された本来の評価 |
 | `effectiveEvaluationRank` | 庭の成長・画像生成に実際に使う評価 |
 
-従来のDB設計では、2回目以降の S を内部的に AA として扱う。3DのローカルPoCでは、元の睡眠評価と配置に使う区分を別に扱い、ランドマークの実配置を基準に次回の候補を決める。条件は[画像生成設計](画像生成設計.md)を参照。
+`sUsed` はサイクル中にランドマークを配置したかを示す。元の睡眠評価と、配置に使う区分を別に記録する。条件は[画像生成設計](画像生成設計.md)を参照。
 
 ---
 
@@ -288,7 +288,7 @@
 | SK         | `JOB#<requestedAt>#<jobId>`                                                                                                                                                                          |
 | entityType | `GenerationJob`                                                                                                                                                                                      |
 | 用途         | 非同期画像生成ジョブの管理                                                                                                                                                                                        |
-| 主な属性       | `userId`, `jobId`, `cycleId`, `dayNumber`, `baseImageId`, `evaluationRank`, `effectiveEvaluationRank`, `themeId`, `status`, `requestedAt`, `startedAt`, `completedAt`, `resultImageId`, `retryCount` |
+| 主な属性       | `userId`, `jobId`, `cycleId`, `dayNumber`, `evaluationRank`, `effectiveEvaluationRank`, `themeId`, `status`, `requestedAt`, `startedAt`, `completedAt`, `resultImageId`, `retryCount` |
 | GSI        | `GSI_JOB_STATUS`                                                                                                                                                                                     |
 | GSI PK     | `GSI1PK = JOB_STATUS#<status>`                                                                                                                                                                       |
 | GSI SK     | `GSI1SK = <requestedAt>`                                                                                                                                                                             |
@@ -304,7 +304,6 @@
   "jobId": "job_001",
   "cycleId": "cycle_2026-04-26",
   "dayNumber": 3,
-  "baseImageId": "img_002",
   "evaluationRank": "S",
   "effectiveEvaluationRank": "A",
   "themeId": "theme_japanese_garden",
@@ -464,7 +463,7 @@ api -> db : AP-04 現在の庭取得\nGet CurrentCyclePointer
 api -> db : AP-05 現在サイクル詳細取得\nGet GardenCycle
 
 api -> api : evaluationRank算出
-api -> api : Sランク制御\neffectiveEvaluationRank算出
+api -> api : 配置区分の判定\neffectiveEvaluationRank算出
 
 api -> db : AP-08 SleepRecord保存\nPutItem
 api -> db : AP-11 GardenCycleへ評価反映
@@ -478,8 +477,7 @@ worker -> gsi : AP-15 未処理ジョブ取得
 gsi --> worker : queued jobs
 
 worker -> db : AP-16 ジョブ処理中更新\nqueued -> processing
-worker -> s3 : baseImageIdの画像取得
-worker -> worker : 画像生成
+worker -> worker : 庭のシーンを更新してレンダリング
 worker -> s3 : 新画像保存
 
 worker -> db : AP-26 ImageMetadata保存

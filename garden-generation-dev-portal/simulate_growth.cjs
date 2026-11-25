@@ -1,0 +1,4 @@
+const fs = require('node:fs');
+const {simulate} = require('./web/growth-engine.js');
+const input = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+fs.writeFileSync(process.argv[3], JSON.stringify(simulate(input.config, input.ranks, input.seed)));
