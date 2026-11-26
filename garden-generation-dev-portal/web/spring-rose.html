@@ -3,21 +3,42 @@
 <nav class="toc" aria-label="目次">
   <h2>目次</h2>
   <ol>
-    <li><a href="#layout">1. 配置と成長の見せ方</a></li>
+    <li><a href="#layout">1. 配置の生成手順</a></li>
     <li><a href="#assets">2. 植物以外のアセット一覧</a></li>
     <li><a href="#plants">3. 植物一覧と成長段階</a></li>
+    <li><a href="#gallery">4. シード別の完成形</a></li>
   </ol>
 </nav>
 
 <section id="layout">
-  <h2>1. 配置と成長の見せ方</h2>
-  <p>手前から入る淡い砂利道で、中央の楕円形バラ花壇を一周します。左右の園路が奥で合流し、その先のアーチにつるバラが上ります。中央は淡桃色のバラを主役にし、手前の縁に淡紫のビオラ、奥と左右に低いイチイを配します。</p>
-  <p>配置シードで花壇の縦横比、中央のバラの群れの間隔、ビオラのまとまりの位置を変えます。0日目は土台・園路・縁石・アーチが見えます。植え付け後は中央のバラが横に広がり、奥のつるバラはアーチの脚から上部へ伸びます。7日目は開花した株とつぼみが混じる、晩春の咲き始めを表現します。</p>
+  <h2>1. 配置の生成手順</h2>
+  <ol>
+    <li><strong>庭の配色を選ぶ。</strong> 配置シードから次の7通りのうち1つを選びます。つるバラを含むすべてのバラに適用し、株数と植え場所は元の配置を使います。
+      <ul>
+        <li>全6色</li>
+        <li>赤・ピンク・ラベンダー</li>
+        <li>白のみ</li>
+        <li>ラベンダー・白・ピンク</li>
+        <li>赤・ピンク・白</li>
+        <li>黄・オレンジ</li>
+        <li>赤・黄・オレンジ</li>
+      </ul>
+      全6色の庭は区画ごとに2〜3色をまとめ、限定配色の庭は指定色の中で同じ色の群れを作ります。
+    </li>
+    <li><strong>園路の面積を保って3区画を分ける。</strong> 配置シードで中央花壇の中心・向き・縦横比・輪郭と園路の分岐位置を変えます。入口から回遊路を経てトンネルまでつなぎ、ベンチの足元を含む砂利敷きの合計面積が同じシードの従来配置と一致するよう回遊路の幅を調整します。</li>
+    <li><strong>植え込める奥行きを確かめる。</strong> 各区画の縁から38cm内側に1.2㎡以上の植栽面があり、55cm内側にも一続きで6㎡以上、かつ区画面積の35%以上が残る配置を採用します。細いくびれで植栽面が分かれる場合は区画を引き直します。</li>
+    <li><strong>3区画を密に植え込む。</strong> 植栽の株間を約49cm、列間を約45cmとし、隣の列を半株分ずらして、園路と縁から少し内側に株を置きます。区画ごとに色の中心となる株を決め、近くには同じ色を繰り返します。手前の縁には低いバラ、中央から奥には房咲きや大輪を配します。この基本配置に、各区画の株数の約32%を追加します。バラと緑の比率を引き継ぎ、追加位置は区画全体の土から無作為に選びます。</li>
+    <li><strong>外周と入口を整える。</strong> 庭の外周をコテージガーデンと同じ石灰岩の縁石で囲み、手前の入口を空けます。入口にはツゲを一対置きます。</li>
+    <li><strong>園路側の土を葉で覆う。</strong> アルケミラは各花壇のうち砂利道に面した側に植えます。道から株元までの距離と株間をシードごとに変え、広い葉が道沿いの土に不規則にかぶさるようにします。ツゲは花壇内に1株ずつ散らします。</li>
+    <li><strong>園路沿いに木製ベンチを置く。</strong> 左右どちらかの花壇から、園路越しに中央花壇を望める場所をシードで選びます。座面の正面を中央花壇へ向け、ベンチの周囲から園路までを同じ砂利で連続して舗装します。</li>
+    <li><strong>左上または右上の辺にトンネルを寄せる。</strong> シードで辺とその辺に沿った位置を決めます。辺の手前まで幅1.28mの直線道路を通し、その上にアーチを3基連結し、各アーチの両脚につるバラを1株ずつ植えます。左右の枝を格子に沿って立ち上げ、天井の曲線に沿わせて中央まで誘引します。柱から天井まで葉の茂った側枝を重ね、花の数・位置・向きは配置シードと株ごとに変えます。</li>
+  </ol>
+  <p>同じ配置シードで花色・花壇の寸法・各株の位置と向きを再現できます。<a href="#gallery">第4章の完成形</a>は全株を最終段階にして描画しています。</p>
 </section>
 
 <section id="assets">
   <h2>2. 植物以外のアセット一覧</h2>
-  <p>土台・砂利敷き・アーチと格子は、初夏の英国コテージガーデンのアセットをそのまま使います。中央花壇の縁には既存のレンガを1列に並べます。</p>
+  <p>土台・砂利敷き・木製ベンチ・縁石・アーチと格子は、初夏の英国コテージガーデンのアセットをそのまま使います。中央花壇の縁には既存のレンガを1列に並べます。</p>
   <div class="asset-previews">
     <figure class="stage">
       <a href="assets/cottage-asset-soil-base.png"><img src="assets/cottage-asset-soil-base.png" alt="正方形の土台・土層・植栽土の3D見本" width="256" height="256" loading="lazy"></a>
@@ -32,145 +53,737 @@
       <figcaption><strong>レンガの花壇縁</strong><br>既存のレンガを中央花壇の輪郭に沿って並べる。</figcaption>
     </figure>
     <figure class="stage">
+      <a href="assets/cottage-asset-bench.png"><img src="assets/cottage-asset-bench.png" alt="コテージガーデンの木製ベンチ" width="256" height="256" loading="lazy"></a>
+      <figcaption><strong>木製ベンチ</strong><br>回遊路に接する砂利敷きに1台。座面から中央花壇を眺められます。</figcaption>
+    </figure>
+    <figure class="stage">
+      <a href="assets/cottage-asset-limestone-edge.png"><img src="assets/cottage-asset-limestone-edge.png" alt="石灰岩の縁石の見本" width="256" height="256" loading="lazy"></a>
+      <figcaption><strong>石灰岩の縁石</strong><br>正面の入口を空け、庭の四辺を囲む。</figcaption>
+    </figure>
+    <figure class="stage">
       <a href="assets/cottage-asset-arbor.png"><img src="assets/cottage-asset-arbor.png" alt="アーチと格子の3D見本" width="256" height="256" loading="lazy"></a>
-      <figcaption><strong>アーチと格子</strong><br>奥中央に1基。左右の格子につるバラを誘引する。</figcaption>
+      <figcaption><strong>アーチと格子</strong><br>左上または右上の直線園路に3基を連結。各基の左右から天井までつるバラを誘引する。</figcaption>
     </figure>
   </div>
 </section>
 
 <section id="plants">
   <h2>3. 植物一覧と成長段階</h2>
-  <p>シュラブローズ・つるバラ・イチイは、<a href="index.html#plants">初夏の英国コテージガーデン</a>と同じモデル・見本画像・基準到達値を使います。到達値は植え付け後の累積成長ポイントです。</p>
+  <p>バラは6色・4樹形の24種です。各株を同じ縮尺で、苗木から開花まで左から順に掲載しています。画像を選ぶと拡大できます。</p>
+  <nav aria-label="植物一覧の索引"><a href="#roses-yellow">黄</a> ／ <a href="#roses-orange">オレンジ</a> ／ <a href="#roses-red">赤</a> ／ <a href="#roses-pink">ピンク</a> ／ <a href="#roses-white">白</a> ／ <a href="#roses-lavender">ラベンダー</a> ／ <a href="#greenery">緑の植物</a></nav>
+  <h3 id="roses-yellow">黄のバラ</h3>
+  <article class="plant-record" id="rose-yellow-standard">
+    <h4>01　レモンイエロー　大輪の木立バラ</h4>
+    <div class="stages">
+      <figure class="stage">
+        <a href="assets/rose-yellow-standard-stage-0.png"><img src="assets/rose-yellow-standard-stage-0.png" alt="レモンイエローの大輪の木立バラ・苗木" width="448" height="448" loading="lazy"></a>
+        <figcaption>1. 苗木</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-yellow-standard-stage-1.png"><img src="assets/rose-yellow-standard-stage-1.png" alt="レモンイエローの大輪の木立バラ・新葉が増える" width="448" height="448" loading="lazy"></a>
+        <figcaption>2. 新葉が増える</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-yellow-standard-stage-2.png"><img src="assets/rose-yellow-standard-stage-2.png" alt="レモンイエローの大輪の木立バラ・主枝が伸びる" width="448" height="448" loading="lazy"></a>
+        <figcaption>3. 主枝が伸びる</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-yellow-standard-stage-3.png"><img src="assets/rose-yellow-standard-stage-3.png" alt="レモンイエローの大輪の木立バラ・つぼみが色づく" width="448" height="448" loading="lazy"></a>
+        <figcaption>4. つぼみが色づく</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-yellow-standard.png"><img src="assets/rose-yellow-standard.png" alt="レモンイエローの大輪の木立バラ・開花" width="448" height="448" loading="lazy"></a>
+        <figcaption>5. 開花</figcaption>
+      </figure>
+    </div>
+  </article>
+  <article class="plant-record" id="rose-yellow-cluster">
+    <h4>02　バターイエロー　房咲きのバラ</h4>
+    <div class="stages">
+      <figure class="stage">
+        <a href="assets/rose-yellow-cluster-stage-0.png"><img src="assets/rose-yellow-cluster-stage-0.png" alt="バターイエローの房咲きのバラ・苗木" width="448" height="448" loading="lazy"></a>
+        <figcaption>1. 苗木</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-yellow-cluster-stage-1.png"><img src="assets/rose-yellow-cluster-stage-1.png" alt="バターイエローの房咲きのバラ・新葉が増える" width="448" height="448" loading="lazy"></a>
+        <figcaption>2. 新葉が増える</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-yellow-cluster-stage-2.png"><img src="assets/rose-yellow-cluster-stage-2.png" alt="バターイエローの房咲きのバラ・房を支える枝が茂る" width="448" height="448" loading="lazy"></a>
+        <figcaption>3. 房を支える枝が茂る</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-yellow-cluster-stage-3.png"><img src="assets/rose-yellow-cluster-stage-3.png" alt="バターイエローの房咲きのバラ・つぼみが色づく" width="448" height="448" loading="lazy"></a>
+        <figcaption>4. つぼみが色づく</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-yellow-cluster.png"><img src="assets/rose-yellow-cluster.png" alt="バターイエローの房咲きのバラ・開花" width="448" height="448" loading="lazy"></a>
+        <figcaption>5. 開花</figcaption>
+      </figure>
+    </div>
+  </article>
+  <article class="plant-record" id="rose-yellow-climber">
+    <h4>03　ペールイエロー　つるバラ</h4>
+    <div class="stages">
+      <figure class="stage">
+        <a href="assets/rose-yellow-climber-stage-0.png"><img src="assets/rose-yellow-climber-stage-0.png" alt="ペールイエローのつるバラ・苗木" width="448" height="448" loading="lazy"></a>
+        <figcaption>1. 苗木</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-yellow-climber-stage-1.png"><img src="assets/rose-yellow-climber-stage-1.png" alt="ペールイエローのつるバラ・新葉が増える" width="448" height="448" loading="lazy"></a>
+        <figcaption>2. 新葉が増える</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-yellow-climber-stage-2.png"><img src="assets/rose-yellow-climber-stage-2.png" alt="ペールイエローのつるバラ・つるが伸びる" width="448" height="448" loading="lazy"></a>
+        <figcaption>3. つるが伸びる</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-yellow-climber-stage-3.png"><img src="assets/rose-yellow-climber-stage-3.png" alt="ペールイエローのつるバラ・つぼみが色づく" width="448" height="448" loading="lazy"></a>
+        <figcaption>4. つぼみが色づく</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-yellow-climber.png"><img src="assets/rose-yellow-climber.png" alt="ペールイエローのつるバラ・開花" width="448" height="448" loading="lazy"></a>
+        <figcaption>5. 開花</figcaption>
+      </figure>
+    </div>
+  </article>
+  <article class="plant-record" id="rose-yellow-groundcover">
+    <h4>04　黄金色　低いバラ</h4>
+    <div class="stages">
+      <figure class="stage">
+        <a href="assets/rose-yellow-groundcover-stage-0.png"><img src="assets/rose-yellow-groundcover-stage-0.png" alt="黄金色の低いバラ・苗木" width="448" height="448" loading="lazy"></a>
+        <figcaption>1. 苗木</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-yellow-groundcover-stage-1.png"><img src="assets/rose-yellow-groundcover-stage-1.png" alt="黄金色の低いバラ・新葉が増える" width="448" height="448" loading="lazy"></a>
+        <figcaption>2. 新葉が増える</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-yellow-groundcover-stage-2.png"><img src="assets/rose-yellow-groundcover-stage-2.png" alt="黄金色の低いバラ・枝が横に広がる" width="448" height="448" loading="lazy"></a>
+        <figcaption>3. 枝が横に広がる</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-yellow-groundcover-stage-3.png"><img src="assets/rose-yellow-groundcover-stage-3.png" alt="黄金色の低いバラ・つぼみが色づく" width="448" height="448" loading="lazy"></a>
+        <figcaption>4. つぼみが色づく</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-yellow-groundcover.png"><img src="assets/rose-yellow-groundcover.png" alt="黄金色の低いバラ・開花" width="448" height="448" loading="lazy"></a>
+        <figcaption>5. 開花</figcaption>
+      </figure>
+    </div>
+  </article>
+  <h3 id="roses-orange">オレンジのバラ</h3>
+  <article class="plant-record" id="rose-orange-standard">
+    <h4>05　アプリコット　大輪の木立バラ</h4>
+    <div class="stages">
+      <figure class="stage">
+        <a href="assets/rose-orange-standard-stage-0.png"><img src="assets/rose-orange-standard-stage-0.png" alt="アプリコットの大輪の木立バラ・苗木" width="448" height="448" loading="lazy"></a>
+        <figcaption>1. 苗木</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-orange-standard-stage-1.png"><img src="assets/rose-orange-standard-stage-1.png" alt="アプリコットの大輪の木立バラ・新葉が増える" width="448" height="448" loading="lazy"></a>
+        <figcaption>2. 新葉が増える</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-orange-standard-stage-2.png"><img src="assets/rose-orange-standard-stage-2.png" alt="アプリコットの大輪の木立バラ・主枝が伸びる" width="448" height="448" loading="lazy"></a>
+        <figcaption>3. 主枝が伸びる</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-orange-standard-stage-3.png"><img src="assets/rose-orange-standard-stage-3.png" alt="アプリコットの大輪の木立バラ・つぼみが色づく" width="448" height="448" loading="lazy"></a>
+        <figcaption>4. つぼみが色づく</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-orange-standard.png"><img src="assets/rose-orange-standard.png" alt="アプリコットの大輪の木立バラ・開花" width="448" height="448" loading="lazy"></a>
+        <figcaption>5. 開花</figcaption>
+      </figure>
+    </div>
+  </article>
+  <article class="plant-record" id="rose-orange-cluster">
+    <h4>06　タンジェリン　房咲きのバラ</h4>
+    <div class="stages">
+      <figure class="stage">
+        <a href="assets/rose-orange-cluster-stage-0.png"><img src="assets/rose-orange-cluster-stage-0.png" alt="タンジェリンの房咲きのバラ・苗木" width="448" height="448" loading="lazy"></a>
+        <figcaption>1. 苗木</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-orange-cluster-stage-1.png"><img src="assets/rose-orange-cluster-stage-1.png" alt="タンジェリンの房咲きのバラ・新葉が増える" width="448" height="448" loading="lazy"></a>
+        <figcaption>2. 新葉が増える</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-orange-cluster-stage-2.png"><img src="assets/rose-orange-cluster-stage-2.png" alt="タンジェリンの房咲きのバラ・房を支える枝が茂る" width="448" height="448" loading="lazy"></a>
+        <figcaption>3. 房を支える枝が茂る</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-orange-cluster-stage-3.png"><img src="assets/rose-orange-cluster-stage-3.png" alt="タンジェリンの房咲きのバラ・つぼみが色づく" width="448" height="448" loading="lazy"></a>
+        <figcaption>4. つぼみが色づく</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-orange-cluster.png"><img src="assets/rose-orange-cluster.png" alt="タンジェリンの房咲きのバラ・開花" width="448" height="448" loading="lazy"></a>
+        <figcaption>5. 開花</figcaption>
+      </figure>
+    </div>
+  </article>
+  <article class="plant-record" id="rose-orange-climber">
+    <h4>07　コッパーオレンジ　つるバラ</h4>
+    <div class="stages">
+      <figure class="stage">
+        <a href="assets/rose-orange-climber-stage-0.png"><img src="assets/rose-orange-climber-stage-0.png" alt="コッパーオレンジのつるバラ・苗木" width="448" height="448" loading="lazy"></a>
+        <figcaption>1. 苗木</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-orange-climber-stage-1.png"><img src="assets/rose-orange-climber-stage-1.png" alt="コッパーオレンジのつるバラ・新葉が増える" width="448" height="448" loading="lazy"></a>
+        <figcaption>2. 新葉が増える</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-orange-climber-stage-2.png"><img src="assets/rose-orange-climber-stage-2.png" alt="コッパーオレンジのつるバラ・つるが伸びる" width="448" height="448" loading="lazy"></a>
+        <figcaption>3. つるが伸びる</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-orange-climber-stage-3.png"><img src="assets/rose-orange-climber-stage-3.png" alt="コッパーオレンジのつるバラ・つぼみが色づく" width="448" height="448" loading="lazy"></a>
+        <figcaption>4. つぼみが色づく</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-orange-climber.png"><img src="assets/rose-orange-climber.png" alt="コッパーオレンジのつるバラ・開花" width="448" height="448" loading="lazy"></a>
+        <figcaption>5. 開花</figcaption>
+      </figure>
+    </div>
+  </article>
+  <article class="plant-record" id="rose-orange-groundcover">
+    <h4>08　コーラル　低いバラ</h4>
+    <div class="stages">
+      <figure class="stage">
+        <a href="assets/rose-orange-groundcover-stage-0.png"><img src="assets/rose-orange-groundcover-stage-0.png" alt="コーラルの低いバラ・苗木" width="448" height="448" loading="lazy"></a>
+        <figcaption>1. 苗木</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-orange-groundcover-stage-1.png"><img src="assets/rose-orange-groundcover-stage-1.png" alt="コーラルの低いバラ・新葉が増える" width="448" height="448" loading="lazy"></a>
+        <figcaption>2. 新葉が増える</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-orange-groundcover-stage-2.png"><img src="assets/rose-orange-groundcover-stage-2.png" alt="コーラルの低いバラ・枝が横に広がる" width="448" height="448" loading="lazy"></a>
+        <figcaption>3. 枝が横に広がる</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-orange-groundcover-stage-3.png"><img src="assets/rose-orange-groundcover-stage-3.png" alt="コーラルの低いバラ・つぼみが色づく" width="448" height="448" loading="lazy"></a>
+        <figcaption>4. つぼみが色づく</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-orange-groundcover.png"><img src="assets/rose-orange-groundcover.png" alt="コーラルの低いバラ・開花" width="448" height="448" loading="lazy"></a>
+        <figcaption>5. 開花</figcaption>
+      </figure>
+    </div>
+  </article>
+  <h3 id="roses-red">赤のバラ</h3>
+  <article class="plant-record" id="rose-red-standard">
+    <h4>09　深紅　大輪の木立バラ</h4>
+    <div class="stages">
+      <figure class="stage">
+        <a href="assets/rose-red-standard-stage-0.png"><img src="assets/rose-red-standard-stage-0.png" alt="深紅の大輪の木立バラ・苗木" width="448" height="448" loading="lazy"></a>
+        <figcaption>1. 苗木</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-red-standard-stage-1.png"><img src="assets/rose-red-standard-stage-1.png" alt="深紅の大輪の木立バラ・新葉が増える" width="448" height="448" loading="lazy"></a>
+        <figcaption>2. 新葉が増える</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-red-standard-stage-2.png"><img src="assets/rose-red-standard-stage-2.png" alt="深紅の大輪の木立バラ・主枝が伸びる" width="448" height="448" loading="lazy"></a>
+        <figcaption>3. 主枝が伸びる</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-red-standard-stage-3.png"><img src="assets/rose-red-standard-stage-3.png" alt="深紅の大輪の木立バラ・つぼみが色づく" width="448" height="448" loading="lazy"></a>
+        <figcaption>4. つぼみが色づく</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-red-standard.png"><img src="assets/rose-red-standard.png" alt="深紅の大輪の木立バラ・開花" width="448" height="448" loading="lazy"></a>
+        <figcaption>5. 開花</figcaption>
+      </figure>
+    </div>
+  </article>
+  <article class="plant-record" id="rose-red-cluster">
+    <h4>10　緋赤　房咲きのバラ</h4>
+    <div class="stages">
+      <figure class="stage">
+        <a href="assets/rose-red-cluster-stage-0.png"><img src="assets/rose-red-cluster-stage-0.png" alt="緋赤の房咲きのバラ・苗木" width="448" height="448" loading="lazy"></a>
+        <figcaption>1. 苗木</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-red-cluster-stage-1.png"><img src="assets/rose-red-cluster-stage-1.png" alt="緋赤の房咲きのバラ・新葉が増える" width="448" height="448" loading="lazy"></a>
+        <figcaption>2. 新葉が増える</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-red-cluster-stage-2.png"><img src="assets/rose-red-cluster-stage-2.png" alt="緋赤の房咲きのバラ・房を支える枝が茂る" width="448" height="448" loading="lazy"></a>
+        <figcaption>3. 房を支える枝が茂る</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-red-cluster-stage-3.png"><img src="assets/rose-red-cluster-stage-3.png" alt="緋赤の房咲きのバラ・つぼみが色づく" width="448" height="448" loading="lazy"></a>
+        <figcaption>4. つぼみが色づく</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-red-cluster.png"><img src="assets/rose-red-cluster.png" alt="緋赤の房咲きのバラ・開花" width="448" height="448" loading="lazy"></a>
+        <figcaption>5. 開花</figcaption>
+      </figure>
+    </div>
+  </article>
+  <article class="plant-record" id="rose-red-climber">
+    <h4>11　ワインレッド　つるバラ</h4>
+    <div class="stages">
+      <figure class="stage">
+        <a href="assets/rose-red-climber-stage-0.png"><img src="assets/rose-red-climber-stage-0.png" alt="ワインレッドのつるバラ・苗木" width="448" height="448" loading="lazy"></a>
+        <figcaption>1. 苗木</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-red-climber-stage-1.png"><img src="assets/rose-red-climber-stage-1.png" alt="ワインレッドのつるバラ・新葉が増える" width="448" height="448" loading="lazy"></a>
+        <figcaption>2. 新葉が増える</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-red-climber-stage-2.png"><img src="assets/rose-red-climber-stage-2.png" alt="ワインレッドのつるバラ・つるが伸びる" width="448" height="448" loading="lazy"></a>
+        <figcaption>3. つるが伸びる</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-red-climber-stage-3.png"><img src="assets/rose-red-climber-stage-3.png" alt="ワインレッドのつるバラ・つぼみが色づく" width="448" height="448" loading="lazy"></a>
+        <figcaption>4. つぼみが色づく</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-red-climber.png"><img src="assets/rose-red-climber.png" alt="ワインレッドのつるバラ・開花" width="448" height="448" loading="lazy"></a>
+        <figcaption>5. 開花</figcaption>
+      </figure>
+    </div>
+  </article>
+  <article class="plant-record" id="rose-red-groundcover">
+    <h4>12　チェリーレッド　低いバラ</h4>
+    <div class="stages">
+      <figure class="stage">
+        <a href="assets/rose-red-groundcover-stage-0.png"><img src="assets/rose-red-groundcover-stage-0.png" alt="チェリーレッドの低いバラ・苗木" width="448" height="448" loading="lazy"></a>
+        <figcaption>1. 苗木</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-red-groundcover-stage-1.png"><img src="assets/rose-red-groundcover-stage-1.png" alt="チェリーレッドの低いバラ・新葉が増える" width="448" height="448" loading="lazy"></a>
+        <figcaption>2. 新葉が増える</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-red-groundcover-stage-2.png"><img src="assets/rose-red-groundcover-stage-2.png" alt="チェリーレッドの低いバラ・枝が横に広がる" width="448" height="448" loading="lazy"></a>
+        <figcaption>3. 枝が横に広がる</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-red-groundcover-stage-3.png"><img src="assets/rose-red-groundcover-stage-3.png" alt="チェリーレッドの低いバラ・つぼみが色づく" width="448" height="448" loading="lazy"></a>
+        <figcaption>4. つぼみが色づく</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-red-groundcover.png"><img src="assets/rose-red-groundcover.png" alt="チェリーレッドの低いバラ・開花" width="448" height="448" loading="lazy"></a>
+        <figcaption>5. 開花</figcaption>
+      </figure>
+    </div>
+  </article>
+  <h3 id="roses-pink">ピンクのバラ</h3>
+  <article class="plant-record" id="rose-pink-standard">
+    <h4>13　桜色　大輪の木立バラ</h4>
+    <div class="stages">
+      <figure class="stage">
+        <a href="assets/rose-pink-standard-stage-0.png"><img src="assets/rose-pink-standard-stage-0.png" alt="桜色の大輪の木立バラ・苗木" width="448" height="448" loading="lazy"></a>
+        <figcaption>1. 苗木</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-pink-standard-stage-1.png"><img src="assets/rose-pink-standard-stage-1.png" alt="桜色の大輪の木立バラ・新葉が増える" width="448" height="448" loading="lazy"></a>
+        <figcaption>2. 新葉が増える</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-pink-standard-stage-2.png"><img src="assets/rose-pink-standard-stage-2.png" alt="桜色の大輪の木立バラ・主枝が伸びる" width="448" height="448" loading="lazy"></a>
+        <figcaption>3. 主枝が伸びる</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-pink-standard-stage-3.png"><img src="assets/rose-pink-standard-stage-3.png" alt="桜色の大輪の木立バラ・つぼみが色づく" width="448" height="448" loading="lazy"></a>
+        <figcaption>4. つぼみが色づく</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-pink-standard.png"><img src="assets/rose-pink-standard.png" alt="桜色の大輪の木立バラ・開花" width="448" height="448" loading="lazy"></a>
+        <figcaption>5. 開花</figcaption>
+      </figure>
+    </div>
+  </article>
+  <article class="plant-record" id="rose-pink-cluster">
+    <h4>14　ローズピンク　房咲きのバラ</h4>
+    <div class="stages">
+      <figure class="stage">
+        <a href="assets/rose-pink-cluster-stage-0.png"><img src="assets/rose-pink-cluster-stage-0.png" alt="ローズピンクの房咲きのバラ・苗木" width="448" height="448" loading="lazy"></a>
+        <figcaption>1. 苗木</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-pink-cluster-stage-1.png"><img src="assets/rose-pink-cluster-stage-1.png" alt="ローズピンクの房咲きのバラ・新葉が増える" width="448" height="448" loading="lazy"></a>
+        <figcaption>2. 新葉が増える</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-pink-cluster-stage-2.png"><img src="assets/rose-pink-cluster-stage-2.png" alt="ローズピンクの房咲きのバラ・房を支える枝が茂る" width="448" height="448" loading="lazy"></a>
+        <figcaption>3. 房を支える枝が茂る</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-pink-cluster-stage-3.png"><img src="assets/rose-pink-cluster-stage-3.png" alt="ローズピンクの房咲きのバラ・つぼみが色づく" width="448" height="448" loading="lazy"></a>
+        <figcaption>4. つぼみが色づく</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-pink-cluster.png"><img src="assets/rose-pink-cluster.png" alt="ローズピンクの房咲きのバラ・開花" width="448" height="448" loading="lazy"></a>
+        <figcaption>5. 開花</figcaption>
+      </figure>
+    </div>
+  </article>
+  <article class="plant-record" id="rose-pink-climber">
+    <h4>15　ブラッシュピンク　つるバラ</h4>
+    <div class="stages">
+      <figure class="stage">
+        <a href="assets/rose-pink-climber-stage-0.png"><img src="assets/rose-pink-climber-stage-0.png" alt="ブラッシュピンクのつるバラ・苗木" width="448" height="448" loading="lazy"></a>
+        <figcaption>1. 苗木</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-pink-climber-stage-1.png"><img src="assets/rose-pink-climber-stage-1.png" alt="ブラッシュピンクのつるバラ・新葉が増える" width="448" height="448" loading="lazy"></a>
+        <figcaption>2. 新葉が増える</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-pink-climber-stage-2.png"><img src="assets/rose-pink-climber-stage-2.png" alt="ブラッシュピンクのつるバラ・つるが伸びる" width="448" height="448" loading="lazy"></a>
+        <figcaption>3. つるが伸びる</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-pink-climber-stage-3.png"><img src="assets/rose-pink-climber-stage-3.png" alt="ブラッシュピンクのつるバラ・つぼみが色づく" width="448" height="448" loading="lazy"></a>
+        <figcaption>4. つぼみが色づく</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-pink-climber.png"><img src="assets/rose-pink-climber.png" alt="ブラッシュピンクのつるバラ・開花" width="448" height="448" loading="lazy"></a>
+        <figcaption>5. 開花</figcaption>
+      </figure>
+    </div>
+  </article>
+  <article class="plant-record" id="rose-pink-groundcover">
+    <h4>16　濃桃色　低いバラ</h4>
+    <div class="stages">
+      <figure class="stage">
+        <a href="assets/rose-pink-groundcover-stage-0.png"><img src="assets/rose-pink-groundcover-stage-0.png" alt="濃桃色の低いバラ・苗木" width="448" height="448" loading="lazy"></a>
+        <figcaption>1. 苗木</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-pink-groundcover-stage-1.png"><img src="assets/rose-pink-groundcover-stage-1.png" alt="濃桃色の低いバラ・新葉が増える" width="448" height="448" loading="lazy"></a>
+        <figcaption>2. 新葉が増える</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-pink-groundcover-stage-2.png"><img src="assets/rose-pink-groundcover-stage-2.png" alt="濃桃色の低いバラ・枝が横に広がる" width="448" height="448" loading="lazy"></a>
+        <figcaption>3. 枝が横に広がる</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-pink-groundcover-stage-3.png"><img src="assets/rose-pink-groundcover-stage-3.png" alt="濃桃色の低いバラ・つぼみが色づく" width="448" height="448" loading="lazy"></a>
+        <figcaption>4. つぼみが色づく</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-pink-groundcover.png"><img src="assets/rose-pink-groundcover.png" alt="濃桃色の低いバラ・開花" width="448" height="448" loading="lazy"></a>
+        <figcaption>5. 開花</figcaption>
+      </figure>
+    </div>
+  </article>
+  <h3 id="roses-white">白のバラ</h3>
+  <article class="plant-record" id="rose-white-standard">
+    <h4>17　アイボリー　大輪の木立バラ</h4>
+    <div class="stages">
+      <figure class="stage">
+        <a href="assets/rose-white-standard-stage-0.png"><img src="assets/rose-white-standard-stage-0.png" alt="アイボリーの大輪の木立バラ・苗木" width="448" height="448" loading="lazy"></a>
+        <figcaption>1. 苗木</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-white-standard-stage-1.png"><img src="assets/rose-white-standard-stage-1.png" alt="アイボリーの大輪の木立バラ・新葉が増える" width="448" height="448" loading="lazy"></a>
+        <figcaption>2. 新葉が増える</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-white-standard-stage-2.png"><img src="assets/rose-white-standard-stage-2.png" alt="アイボリーの大輪の木立バラ・主枝が伸びる" width="448" height="448" loading="lazy"></a>
+        <figcaption>3. 主枝が伸びる</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-white-standard-stage-3.png"><img src="assets/rose-white-standard-stage-3.png" alt="アイボリーの大輪の木立バラ・つぼみが色づく" width="448" height="448" loading="lazy"></a>
+        <figcaption>4. つぼみが色づく</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-white-standard.png"><img src="assets/rose-white-standard.png" alt="アイボリーの大輪の木立バラ・開花" width="448" height="448" loading="lazy"></a>
+        <figcaption>5. 開花</figcaption>
+      </figure>
+    </div>
+  </article>
+  <article class="plant-record" id="rose-white-cluster">
+    <h4>18　純白の房咲き　房咲きのバラ</h4>
+    <div class="stages">
+      <figure class="stage">
+        <a href="assets/rose-white-cluster-stage-0.png"><img src="assets/rose-white-cluster-stage-0.png" alt="純白の房咲きの房咲きのバラ・苗木" width="448" height="448" loading="lazy"></a>
+        <figcaption>1. 苗木</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-white-cluster-stage-1.png"><img src="assets/rose-white-cluster-stage-1.png" alt="純白の房咲きの房咲きのバラ・新葉が増える" width="448" height="448" loading="lazy"></a>
+        <figcaption>2. 新葉が増える</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-white-cluster-stage-2.png"><img src="assets/rose-white-cluster-stage-2.png" alt="純白の房咲きの房咲きのバラ・房を支える枝が茂る" width="448" height="448" loading="lazy"></a>
+        <figcaption>3. 房を支える枝が茂る</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-white-cluster-stage-3.png"><img src="assets/rose-white-cluster-stage-3.png" alt="純白の房咲きの房咲きのバラ・つぼみが色づく" width="448" height="448" loading="lazy"></a>
+        <figcaption>4. つぼみが色づく</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-white-cluster.png"><img src="assets/rose-white-cluster.png" alt="純白の房咲きの房咲きのバラ・開花" width="448" height="448" loading="lazy"></a>
+        <figcaption>5. 開花</figcaption>
+      </figure>
+    </div>
+  </article>
+  <article class="plant-record" id="rose-white-climber">
+    <h4>19　ミルクホワイト　つるバラ</h4>
+    <div class="stages">
+      <figure class="stage">
+        <a href="assets/rose-white-climber-stage-0.png"><img src="assets/rose-white-climber-stage-0.png" alt="ミルクホワイトのつるバラ・苗木" width="448" height="448" loading="lazy"></a>
+        <figcaption>1. 苗木</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-white-climber-stage-1.png"><img src="assets/rose-white-climber-stage-1.png" alt="ミルクホワイトのつるバラ・新葉が増える" width="448" height="448" loading="lazy"></a>
+        <figcaption>2. 新葉が増える</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-white-climber-stage-2.png"><img src="assets/rose-white-climber-stage-2.png" alt="ミルクホワイトのつるバラ・つるが伸びる" width="448" height="448" loading="lazy"></a>
+        <figcaption>3. つるが伸びる</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-white-climber-stage-3.png"><img src="assets/rose-white-climber-stage-3.png" alt="ミルクホワイトのつるバラ・つぼみが色づく" width="448" height="448" loading="lazy"></a>
+        <figcaption>4. つぼみが色づく</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-white-climber.png"><img src="assets/rose-white-climber.png" alt="ミルクホワイトのつるバラ・開花" width="448" height="448" loading="lazy"></a>
+        <figcaption>5. 開花</figcaption>
+      </figure>
+    </div>
+  </article>
+  <article class="plant-record" id="rose-white-groundcover">
+    <h4>20　白い一重　低いバラ</h4>
+    <div class="stages">
+      <figure class="stage">
+        <a href="assets/rose-white-groundcover-stage-0.png"><img src="assets/rose-white-groundcover-stage-0.png" alt="白い一重の低いバラ・苗木" width="448" height="448" loading="lazy"></a>
+        <figcaption>1. 苗木</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-white-groundcover-stage-1.png"><img src="assets/rose-white-groundcover-stage-1.png" alt="白い一重の低いバラ・新葉が増える" width="448" height="448" loading="lazy"></a>
+        <figcaption>2. 新葉が増える</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-white-groundcover-stage-2.png"><img src="assets/rose-white-groundcover-stage-2.png" alt="白い一重の低いバラ・枝が横に広がる" width="448" height="448" loading="lazy"></a>
+        <figcaption>3. 枝が横に広がる</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-white-groundcover-stage-3.png"><img src="assets/rose-white-groundcover-stage-3.png" alt="白い一重の低いバラ・つぼみが色づく" width="448" height="448" loading="lazy"></a>
+        <figcaption>4. つぼみが色づく</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-white-groundcover.png"><img src="assets/rose-white-groundcover.png" alt="白い一重の低いバラ・開花" width="448" height="448" loading="lazy"></a>
+        <figcaption>5. 開花</figcaption>
+      </figure>
+    </div>
+  </article>
+  <h3 id="roses-lavender">ラベンダーのバラ</h3>
+  <article class="plant-record" id="rose-lavender-standard">
+    <h4>21　シルバーラベンダー　大輪の木立バラ</h4>
+    <div class="stages">
+      <figure class="stage">
+        <a href="assets/rose-lavender-standard-stage-0.png"><img src="assets/rose-lavender-standard-stage-0.png" alt="シルバーラベンダーの大輪の木立バラ・苗木" width="448" height="448" loading="lazy"></a>
+        <figcaption>1. 苗木</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-lavender-standard-stage-1.png"><img src="assets/rose-lavender-standard-stage-1.png" alt="シルバーラベンダーの大輪の木立バラ・新葉が増える" width="448" height="448" loading="lazy"></a>
+        <figcaption>2. 新葉が増える</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-lavender-standard-stage-2.png"><img src="assets/rose-lavender-standard-stage-2.png" alt="シルバーラベンダーの大輪の木立バラ・主枝が伸びる" width="448" height="448" loading="lazy"></a>
+        <figcaption>3. 主枝が伸びる</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-lavender-standard-stage-3.png"><img src="assets/rose-lavender-standard-stage-3.png" alt="シルバーラベンダーの大輪の木立バラ・つぼみが色づく" width="448" height="448" loading="lazy"></a>
+        <figcaption>4. つぼみが色づく</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-lavender-standard.png"><img src="assets/rose-lavender-standard.png" alt="シルバーラベンダーの大輪の木立バラ・開花" width="448" height="448" loading="lazy"></a>
+        <figcaption>5. 開花</figcaption>
+      </figure>
+    </div>
+  </article>
+  <article class="plant-record" id="rose-lavender-cluster">
+    <h4>22　モーヴ　房咲きのバラ</h4>
+    <div class="stages">
+      <figure class="stage">
+        <a href="assets/rose-lavender-cluster-stage-0.png"><img src="assets/rose-lavender-cluster-stage-0.png" alt="モーヴの房咲きのバラ・苗木" width="448" height="448" loading="lazy"></a>
+        <figcaption>1. 苗木</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-lavender-cluster-stage-1.png"><img src="assets/rose-lavender-cluster-stage-1.png" alt="モーヴの房咲きのバラ・新葉が増える" width="448" height="448" loading="lazy"></a>
+        <figcaption>2. 新葉が増える</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-lavender-cluster-stage-2.png"><img src="assets/rose-lavender-cluster-stage-2.png" alt="モーヴの房咲きのバラ・房を支える枝が茂る" width="448" height="448" loading="lazy"></a>
+        <figcaption>3. 房を支える枝が茂る</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-lavender-cluster-stage-3.png"><img src="assets/rose-lavender-cluster-stage-3.png" alt="モーヴの房咲きのバラ・つぼみが色づく" width="448" height="448" loading="lazy"></a>
+        <figcaption>4. つぼみが色づく</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-lavender-cluster.png"><img src="assets/rose-lavender-cluster.png" alt="モーヴの房咲きのバラ・開花" width="448" height="448" loading="lazy"></a>
+        <figcaption>5. 開花</figcaption>
+      </figure>
+    </div>
+  </article>
+  <article class="plant-record" id="rose-lavender-climber">
+    <h4>23　ライラック　つるバラ</h4>
+    <div class="stages">
+      <figure class="stage">
+        <a href="assets/rose-lavender-climber-stage-0.png"><img src="assets/rose-lavender-climber-stage-0.png" alt="ライラックのつるバラ・苗木" width="448" height="448" loading="lazy"></a>
+        <figcaption>1. 苗木</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-lavender-climber-stage-1.png"><img src="assets/rose-lavender-climber-stage-1.png" alt="ライラックのつるバラ・新葉が増える" width="448" height="448" loading="lazy"></a>
+        <figcaption>2. 新葉が増える</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-lavender-climber-stage-2.png"><img src="assets/rose-lavender-climber-stage-2.png" alt="ライラックのつるバラ・つるが伸びる" width="448" height="448" loading="lazy"></a>
+        <figcaption>3. つるが伸びる</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-lavender-climber-stage-3.png"><img src="assets/rose-lavender-climber-stage-3.png" alt="ライラックのつるバラ・つぼみが色づく" width="448" height="448" loading="lazy"></a>
+        <figcaption>4. つぼみが色づく</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-lavender-climber.png"><img src="assets/rose-lavender-climber.png" alt="ライラックのつるバラ・開花" width="448" height="448" loading="lazy"></a>
+        <figcaption>5. 開花</figcaption>
+      </figure>
+    </div>
+  </article>
+  <article class="plant-record" id="rose-lavender-groundcover">
+    <h4>24　スモーキーラベンダー　低いバラ</h4>
+    <div class="stages">
+      <figure class="stage">
+        <a href="assets/rose-lavender-groundcover-stage-0.png"><img src="assets/rose-lavender-groundcover-stage-0.png" alt="スモーキーラベンダーの低いバラ・苗木" width="448" height="448" loading="lazy"></a>
+        <figcaption>1. 苗木</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-lavender-groundcover-stage-1.png"><img src="assets/rose-lavender-groundcover-stage-1.png" alt="スモーキーラベンダーの低いバラ・新葉が増える" width="448" height="448" loading="lazy"></a>
+        <figcaption>2. 新葉が増える</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-lavender-groundcover-stage-2.png"><img src="assets/rose-lavender-groundcover-stage-2.png" alt="スモーキーラベンダーの低いバラ・枝が横に広がる" width="448" height="448" loading="lazy"></a>
+        <figcaption>3. 枝が横に広がる</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-lavender-groundcover-stage-3.png"><img src="assets/rose-lavender-groundcover-stage-3.png" alt="スモーキーラベンダーの低いバラ・つぼみが色づく" width="448" height="448" loading="lazy"></a>
+        <figcaption>4. つぼみが色づく</figcaption>
+      </figure>
+      <figure class="stage">
+        <a href="assets/rose-lavender-groundcover.png"><img src="assets/rose-lavender-groundcover.png" alt="スモーキーラベンダーの低いバラ・開花" width="448" height="448" loading="lazy"></a>
+        <figcaption>5. 開花</figcaption>
+      </figure>
+    </div>
+  </article>
+  <h3 id="greenery">緑の植物</h3>
+  <p>ツゲとアルケミラは、バラと葉や枝の見え方をそろえたローズガーデン専用モデルです。アルケミラは各花壇の園路側の縁を葉で覆い、ツゲは区画内と入口の左右に植えます。</p>
   <div class="plant-list">
-    <article class="plant-record" id="plant-rose">
+    <article class="plant-record" id="plant-boxwood">
       <div class="plant-head">
-        <img src="assets/original-148.png" alt="シュラブローズの元アセット" width="95" height="95">
-        <div>
-          <h3>シュラブローズ</h3>
-          <p>Rosa・シュラブ系園芸品種 ／ 育成済みの苗木 ／ 中央花壇</p>
-        </div>
+        <img src="assets/rose-foliage-boxwood.png" alt="ツゲの完成株" width="95" height="95" loading="lazy">
+        <div><h4>ツゲ</h4><p>Buxus sempervirens ／ 入口左右・各花壇</p></div>
       </div>
-      <p>木本の育成済み苗から新葉、花芽、開花へ進む。品種による開花習性の違いを持つ。</p>
-      <p>5段階・4回の移行。基準到達値 0 → 4 → 9 → 14 → 20</p>
+      <p>長さの異なる木質の枝が斜めに立ち上がり、枝先には丸みのある濃緑の小葉が対になって付きます。新芽は明るい緑で、葉の間から枝分かれが見えます。</p>
+      <p>4段階。基準到達値 0 → 6 → 14 → 24</p>
       <div class="stages">
         <figure class="stage">
-          <a href="assets/rose-0.png"><img src="assets/rose-0.png" alt="シュラブローズの苗木" loading="lazy" width="256" height="256"></a>
+          <a href="assets/rose-foliage-boxwood-stage-0.png"><img src="assets/rose-foliage-boxwood-stage-0.png" alt="ツゲ・苗木" width="448" height="448" loading="lazy"></a>
           <figcaption>1. 苗木<br>0ポイント</figcaption>
         </figure>
         <figure class="stage">
-          <a href="assets/rose-1.png"><img src="assets/rose-1.png" alt="シュラブローズの新葉" loading="lazy" width="256" height="256"></a>
-          <figcaption>2. 新葉<br>4ポイント</figcaption>
+          <a href="assets/rose-foliage-boxwood-stage-1.png"><img src="assets/rose-foliage-boxwood-stage-1.png" alt="ツゲ・脇枝が増える" width="448" height="448" loading="lazy"></a>
+          <figcaption>2. 脇枝が増える<br>6ポイント</figcaption>
         </figure>
         <figure class="stage">
-          <a href="assets/rose-2.png"><img src="assets/rose-2.png" alt="シュラブローズの枝葉が充実" loading="lazy" width="256" height="256"></a>
-          <figcaption>3. 枝葉が充実<br>9ポイント</figcaption>
+          <a href="assets/rose-foliage-boxwood-stage-2.png"><img src="assets/rose-foliage-boxwood-stage-2.png" alt="ツゲ・小葉が茂る" width="448" height="448" loading="lazy"></a>
+          <figcaption>3. 小葉が茂る<br>14ポイント</figcaption>
         </figure>
         <figure class="stage">
-          <a href="assets/rose-3.png"><img src="assets/rose-3.png" alt="シュラブローズのつぼみ" loading="lazy" width="256" height="256"></a>
-          <figcaption>4. つぼみ<br>14ポイント</figcaption>
-        </figure>
-        <figure class="stage">
-          <a href="assets/original-148.png"><img src="assets/original-148.png" alt="シュラブローズの開花" loading="lazy" width="256" height="256"></a>
-          <figcaption>5. 開花<br>20ポイント</figcaption>
+          <a href="assets/rose-foliage-boxwood.png"><img src="assets/rose-foliage-boxwood.png" alt="ツゲ・枝先に新葉がそろう" width="448" height="448" loading="lazy"></a>
+          <figcaption>4. 枝先に新葉がそろう<br>24ポイント</figcaption>
         </figure>
       </div>
-      <p><a href="https://www.rhs.org.uk/plants/roses/shrub/pruning-guide" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p>
+      <p><a href="https://edis.ifas.ufl.edu/publication/FP080/pdf" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p>
     </article>
-    <article class="plant-record" id="plant-climber">
+    <article class="plant-record" id="plant-alchemilla">
       <div class="plant-head">
-        <img src="assets/original-150.png" alt="つるバラを含む元のアーチ" width="95" height="95">
-        <div>
-          <h3>つるバラ</h3>
-          <p>Rosa・クライミング系園芸品種 ／ 育成済みの苗木 ／ 奥のアーチ両脚</p>
-        </div>
+        <img src="assets/rose-foliage-alchemilla.png" alt="アルケミラの完成株" width="95" height="95" loading="lazy">
+        <div><h4>アルケミラ</h4><p>Alchemilla mollis ／ 各花壇の株元</p></div>
       </div>
-      <p>伸びた枝を支持物へ誘引する管理を含む。つるの伸長と花の形成を段階化する。</p>
-      <p>6段階・5回の移行。基準到達値 0 → 4 → 8 → 12 → 16 → 22</p>
+      <p>葉柄の先でひだのある扇形の葉が開き、高さを変えて重なります。成長すると、葉の上に細く分かれた花茎と黄緑の小花が立ち上がります。</p>
+      <p>5段階。基準到達値 0 → 2 → 5 → 9 → 14</p>
       <div class="stages">
         <figure class="stage">
-          <a href="assets/climber-0.png"><img src="assets/climber-0.png" alt="つるバラの苗木" loading="lazy" width="256" height="256"></a>
-          <figcaption>1. 苗木<br>0ポイント</figcaption>
+          <a href="assets/rose-foliage-alchemilla-stage-0.png"><img src="assets/rose-foliage-alchemilla-stage-0.png" alt="アルケミラ・若い葉株" width="448" height="448" loading="lazy"></a>
+          <figcaption>1. 若い葉株<br>0ポイント</figcaption>
         </figure>
         <figure class="stage">
-          <a href="assets/climber-1.png"><img src="assets/climber-1.png" alt="つるバラのつるが伸びる" loading="lazy" width="256" height="256"></a>
-          <figcaption>2. つるが伸びる<br>4ポイント</figcaption>
+          <a href="assets/rose-foliage-alchemilla-stage-1.png"><img src="assets/rose-foliage-alchemilla-stage-1.png" alt="アルケミラ・扇形の葉が開く" width="448" height="448" loading="lazy"></a>
+          <figcaption>2. 扇形の葉が開く<br>2ポイント</figcaption>
         </figure>
         <figure class="stage">
-          <a href="assets/climber-2.png"><img src="assets/climber-2.png" alt="つるバラの支柱に誘引" loading="lazy" width="256" height="256"></a>
-          <figcaption>3. 支柱に誘引<br>8ポイント</figcaption>
+          <a href="assets/rose-foliage-alchemilla-stage-2.png"><img src="assets/rose-foliage-alchemilla-stage-2.png" alt="アルケミラ・葉が横に広がる" width="448" height="448" loading="lazy"></a>
+          <figcaption>3. 葉が横に広がる<br>5ポイント</figcaption>
         </figure>
         <figure class="stage">
-          <a href="assets/climber-3.png"><img src="assets/climber-3.png" alt="つるバラの葉が茂る" loading="lazy" width="256" height="256"></a>
-          <figcaption>4. 葉が茂る<br>12ポイント</figcaption>
+          <a href="assets/rose-foliage-alchemilla-stage-3.png"><img src="assets/rose-foliage-alchemilla-stage-3.png" alt="アルケミラ・花茎が伸びる" width="448" height="448" loading="lazy"></a>
+          <figcaption>4. 花茎が伸びる<br>9ポイント</figcaption>
         </figure>
         <figure class="stage">
-          <a href="assets/climber-4.png"><img src="assets/climber-4.png" alt="つるバラのつぼみ" loading="lazy" width="256" height="256"></a>
-          <figcaption>5. つぼみ<br>16ポイント</figcaption>
-        </figure>
-        <figure class="stage">
-          <a href="assets/original-150.png"><img src="assets/original-150.png" alt="つるバラの開花" loading="lazy" width="256" height="256"></a>
-          <figcaption>6. 開花<br>22ポイント</figcaption>
+          <a href="assets/rose-foliage-alchemilla.png"><img src="assets/rose-foliage-alchemilla.png" alt="アルケミラ・黄緑の小花が開く" width="448" height="448" loading="lazy"></a>
+          <figcaption>5. 黄緑の小花が開く<br>14ポイント</figcaption>
         </figure>
       </div>
-      <p><a href="https://www.rhs.org.uk/plants/roses/climbing/growing-guide" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p>
+      <p><a href="https://www.rhs.org.uk/plants/alchemilla/growing-guide" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p>
     </article>
-    <article class="plant-record" id="plant-viola">
-      <div class="plant-head">
-        <img src="assets/rose-viola-3.png" alt="ビオラの完成形" width="95" height="95" loading="lazy">
-        <div><h3>ビオラ</h3><p>Viola cornuta ／ 苗 ／ 中央花壇の手前縁</p></div>
-      </div>
-      <p>低い葉のまとまりから花茎が伸び、淡紫の小花が開きます。レンガの縁が見える間隔で小さく群植します。</p>
-      <p>4段階・3回の移行。基準到達値 0 → 3 → 7 → 12</p>
-      <div class="stages">
-        <figure class="stage">
-          <a href="assets/rose-viola-0.png"><img src="assets/rose-viola-0.png" alt="ビオラの成長段階。若い株" width="256" height="256" loading="lazy"></a>
-          <figcaption>1. 若い株<br>0ポイント</figcaption>
-        </figure>
-        <figure class="stage">
-          <a href="assets/rose-viola-1.png"><img src="assets/rose-viola-1.png" alt="ビオラの成長段階。葉が広がる" width="256" height="256" loading="lazy"></a>
-          <figcaption>2. 葉が広がる<br>3ポイント</figcaption>
-        </figure>
-        <figure class="stage">
-          <a href="assets/rose-viola-2.png"><img src="assets/rose-viola-2.png" alt="ビオラの成長段階。つぼみ" width="256" height="256" loading="lazy"></a>
-          <figcaption>3. つぼみ<br>7ポイント</figcaption>
-        </figure>
-        <figure class="stage">
-          <a href="assets/rose-viola-3.png"><img src="assets/rose-viola-3.png" alt="ビオラの成長段階。淡紫の花が開く" width="256" height="256" loading="lazy"></a>
-          <figcaption>4. 淡紫の花が開く<br>12ポイント</figcaption>
-        </figure>
-      </div>
-      <p><a href="https://www.rhs.org.uk/plants/18990/viola-cornuta/details" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p>
-    </article>
-    <article class="plant-record" id="plant-yew">
-      <div class="plant-head">
-        <img src="assets/original-2.png" alt="イチイの元アセット" width="95" height="95">
-        <div>
-          <h3>イチイ</h3>
-          <p>Taxus baccata ／ 木本苗 ／ 奥と左右の外周</p>
-        </div>
-      </div>
-      <p>多年性の常緑木本。苗木の枝葉が育つ過程を扱う。刈り込みは樹形を整える管理操作。</p>
-      <p>4段階・3回の移行。基準到達値 0 → 5 → 12 → 22</p>
-      <div class="stages">
-        <figure class="stage">
-          <a href="assets/yew-0.png"><img src="assets/yew-0.png" alt="イチイの苗木" loading="lazy" width="256" height="256"></a>
-          <figcaption>1. 苗木<br>0ポイント</figcaption>
-        </figure>
-        <figure class="stage">
-          <a href="assets/yew-1.png"><img src="assets/yew-1.png" alt="イチイの新梢が伸びる" loading="lazy" width="256" height="256"></a>
-          <figcaption>2. 新梢が伸びる<br>5ポイント</figcaption>
-        </figure>
-        <figure class="stage">
-          <a href="assets/yew-2.png"><img src="assets/yew-2.png" alt="イチイの枝葉が密になる" loading="lazy" width="256" height="256"></a>
-          <figcaption>3. 枝葉が密になる<br>12ポイント</figcaption>
-        </figure>
-        <figure class="stage">
-          <a href="assets/original-2.png"><img src="assets/original-2.png" alt="イチイの生垣の樹形" loading="lazy" width="256" height="256"></a>
-          <figcaption>4. 生垣の樹形<br>22ポイント</figcaption>
-        </figure>
-      </div>
-      <p><a href="https://www.rhs.org.uk/plants/yew" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p>
-    </article>
+  </div>
+</section>
+<section id="gallery">
+  <h2>4. シード別の完成形</h2>
+  <p>無作為に選んだ10個の配置シードを同じ視点で比較できます。画像を選ぶと拡大します。各画像に庭の配色、トンネルの位置、園路の面積率、区画別の花色、バラと緑の株数、全株に占める緑の割合を記載しています。</p>
+  <div class="results-gallery rose-garden-gallery">
+    <figure class="render">
+      <a class="image-link" href="assets/rose-garden-445024.png"><img src="assets/rose-garden-445024.png" width="1080" height="1080" loading="lazy" alt="配置シード445024、赤・黄・オレンジのバラを使った完成庭"></a>
+      <figcaption><strong>配置シード 445024（バラ173株・緑160株／48.0%）</strong><br>配色：赤・黄・オレンジ<br>トンネル：左上 ／ 園路：19.8%<br>左　赤・黄・オレンジ<br>中央　黄・オレンジ・赤<br>右　オレンジ・赤</figcaption>
+    </figure>
+    <figure class="render">
+      <a class="image-link" href="assets/rose-garden-667219.png"><img src="assets/rose-garden-667219.png" width="1080" height="1080" loading="lazy" alt="配置シード667219、黄・オレンジのバラを使った完成庭"></a>
+      <figcaption><strong>配置シード 667219（バラ156株・緑185株／54.3%）</strong><br>配色：黄・オレンジ<br>トンネル：右上 ／ 園路：19.6%<br>左　黄・オレンジ<br>中央　オレンジ・黄<br>右　黄・オレンジ</figcaption>
+    </figure>
+    <figure class="render">
+      <a class="image-link" href="assets/rose-garden-644072.png"><img src="assets/rose-garden-644072.png" width="1080" height="1080" loading="lazy" alt="配置シード644072、赤・ピンク・白のバラを使った完成庭"></a>
+      <figcaption><strong>配置シード 644072（バラ154株・緑169株／52.3%）</strong><br>配色：赤・ピンク・白<br>トンネル：右上 ／ 園路：19.4%<br>左　赤・ピンク<br>中央　ピンク・白<br>右　白・赤</figcaption>
+    </figure>
+    <figure class="render">
+      <a class="image-link" href="assets/rose-garden-425530.png"><img src="assets/rose-garden-425530.png" width="1080" height="1080" loading="lazy" alt="配置シード425530、白のみのバラを使った完成庭"></a>
+      <figcaption><strong>配置シード 425530（バラ154株・緑180株／53.9%）</strong><br>配色：白のみ<br>トンネル：右上 ／ 園路：19.7%<br>左　白<br>中央　白<br>右　白</figcaption>
+    </figure>
+    <figure class="render">
+      <a class="image-link" href="assets/rose-garden-756492.png"><img src="assets/rose-garden-756492.png" width="1080" height="1080" loading="lazy" alt="配置シード756492、赤・黄・オレンジのバラを使った完成庭"></a>
+      <figcaption><strong>配置シード 756492（バラ168株・緑160株／48.8%）</strong><br>配色：赤・黄・オレンジ<br>トンネル：左上 ／ 園路：18.5%<br>左　赤・黄・オレンジ<br>中央　黄・オレンジ・赤<br>右　オレンジ・赤</figcaption>
+    </figure>
+    <figure class="render">
+      <a class="image-link" href="assets/rose-garden-37192.png"><img src="assets/rose-garden-37192.png" width="1080" height="1080" loading="lazy" alt="配置シード37192、赤・ピンク・ラベンダーのバラを使った完成庭"></a>
+      <figcaption><strong>配置シード 37192（バラ157株・緑175株／52.7%）</strong><br>配色：赤・ピンク・ラベンダー<br>トンネル：左上 ／ 園路：18.9%<br>左　赤・ピンク・ラベンダー<br>中央　ピンク・ラベンダー・赤<br>右　ラベンダー・赤・ピンク</figcaption>
+    </figure>
+    <figure class="render">
+      <a class="image-link" href="assets/rose-garden-842169.png"><img src="assets/rose-garden-842169.png" width="1080" height="1080" loading="lazy" alt="配置シード842169、赤・黄・オレンジのバラを使った完成庭"></a>
+      <figcaption><strong>配置シード 842169（バラ155株・緑181株／53.9%）</strong><br>配色：赤・黄・オレンジ<br>トンネル：右上 ／ 園路：19.2%<br>左　赤・黄<br>中央　黄・オレンジ・赤<br>右　オレンジ・赤・黄</figcaption>
+    </figure>
+    <figure class="render">
+      <a class="image-link" href="assets/rose-garden-674681.png"><img src="assets/rose-garden-674681.png" width="1080" height="1080" loading="lazy" alt="配置シード674681、全6色のバラを使った完成庭"></a>
+      <figcaption><strong>配置シード 674681（バラ145株・緑185株／56.1%）</strong><br>配色：全6色<br>トンネル：左上 ／ 園路：18.5%<br>左　オレンジ・ピンク・ラベンダー<br>中央　赤・ラベンダー<br>右　白・黄</figcaption>
+    </figure>
+    <figure class="render">
+      <a class="image-link" href="assets/rose-garden-695246.png"><img src="assets/rose-garden-695246.png" width="1080" height="1080" loading="lazy" alt="配置シード695246、ラベンダー・白・ピンクのバラを使った完成庭"></a>
+      <figcaption><strong>配置シード 695246（バラ149株・緑181株／54.8%）</strong><br>配色：ラベンダー・白・ピンク<br>トンネル：右上 ／ 園路：19.2%<br>左　ラベンダー・白<br>中央　白・ピンク・ラベンダー<br>右　ピンク・ラベンダー</figcaption>
+    </figure>
+    <figure class="render">
+      <a class="image-link" href="assets/rose-garden-254879.png"><img src="assets/rose-garden-254879.png" width="1080" height="1080" loading="lazy" alt="配置シード254879、赤・黄・オレンジのバラを使った完成庭"></a>
+      <figcaption><strong>配置シード 254879（バラ143株・緑188株／56.8%）</strong><br>配色：赤・黄・オレンジ<br>トンネル：左上 ／ 園路：19.6%<br>左　赤・黄・オレンジ<br>中央　黄・オレンジ<br>右　オレンジ・赤・黄</figcaption>
+    </figure>
   </div>
 </section>
 </main>

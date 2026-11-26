@@ -20,6 +20,8 @@ python3 garden-generation-dev-portal/serve.py
 
 テーマ資料は [web/index.html](web/index.html) をブラウザーで直接開いても閲覧できます。庭の生成と生成履歴の閲覧にはローカルサーバーが必要です。
 
+生成画面では春の英国ローズガーデンも選べます。配置シードで決まる完成配置に、成長シードと7日分の睡眠評価を適用します。ローズガーデンは24種のバラとツゲ・アルケミラの成長モデルを使い、0日目の植え付け前から7日目まで同じ視点で表示します。段階名と基準到達値は `themes/spring-rose/growth.json` にあります。
+
 初夏のコテージガーデンの23種類の候補から、配置シードに応じて草丈・配色・役割ごとに選んだ3Dモデルを使います。評価とシードを入力すると0〜7日目を表示し、個体別のポイント・植え付け日・到達段階を確認できます。生成ボタンで進捗を表示する結果ページへ移動し、0〜7日目の8枚をCyclesで新規レンダリングします。同じ入力でも毎回Blenderを実行し、過去のPNGは流用しません。完了後に日別PNG・成長記録JSON・7日目の `garden.blend` を取得できます。並行リクエストは順番に処理します。失敗・中断時は結果ページから再生成へ進めます。結果はテーマ名と東京時刻を含む名前で保存され、左メニューから再表示できます。設定値は `growth-plants.json` と `web/growth-data.js`、計算は `web/growth-engine.js`、保存処理は `growth_web.py` にあります。資料と動作の数値を同時に更新してください。
 
 成長状態は `simulate_growth.cjs` が共通エンジンで計算し、`render_growth_scene.py` が `original_scene.py` の元シーンと `growth_geometry.py` の成長メッシュを使って描画します。土台・構造物・植物を同じ3Dシーンでレンダリングするため、遮蔽と影も計算されます。資料のアセット一覧のみ、事前に用意したPNGを掲載します。旧画像合成結果は保存したまま履歴から除外し、直接開いた場合は再生成を案内します。
@@ -67,9 +69,15 @@ blender -b --python-exit-code 1 --python garden-generation-dev-portal/render.py 
 
 ## テーマページ
 
-配置の生成手順と植物以外のアセット一覧はテーマごとに掲載します。現在、生成を試せるのは初夏の英国コテージガーデンです。春の英国ローズガーデンの資料では、共通アセットとビオラの成長段階を参照できます。
+配置の生成手順と植物以外のアセット一覧はテーマごとに掲載します。現在、生成を試せるのは初夏の英国コテージガーデンです。春の英国ローズガーデンの資料では、バラ24種と緑の植物2種の成長段階を参照できます。
 
 - [春の英国ローズガーデン](web/spring-rose.html) `/themes/spring-rose`
+
+ローズガーデンの配置は `python3 garden-generation-dev-portal/rose_layout.py 42` で JSON として確認できます。[完成形10例](web/spring-rose.html#gallery) のシードは `themes/spring-rose/gallery-seeds.json` に保存しています。再描画はリポジトリのルートから `blender -b --python-exit-code 1 --python garden-generation-dev-portal/render_rose_gallery.py` を実行します。末尾に `-- 42` を付けると、そのシードの完成画像を `web/assets/rose-garden-42.png` に出力します。
+
+[植物一覧](web/spring-rose.html#plants) では各バラの苗木・新葉・枝葉・つぼみ・開花を比較できます。`themes/spring-rose/plants/` に株・段階ごとの Blender コレクション、`web/assets/` に同名の透過 PNG があります。再作成にはリポジトリのルートで `blender -b --python-exit-code 1 --python garden-generation-dev-portal/build_rose_candidates.py` を実行します。
+
+ローズガーデン専用のツゲ（4段階）とアルケミラ（5段階）は、同じ場所に `rose-foliage-` 接頭辞で保存します。専用モデルと見本の再作成は `blender -b --python-exit-code 1 --python garden-generation-dev-portal/build_rose_foliage.py` を実行します。
 
 次の4テーマには章見出しを用意しています。
 
@@ -78,4 +86,4 @@ blender -b --python-exit-code 1 --python garden-generation-dev-portal/render.py 
 - 盛夏の英国ノットガーデン `/themes/midsummer-knot`
 - 秋の英国ボーダーガーデン `/themes/autumn-border`
 
-コテージガーデンの非植物アセット、ローズガーデンのレンガ縁とビオラの見本画像は、`blender -b --python-exit-code 1 --python garden-generation-dev-portal/render_theme_asset_previews.py` で再描画できます。
+コテージガーデンの非植物アセット、ローズガーデンのレンガ縁の見本画像は、`blender -b --python-exit-code 1 --python garden-generation-dev-portal/render_theme_asset_previews.py` で再描画できます。

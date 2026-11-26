@@ -5,6 +5,11 @@ TOOL=Path(__file__).resolve().parent
 output=Path(sys.argv[sys.argv.index('--')+1]).resolve()
 simulation=json.loads((output/'simulation.json').read_text())
 record=json.loads((output/'input.json').read_text())
+if record['theme'] == 'spring-rose':
+ sys.path.insert(0, str(TOOL))
+ from render_rose_gallery import render_growth
+ render_growth(output, record['config'], simulation)
+ sys.exit(0)
 if record['theme'] in ('white','autumn'):
  runpy.run_path(str(TOOL/'render_collection_theme.py'),run_name='__main__')
  sys.exit(0)

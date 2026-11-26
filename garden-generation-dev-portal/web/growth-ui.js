@@ -21,12 +21,6 @@
     const layoutField = form.elements.layoutSeed;
     const requestedLayout = new URLSearchParams(location.search).get('layoutSeed');
     if (requestedLayout !== null) layoutField.value = requestedLayout;
-    function updateLayoutField() {
-      layoutField.disabled = form.elements.theme.value !== 'cottage';
-      layoutField.parentElement.style.display = layoutField.disabled ? 'none' : '';
-    }
-    form.elements.theme.addEventListener('change', updateLayoutField);
-    updateLayoutField();
     const button = form.querySelector('button[type="submit"]');
     if (location.protocol === 'file:') {
       button.disabled = true;
@@ -74,7 +68,7 @@
     return;
   }
   const base = location.pathname.replace(/\/$/, '');
-  document.querySelector('#saved-input').textContent=`${data.theme} ／ ${input.theme === 'cottage' ? '配置シード ' + (input.layoutSeed ?? 0) + ' ／ ' : ''}成長シード ${input.seed} ／ 評価 ${input.ranks.map(rankLabel).join(' → ')} ／ Blenderレンダリング`;
+  document.querySelector('#saved-input').textContent=`${data.theme} ／ ${['cottage', 'spring-rose'].includes(input.theme) ? '配置シード ' + (input.layoutSeed ?? 0) + ' ／ ' : ''}成長シード ${input.seed} ／ 評価 ${input.ranks.map(rankLabel).join(' → ')} ／ Blenderレンダリング`;
   if (data.completionCheck) {
     const baseline = data.completionCheck;
     const summary = document.createElement('p');
@@ -128,7 +122,7 @@
       timer=setInterval(()=>{currentDay++;dayControl.value=String(currentDay);show();if(currentDay===7)stop();},1100);
     });
     download.hidden=false;
-    download.addEventListener('click',()=>{const a=document.createElement('a');a.href=base+'/simulation.json';a.download='cottage-growth.json';a.click();});
+    download.addEventListener('click',()=>{const a=document.createElement('a');a.href=base+'/simulation.json';a.download=`${input.theme}-growth.json`;a.click();});
     show();
   }
   await waitForRender();

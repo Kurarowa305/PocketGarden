@@ -19,3 +19,5 @@
 @media print {
   .asset-previews { grid-template-columns: repeat(3, 1fr); }
 }
+
+.results-gallery.rose-garden-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -1,7 +1,5 @@
 """Render isolated asset previews using the cottage scene's meshes and materials."""
-from math import cos, pi, sin
 from pathlib import Path
-from random import Random
 import runpy
 import sys
 
@@ -58,51 +56,6 @@ def render(scene, filename, objects, frame=None):
     bpy.ops.render.render(write_still=True)
 
 
-def viola_stage(env, stage):
-    """Build one stage of the compact, five-petalled viola used in the rose garden."""
-    env["batches"].clear()
-    ell, rod = env["ell"], env["rod"]
-    petals = env["mat"]("Viola pale violet petals", (.63, .44, .85))
-    throat = env["mat"]("Viola dark violet throat", (.30, .16, .53))
-    rng = Random(25)
-    for i in range((3, 7, 10, 12)[stage]):
-        angle = i * 2.4
-        x, y = cos(angle), sin(angle)
-        spread = rng.uniform(.025, .09) + stage * .026
-        z = rng.uniform(.04, .10)
-        rod("Leaf stalk", (0, 0, .02), (x * spread, y * spread, z), .004, env["stemmat"])
-        ell("Viola leaf", (x * spread, y * spread, z), (.027, .009, .043),
-            env["leaflight"] if i % 3 == 0 else env["leaf"], (x, y, .3))
-    for i in range((0, 0, 3, 5)[stage]):
-        angle = i * 2.4
-        x, y = .12 * cos(angle), .12 * sin(angle)
-        z = rng.uniform(.15, .22)
-        rod("Flower stem", (x / 3, y / 3, .03), (x, y, z), .005, env["stemmat"])
-        if stage == 2:
-            ell("Viola bud", (x, y, z), (.013, .010, .023), petals)
-            continue
-        for j in range(5):
-            angle = j * 2 * pi / 5 + .15
-            dx, dy = cos(angle), sin(angle)
-            length = .029 if j == 3 else .023
-            ell("Viola petal", (x + .023 * dx, y + .023 * dy, z - .012 * dy),
-                (.015, .005, length), petals, (dx, dy, -.5 * dy))
-        ell("Viola throat", (x, y - .005, z + .008), (.014, .011, .008), throat)
-        ell("Viola eye", (x, y - .009, z + .013), (.006, .006, .004), env["yellow"])
-
-    objects = []
-    for (name, material), (vertices, faces) in env["batches"].items():
-        mesh = bpy.data.meshes.new(name)
-        mesh.from_pydata(vertices, [], faces)
-        mesh.materials.append(bpy.data.materials[material])
-        for face in mesh.polygons:
-            face.use_smooth = True
-        obj = bpy.data.objects.new(name, mesh)
-        bpy.context.scene.collection.objects.link(obj)
-        objects.append(obj)
-    return objects
-
-
 def main():
     env = runpy.run_path(str(ROOT / "original_scene.py"))
     scene = bpy.context.scene
@@ -139,13 +92,6 @@ def main():
         objects = meshes_with_prefix(scene, "Garden walk and forecourt")
         render(scene, f"cottage-asset-paving-{style}", objects)
         bpy.data.objects.remove(objects[0], do_unlink=True)
-
-    fixed_frame = [Vector((x, y, z)) for x in (-.25, .25) for y in (-.25, .25) for z in (0, .28)]
-    for stage in range(4):
-        objects = viola_stage(env, stage)
-        render(scene, f"rose-viola-{stage}", objects, fixed_frame)
-        for obj in objects:
-            bpy.data.objects.remove(obj, do_unlink=True)
 
     plan = paving_plan("stone") | {
         "version": 2, "partitionRules": 4, "branch": "interior", "seed": 0,
