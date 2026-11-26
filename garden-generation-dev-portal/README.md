@@ -71,17 +71,28 @@ blender -b --python-exit-code 1 --python garden-generation-dev-portal/render.py 
 
 配置の生成手順と植物以外のアセット一覧はテーマごとに掲載します。現在、生成を試せるのは初夏の英国コテージガーデンです。春の英国ローズガーデンの資料では、バラ24種と緑の植物2種の成長段階を参照できます。
 
+- [春の英国ナチュラルガーデン](web/spring-natural.html) `/themes/spring-natural`
 - [春の英国ローズガーデン](web/spring-rose.html) `/themes/spring-rose`
 
 ローズガーデンの配置は `python3 garden-generation-dev-portal/rose_layout.py 42` で JSON として確認できます。[完成形10例](web/spring-rose.html#gallery) のシードは `themes/spring-rose/gallery-seeds.json` に保存しています。再描画はリポジトリのルートから `blender -b --python-exit-code 1 --python garden-generation-dev-portal/render_rose_gallery.py` を実行します。末尾に `-- 42` を付けると、そのシードの完成画像を `web/assets/rose-garden-42.png` に出力します。
+
+春の英国ナチュラルガーデンの[シード別の完成形10例](web/spring-natural.html#gallery)は、次のコマンドで再生成できます。末尾に `-- 42` を付けると、指定シードの完成庭を生成します。シードは 0〜4294967295 の整数です。
+
+```sh
+blender -b --python-exit-code 1 --python garden-generation-dev-portal/render_spring_natural_gallery.py
+```
+
+抽選済みのシードは `themes/spring-natural/gallery-seeds.json`、生成したシーンは同ディレクトリ下の `gardens/garden-<seed>.blend`、掲載画像は `web/assets/spring-natural-garden-<seed>.png` にあります。シーンは親ディレクトリの完成形アセットを相対パスで参照します。
+
 
 [植物一覧](web/spring-rose.html#plants) では各バラの苗木・新葉・枝葉・つぼみ・開花を比較できます。`themes/spring-rose/plants/` に株・段階ごとの Blender コレクション、`web/assets/` に同名の透過 PNG があります。再作成にはリポジトリのルートで `blender -b --python-exit-code 1 --python garden-generation-dev-portal/build_rose_candidates.py` を実行します。
 
 ローズガーデン専用のツゲ（4段階）とアルケミラ（5段階）は、同じ場所に `rose-foliage-` 接頭辞で保存します。専用モデルと見本の再作成は `blender -b --python-exit-code 1 --python garden-generation-dev-portal/build_rose_foliage.py` を実行します。
 
-次の4テーマには章見出しを用意しています。
+[ナチュラルガーデンの生成画面](/generate?theme=spring-natural)では、配置シードと成長シードを指定して0〜7日目を描画できます。[成長段階の図](web/spring-natural.html#growth)の再描画には `blender -b --python-exit-code 1 --python garden-generation-dev-portal/spring_natural_growth.py` を実行します。
 
-- 春の英国ナチュラルガーデン `/themes/spring-natural`
+次の3テーマには章見出しを用意しています。
+
 - 初夏の英国ホワイトガーデン `/themes/early-summer-white`
 - 盛夏の英国ノットガーデン `/themes/midsummer-knot`
 - 秋の英国ボーダーガーデン `/themes/autumn-border`

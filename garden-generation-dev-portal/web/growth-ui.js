@@ -38,7 +38,6 @@
       button.disabled = true;
       tell('庭を生成しています。');
       try {
-        GardenEngine.simulate(selectedData, selection.ranks, selection.seed);
         const response = await fetch('/growth-results', {
           method: 'POST', headers: {'Content-Type': 'application/json'},
           body: JSON.stringify(selection)
@@ -68,7 +67,7 @@
     return;
   }
   const base = location.pathname.replace(/\/$/, '');
-  document.querySelector('#saved-input').textContent=`${data.theme} ／ ${['cottage', 'spring-rose'].includes(input.theme) ? '配置シード ' + (input.layoutSeed ?? 0) + ' ／ ' : ''}成長シード ${input.seed} ／ 評価 ${input.ranks.map(rankLabel).join(' → ')} ／ Blenderレンダリング`;
+  document.querySelector('#saved-input').textContent=`${data.theme} ／ ${['cottage', 'spring-rose', 'spring-natural'].includes(input.theme) ? '配置シード ' + (input.layoutSeed ?? 0) + ' ／ ' : ''}成長シード ${input.seed} ／ 評価 ${input.ranks.map(rankLabel).join(' → ')} ／ Blenderレンダリング`;
   if (data.completionCheck) {
     const baseline = data.completionCheck;
     const summary = document.createElement('p');

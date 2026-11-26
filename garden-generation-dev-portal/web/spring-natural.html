@@ -1,5 +1,255 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>春の英国ナチュラルガーデン | Slumber-Garden</title><link rel="stylesheet" href="report.css"><link rel="stylesheet" href="growth.css"></head><body><a class="skip" href="#main">本文へ移動</a><aside class="page-sidebar"><nav aria-label="ページメニュー"><p class="sidebar-title">Slumber-Garden</p><p class="sidebar-category">仕組み</p><a href="seeds.html">配置と成長の仕組み</a><p class="sidebar-category">テーマ</p><a href="index.html">初夏の英国コテージガーデン</a><a href="spring-natural.html">春の英国ナチュラルガーデン</a><a href="spring-rose.html">春の英国ローズガーデン</a><a href="early-summer-white.html">初夏の英国ホワイトガーデン</a><a href="midsummer-knot.html">盛夏の英国ノットガーデン</a><a href="autumn-border.html">秋の英国ボーダーガーデン</a><p class="sidebar-category">試す</p><a href="generate.html">生成を試す</a><div id="sidebar-results" class="sidebar-results" aria-label="生成結果"></div></nav></aside><main class="wrap" id="main"><h1>春の英国ナチュラルガーデン</h1><p>準備中</p><nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#layout">1. 配置の生成手順</a></li><li><a href="#assets">2. 植物以外のアセット一覧</a></li><li><a href="#plants">3. 植物一覧と成長段階</a></li></ol></nav>
-<section id="layout"><h2>1. 配置の生成手順</h2></section>
-<section id="assets"><h2>2. 植物以外のアセット一覧</h2></section>
-<section id="plants"><h2>3. 植物一覧と成長段階</h2></section>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>春の英国ナチュラルガーデン | Slumber-Garden</title><link rel="stylesheet" href="report.css"><link rel="stylesheet" href="growth.css"><style>
+.natural-catalog {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;margin-top:1rem}
+.natural-catalog figure {border:1px solid var(--line);border-radius:.55rem;overflow:hidden;background:var(--panel)}
+.natural-catalog img {background:#eef1e7;object-fit:contain;max-height:15rem}
+.natural-catalog figcaption {padding:.85rem 1rem 1rem}
+.natural-catalog h3, .natural-catalog h4 {font-size:1.05rem;color:var(--ink);margin:.15rem 0 .4rem}
+.natural-catalog + h3 {margin-top:2rem}
+.natural-catalog small {color:var(--accent)}
+.natural-stages {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:1rem}
+.natural-stages figure {padding:.85rem;background:var(--panel);border:1px solid var(--line);border-radius:.55rem}
+.natural-stages img {display:block;width:100%;height:auto;background:#eef1e7}
+.natural-stages ol {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.25rem;padding:0;list-style:none;text-align:center}
+.natural-stages li {margin:0}
+.natural-stages small {display:block;color:var(--accent)}
+</style></head><body><a class="skip" href="#main">本文へ移動</a><aside class="page-sidebar"><nav aria-label="ページメニュー"><p class="sidebar-title">Slumber-Garden</p><p class="sidebar-category">仕組み</p><a href="seeds.html">配置と成長の仕組み</a><p class="sidebar-category">テーマ</p><a href="index.html">初夏の英国コテージガーデン</a><a href="spring-natural.html">春の英国ナチュラルガーデン</a><a href="spring-rose.html">春の英国ローズガーデン</a><a href="early-summer-white.html">初夏の英国ホワイトガーデン</a><a href="midsummer-knot.html">盛夏の英国ノットガーデン</a><a href="autumn-border.html">秋の英国ボーダーガーデン</a><p class="sidebar-category">試す</p><a href="generate.html">生成を試す</a><div id="sidebar-results" class="sidebar-results" aria-label="生成結果"></div></nav></aside><main class="wrap" id="main">
+<h1>春の英国ナチュラルガーデン</h1>
+<p class="lead">若葉の樹冠の下にシダと草が重なり、その間を土の小径が縫う。白い木製ベンチからは、葉の隙間にのぞく春の花を眺められる。</p>
+<nav class="toc" aria-label="目次"><h2>目次</h2><ol>
+  <li><a href="#layout">庭の全体方針</a></li>
+  <li><a href="#generation">配置シードによる生成手順</a></li>
+  <li><a href="#plants">植物の完成形（20種）</a></li>
+  <li><a href="#growth">植物の成長段階</a></li>
+  <li><a href="#assets">植物以外の完成形（3種）</a></li>
+  <li><a href="#gallery">シード別の完成形（10例）</a></li>
+</ol></nav>
+<section id="layout"><h2>庭の全体方針</h2>
+<p>地被を連続させ、その上に草本、低木、高木を重ねる。葉の形と高さの違いで、花のない場所にも密度をつくる。</p>
+<p>花は庭ごとに候補から一部の種類を選ぶ。選んだ花は小群を単位に、庭全体の生育に合う場所からランダムに位置を選ぶ。小径やベンチから離れた場所にも咲かせ、群れの間には緑だけのまとまりを広く残す。</p>
+<p>園路は踏まれた土が見える程度にし、両縁に草が入り込む余地を残す。ベンチは庭に一脚だけ置く。</p></section>
+<section id="generation">
+<h2>配置シードによる生成手順</h2>
+<ol>
+  <li><strong>土台と小径をつくる。</strong> 8 m 四方の腐葉土の土台に、手前から奥へ抜ける土の小径を一本通す。シードで左右の振れ幅、曲がりの位置と深さを決める。草が入り込んだ園路モデルを中心線に沿ってつなぎ、道幅にも緩い変化をつける。</li>
+  <li><strong>ベンチの場所を確保する。</strong> 大きく曲がる箇所の外側に、ベージュがかった白の木製ベンチを一脚置く。座面を小径の方に向け、足元を空ける。正面の見通しを遮る位置には低木や背の高い花を置かない。</li>
+  <li><strong>樹木で高さをつける。</strong> 奥側にフィールドメープルを1〜2本置き、樹木同士の間隔とベンチまでの距離を取る。小径で分かれた植え込みから場所を選び、セイヨウハシバミの株立ちで中層をつくる。</li>
+  <li><strong>花を選び、小群を散らす。</strong> 低い花9種から2〜4種、高い花6種から1〜2種を抽選する。庭全体から低い花のまとまりを9か所、高い花を4か所まで選ぶ。低い花は同種を3〜5群、高い花は2〜3群寄せる。株間を38 cm以上取り、園路やベンチにかかる場所は空ける。ウッドアネモネは木や低木の近くを選び、ほかの花はプリムローズを除いて高木の直下を避ける。</li>
+  <li><strong>株間を緑で満たす。</strong> 少しずつ位置をずらした候補点に、シダ、スゲ、セイヨウキヅタを重ねる。樹木の根元と花の周りは低いキヅタを優先し、ほかの場所ではシダとスゲがそれぞれまとまって見えるようにする。株ごとに大きさと向きを変える。</li>
+</ol>
+<p>全株を完成形で描画する。同じ配置シードを指定すると、小径、ベンチ、植物の種類と配置を再現できる。</p>
+</section>
+<section id="plants"><h2>植物の完成形</h2>
+<p>画像は各モデルの形が見える大きさに揃えている。花は一群、樹木と草本は一株が配置の単位となる。</p>
+<div class="natural-catalog">
+    <figure>
+      <a class="image-link" href="assets/spring-natural-field-maple.png"><img src="assets/spring-natural-field-maple.png" alt="フィールドメープルの完成モデル" width="384" height="384"></a>
+      <figcaption><small>高木</small><h3>フィールドメープル</h3><p>一本の幹から枝を張り、若葉が透ける樹冠をつくる。庭の奥か外周に置き、幹の下には低い植栽を重ねる。</p></figcaption>
+    </figure>
+    <figure>
+      <a class="image-link" href="assets/spring-natural-hazel.png"><img src="assets/spring-natural-hazel.png" alt="セイヨウハシバミの完成モデル" width="384" height="384"></a>
+      <figcaption><small>低木</small><h3>セイヨウハシバミ</h3><p>根元から複数の枝が広がる株立ち。高木の足元やベンチの背後で、樹冠と草丈の間を埋める。</p></figcaption>
+    </figure>
+    <figure>
+      <a class="image-link" href="assets/spring-natural-fern.png"><img src="assets/spring-natural-fern.png" alt="シダの完成モデル" width="384" height="384"></a>
+      <figcaption><small>中層</small><h3>シダ</h3><p>羽状の葉が弧を描いて開く。木陰や小径の外側に数株を寄せ、葉先が重なる奥行きをつくる。</p></figcaption>
+    </figure>
+    <figure>
+      <a class="image-link" href="assets/spring-natural-sedge.png"><img src="assets/spring-natural-sedge.png" alt="スゲの完成モデル" width="384" height="384"></a>
+      <figcaption><small>草本</small><h3>スゲ</h3><p>細長い葉が噴水状にしなる。シダの広い葉の間に繰り返し置き、小径の縁にも葉先を垂らす。</p></figcaption>
+    </figure>
+    <figure>
+      <a class="image-link" href="assets/spring-natural-ivy.png"><img src="assets/spring-natural-ivy.png" alt="セイヨウキヅタの完成モデル" width="384" height="384"></a>
+      <figcaption><small>地被</small><h3>セイヨウキヅタ</h3><p>地面をはうつるが放射状に広がる。高木や低木の株元をつなぎ、植栽の隙間から見える土を減らす。</p></figcaption>
+    </figure>
+</div>
+<h3 id="low-flowers">背が低めの花</h3>
+<div class="natural-catalog">
+    <figure>
+      <a class="image-link" href="assets/spring-natural-primrose.png"><img src="assets/spring-natural-primrose.png" alt="プリムローズの完成モデル" width="384" height="384"></a>
+      <figcaption><h4>プリムローズ</h4><p>低い葉の上に淡い黄色の花が集まる。草の切れ間に入る小群の候補。</p></figcaption>
+    </figure>
+    <figure>
+      <a class="image-link" href="assets/spring-natural-wood-anemone.png"><img src="assets/spring-natural-wood-anemone.png" alt="ウッドアネモネの完成モデル" width="384" height="384"></a>
+      <figcaption><h4>ウッドアネモネ</h4><p>細い茎の先に白い花が少し浮く。木漏れ日の入る株間に点在させる小群の候補。</p></figcaption>
+    </figure>
+    <figure>
+      <a class="image-link" href="assets/spring-natural-tulip.png"><img src="assets/spring-natural-tulip.png" alt="チューリップの完成モデル" width="384" height="384" loading="lazy"></a>
+      <figcaption><h4>チューリップ</h4><p>幅のある葉の上に、桃色の花びらがカップ状に立ち上がる。</p></figcaption>
+    </figure>
+    <figure>
+      <a class="image-link" href="assets/spring-natural-petunia.png"><img src="assets/spring-natural-petunia.png" alt="ペチュニアの完成モデル" width="384" height="384" loading="lazy"></a>
+      <figcaption><h4>ペチュニア</h4><p>横に広がる株に、赤紫のラッパ形の花が外を向いて開く。</p></figcaption>
+    </figure>
+    <figure>
+      <a class="image-link" href="assets/spring-natural-orlaya.png"><img src="assets/spring-natural-orlaya.png" alt="オルレアの完成モデル" width="384" height="384" loading="lazy"></a>
+      <figcaption><h4>オルレア</h4><p>細い花柄が傘の骨のように分かれ、白い小花が平らな房をつくる。</p></figcaption>
+    </figure>
+    <figure>
+      <a class="image-link" href="assets/spring-natural-poppy.png"><img src="assets/spring-natural-poppy.png" alt="ポピーの完成モデル" width="384" height="384" loading="lazy"></a>
+      <figcaption><h4>ポピー</h4><p>細い茎の先に朱色の花びらが広がり、中央に暗い花芯がのぞく。</p></figcaption>
+    </figure>
+    <figure>
+      <a class="image-link" href="assets/spring-natural-calamint.png"><img src="assets/spring-natural-calamint.png" alt="カラミンサの完成モデル" width="384" height="384" loading="lazy"></a>
+      <figcaption><h4>カラミンサ</h4><p>小さな対の葉の間に、淡い藤色の筒形の花が散る。</p></figcaption>
+    </figure>
+    <figure>
+      <a class="image-link" href="assets/spring-natural-pansy.png"><img src="assets/spring-natural-pansy.png" alt="パンジーの完成モデル" width="384" height="384" loading="lazy"></a>
+      <figcaption><h4>パンジー</h4><p>紫と黄の丸い花びらが重なり、中央の濃い模様が目を引く。</p></figcaption>
+    </figure>
+    <figure>
+      <a class="image-link" href="assets/spring-natural-viola.png"><img src="assets/spring-natural-viola.png" alt="ビオラの完成モデル" width="384" height="384" loading="lazy"></a>
+      <figcaption><h4>ビオラ</h4><p>薄紫の小花が低い株の上に数多く開く。パンジーより一輪が小さい。</p></figcaption>
+    </figure>
+</div>
+<h3 id="tall-flowers">背が高めの花</h3>
+<div class="natural-catalog">
+    <figure>
+      <a class="image-link" href="assets/spring-natural-foxglove.png"><img src="assets/spring-natural-foxglove.png" alt="ジギタリスの完成モデル" width="384" height="384" loading="lazy"></a>
+      <figcaption><h4>ジギタリス</h4><p>長い花穂に、ローズピンクの筒形の花がうつむいて並ぶ。</p></figcaption>
+    </figure>
+    <figure>
+      <a class="image-link" href="assets/spring-natural-allium.png"><img src="assets/spring-natural-allium.png" alt="アリウムの完成モデル" width="384" height="384" loading="lazy"></a>
+      <figcaption><h4>アリウム</h4><p>長い茎の先で紫の星形の小花が球をつくり、株元には帯状の葉が伸びる。</p></figcaption>
+    </figure>
+    <figure>
+      <a class="image-link" href="assets/spring-natural-salvia.png"><img src="assets/spring-natural-salvia.png" alt="サルビアの完成モデル" width="384" height="384" loading="lazy"></a>
+      <figcaption><h4>サルビア</h4><p>細い穂の周りに、青紫の小花が段をつくる。</p></figcaption>
+    </figure>
+    <figure>
+      <a class="image-link" href="assets/spring-natural-lupin.png"><img src="assets/spring-natural-lupin.png" alt="ルピナスの完成モデル" width="384" height="384" loading="lazy"></a>
+      <figcaption><h4>ルピナス</h4><p>手のひら状の葉から、紫の蝶形の花を重ねた太い穂が立ち上がる。</p></figcaption>
+    </figure>
+    <figure>
+      <a class="image-link" href="assets/spring-natural-snapdragon.png"><img src="assets/spring-natural-snapdragon.png" alt="キンギョソウの完成モデル" width="384" height="384" loading="lazy"></a>
+      <figcaption><h4>キンギョソウ</h4><p>上下の唇のようにふくらんだ杏色の花が、茎の上部に並ぶ。</p></figcaption>
+    </figure>
+    <figure>
+      <a class="image-link" href="assets/spring-natural-campanula.png"><img src="assets/spring-natural-campanula.png" alt="カンパニュラの完成モデル" width="384" height="384" loading="lazy"></a>
+      <figcaption><h4>カンパニュラ</h4><p>枝分かれした花柄の先で、青紫の釣鐘形の花が外向きに垂れる。</p></figcaption>
+    </figure>
+</div></section>
+<section id="growth"><h2>植物の成長段階</h2>
+<p>0日目は土台・小径・ベンチが見える。1日目から植え付けが始まり、各株は植え付け時の0ポイントから育つ。「ぐっすり」は翌日以降に6ポイント、「すやすや」と未記録は4ポイントずつ加算する。植え付け数は一日あたり全配置数の3分の1または5分の1（端数切り上げ）。</p>
+<p>各図は左から順に4段階を同じ縮尺で示す。数値は基準の累積ポイントで、実際の到達値と植え付け順は成長シードで変わる。結果画面では各株の段階・累積ポイント・次の到達値を確認できる。<a href="generate.html?theme=spring-natural">この庭を生成する</a></p>
+<div class="natural-stages">
+  <figure><h3>フィールドメープル</h3>
+    <img src="assets/spring-natural-stages-field-maple.png" width="1024" height="256" loading="lazy" alt="フィールドメープルが植え付けから完成形へ育つ4段階">
+    <figcaption><ol><li><small>0 pt</small>幼木</li><li><small>4 pt</small>若木</li><li><small>9 pt</small>樹冠が広がる</li><li><small>16 pt</small>高木の姿に育つ</li></ol></figcaption></figure>
+  <figure><h3>セイヨウハシバミ</h3>
+    <img src="assets/spring-natural-stages-hazel.png" width="1024" height="256" loading="lazy" alt="セイヨウハシバミが植え付けから完成形へ育つ4段階">
+    <figcaption><ol><li><small>0 pt</small>小さな株立ち</li><li><small>4 pt</small>枝が伸びる</li><li><small>9 pt</small>茂みが広がる</li><li><small>16 pt</small>株立ちが茂る</li></ol></figcaption></figure>
+  <figure><h3>シダ</h3>
+    <img src="assets/spring-natural-stages-fern.png" width="1024" height="256" loading="lazy" alt="シダが植え付けから完成形へ育つ4段階">
+    <figcaption><ol><li><small>0 pt</small>小さなシダ</li><li><small>4 pt</small>葉が伸びる</li><li><small>9 pt</small>羽状の葉が広がる</li><li><small>16 pt</small>葉が弧を描く</li></ol></figcaption></figure>
+  <figure><h3>スゲ</h3>
+    <img src="assets/spring-natural-stages-sedge.png" width="1024" height="256" loading="lazy" alt="スゲが植え付けから完成形へ育つ4段階">
+    <figcaption><ol><li><small>0 pt</small>小さな草株</li><li><small>4 pt</small>細葉が伸びる</li><li><small>9 pt</small>葉束が広がる</li><li><small>16 pt</small>葉がしだれる</li></ol></figcaption></figure>
+  <figure><h3>セイヨウキヅタ</h3>
+    <img src="assets/spring-natural-stages-ivy.png" width="1024" height="256" loading="lazy" alt="セイヨウキヅタが植え付けから完成形へ育つ4段階">
+    <figcaption><ol><li><small>0 pt</small>小さなつる</li><li><small>4 pt</small>つるが伸びる</li><li><small>9 pt</small>葉が広がる</li><li><small>16 pt</small>地表を覆う</li></ol></figcaption></figure>
+  <figure><h3>プリムローズ</h3>
+    <img src="assets/spring-natural-stages-primrose.png" width="1024" height="256" loading="lazy" alt="プリムローズが植え付けから完成形へ育つ4段階">
+    <figcaption><ol><li><small>0 pt</small>小苗</li><li><small>4 pt</small>茎葉が育つ</li><li><small>9 pt</small>咲き始め</li><li><small>16 pt</small>花が咲きそろう</li></ol></figcaption></figure>
+  <figure><h3>ウッドアネモネ</h3>
+    <img src="assets/spring-natural-stages-wood-anemone.png" width="1024" height="256" loading="lazy" alt="ウッドアネモネが植え付けから完成形へ育つ4段階">
+    <figcaption><ol><li><small>0 pt</small>小苗</li><li><small>4 pt</small>茎葉が育つ</li><li><small>9 pt</small>咲き始め</li><li><small>16 pt</small>白い花が開く</li></ol></figcaption></figure>
+  <figure><h3>チューリップ</h3>
+    <img src="assets/spring-natural-stages-tulip.png" width="1024" height="256" loading="lazy" alt="チューリップが植え付けから完成形へ育つ4段階">
+    <figcaption><ol><li><small>0 pt</small>小苗</li><li><small>4 pt</small>茎葉が育つ</li><li><small>9 pt</small>咲き始め</li><li><small>16 pt</small>杯形の花が開く</li></ol></figcaption></figure>
+  <figure><h3>ペチュニア</h3>
+    <img src="assets/spring-natural-stages-petunia.png" width="1024" height="256" loading="lazy" alt="ペチュニアが植え付けから完成形へ育つ4段階">
+    <figcaption><ol><li><small>0 pt</small>小苗</li><li><small>4 pt</small>茎葉が育つ</li><li><small>9 pt</small>咲き始め</li><li><small>16 pt</small>花が咲きそろう</li></ol></figcaption></figure>
+  <figure><h3>オルレア</h3>
+    <img src="assets/spring-natural-stages-orlaya.png" width="1024" height="256" loading="lazy" alt="オルレアが植え付けから完成形へ育つ4段階">
+    <figcaption><ol><li><small>0 pt</small>小苗</li><li><small>4 pt</small>茎葉が育つ</li><li><small>9 pt</small>咲き始め</li><li><small>16 pt</small>白い花房が広がる</li></ol></figcaption></figure>
+  <figure><h3>ポピー</h3>
+    <img src="assets/spring-natural-stages-poppy.png" width="1024" height="256" loading="lazy" alt="ポピーが植え付けから完成形へ育つ4段階">
+    <figcaption><ol><li><small>0 pt</small>小苗</li><li><small>4 pt</small>茎葉が育つ</li><li><small>9 pt</small>咲き始め</li><li><small>16 pt</small>花が咲きそろう</li></ol></figcaption></figure>
+  <figure><h3>カラミンサ</h3>
+    <img src="assets/spring-natural-stages-calamint.png" width="1024" height="256" loading="lazy" alt="カラミンサが植え付けから完成形へ育つ4段階">
+    <figcaption><ol><li><small>0 pt</small>小苗</li><li><small>4 pt</small>茎葉が育つ</li><li><small>9 pt</small>咲き始め</li><li><small>16 pt</small>花が咲きそろう</li></ol></figcaption></figure>
+  <figure><h3>パンジー</h3>
+    <img src="assets/spring-natural-stages-pansy.png" width="1024" height="256" loading="lazy" alt="パンジーが植え付けから完成形へ育つ4段階">
+    <figcaption><ol><li><small>0 pt</small>小苗</li><li><small>4 pt</small>茎葉が育つ</li><li><small>9 pt</small>咲き始め</li><li><small>16 pt</small>花が咲きそろう</li></ol></figcaption></figure>
+  <figure><h3>ビオラ</h3>
+    <img src="assets/spring-natural-stages-viola.png" width="1024" height="256" loading="lazy" alt="ビオラが植え付けから完成形へ育つ4段階">
+    <figcaption><ol><li><small>0 pt</small>小苗</li><li><small>4 pt</small>茎葉が育つ</li><li><small>9 pt</small>咲き始め</li><li><small>16 pt</small>花が咲きそろう</li></ol></figcaption></figure>
+  <figure><h3>ジギタリス</h3>
+    <img src="assets/spring-natural-stages-foxglove.png" width="1024" height="256" loading="lazy" alt="ジギタリスが植え付けから完成形へ育つ4段階">
+    <figcaption><ol><li><small>0 pt</small>小苗</li><li><small>4 pt</small>茎葉が育つ</li><li><small>9 pt</small>咲き始め</li><li><small>16 pt</small>花が咲きそろう</li></ol></figcaption></figure>
+  <figure><h3>アリウム</h3>
+    <img src="assets/spring-natural-stages-allium.png" width="1024" height="256" loading="lazy" alt="アリウムが植え付けから完成形へ育つ4段階">
+    <figcaption><ol><li><small>0 pt</small>小苗</li><li><small>4 pt</small>茎葉が育つ</li><li><small>9 pt</small>咲き始め</li><li><small>16 pt</small>球形の花が開く</li></ol></figcaption></figure>
+  <figure><h3>サルビア</h3>
+    <img src="assets/spring-natural-stages-salvia.png" width="1024" height="256" loading="lazy" alt="サルビアが植え付けから完成形へ育つ4段階">
+    <figcaption><ol><li><small>0 pt</small>小苗</li><li><small>4 pt</small>茎葉が育つ</li><li><small>9 pt</small>咲き始め</li><li><small>16 pt</small>花が咲きそろう</li></ol></figcaption></figure>
+  <figure><h3>ルピナス</h3>
+    <img src="assets/spring-natural-stages-lupin.png" width="1024" height="256" loading="lazy" alt="ルピナスが植え付けから完成形へ育つ4段階">
+    <figcaption><ol><li><small>0 pt</small>小苗</li><li><small>4 pt</small>茎葉が育つ</li><li><small>9 pt</small>咲き始め</li><li><small>16 pt</small>花が咲きそろう</li></ol></figcaption></figure>
+  <figure><h3>キンギョソウ</h3>
+    <img src="assets/spring-natural-stages-snapdragon.png" width="1024" height="256" loading="lazy" alt="キンギョソウが植え付けから完成形へ育つ4段階">
+    <figcaption><ol><li><small>0 pt</small>小苗</li><li><small>4 pt</small>茎葉が育つ</li><li><small>9 pt</small>咲き始め</li><li><small>16 pt</small>花が咲きそろう</li></ol></figcaption></figure>
+  <figure><h3>カンパニュラ</h3>
+    <img src="assets/spring-natural-stages-campanula.png" width="1024" height="256" loading="lazy" alt="カンパニュラが植え付けから完成形へ育つ4段階">
+    <figcaption><ol><li><small>0 pt</small>小苗</li><li><small>4 pt</small>茎葉が育つ</li><li><small>9 pt</small>咲き始め</li><li><small>16 pt</small>釣鐘形の花が開く</li></ol></figcaption></figure>
+</div></section>
+<section id="assets"><h2>植物以外の完成形</h2>
+<div class="natural-catalog">
+    <figure>
+      <a class="image-link" href="assets/spring-natural-soil.png"><img src="assets/spring-natural-soil.png" alt="腐葉土の土台の完成モデル" width="384" height="384"></a>
+      <figcaption><small>地形</small><h3>腐葉土の土台</h3><p>表面は暗い腐葉土、側面は明るい土色。庭全体を支え、密植した株の隙間にも土がのぞく。</p></figcaption>
+    </figure>
+    <figure>
+      <a class="image-link" href="assets/spring-natural-path.png"><img src="assets/spring-natural-path.png" alt="踏み分けた土の小径の完成モデル" width="384" height="384"></a>
+      <figcaption><small>園路</small><h3>踏み分けた土の小径</h3><p>幅が揺れる土の帯に、両縁から草が入り込む。曲がりをつないで、入口からベンチまで歩ける幅を残す。</p></figcaption>
+    </figure>
+    <figure>
+      <a class="image-link" href="assets/spring-natural-bench.png"><img src="assets/spring-natural-bench.png" alt="ベージュがかった白い木製ベンチ。板の縁がところどころ欠けて木地が見える" width="384" height="384"></a>
+      <figcaption><small>構造物</small><h3>白い木製ベンチ</h3><p>ベージュがかった白い塗装が残るベンチを一脚。座面の前縁と背板の角がところどころ欠け、木地がのぞく。小径の脇に置き、正面は地被や低い草で視界を開ける。</p></figcaption>
+    </figure>
+</div></section>
+<section id="gallery"><h2>シード別の完成形</h2>
+<p>32ビットの配置シードから無作為に選んだ10例。すべて同じ縮尺・視点で描画した。画像を選ぶと拡大できる。花は一群、樹木と葉ものは一株を単位に数えている。</p>
+<div class="results-gallery">
+  <figure class="render">
+    <a class="image-link" href="assets/spring-natural-garden-416438049.png"><img src="assets/spring-natural-garden-416438049.png" alt="配置シード416438049の完成庭。高木1本、花47群" width="960" height="960" loading="lazy"></a>
+    <figcaption><strong>配置シード 416438049</strong><br>高木1本を含む緑272株 ／ 花47群<br>プリムローズ・チューリップ・ペチュニア・キンギョソウ</figcaption>
+  </figure>
+  <figure class="render">
+    <a class="image-link" href="assets/spring-natural-garden-2671689254.png"><img src="assets/spring-natural-garden-2671689254.png" alt="配置シード2671689254の完成庭。高木1本、花43群" width="960" height="960" loading="lazy"></a>
+    <figcaption><strong>配置シード 2671689254</strong><br>高木1本を含む緑268株 ／ 花43群<br>プリムローズ・ウッドアネモネ・チューリップ・ポピー・ジギタリス</figcaption>
+  </figure>
+  <figure class="render">
+    <a class="image-link" href="assets/spring-natural-garden-2017313088.png"><img src="assets/spring-natural-garden-2017313088.png" alt="配置シード2017313088の完成庭。高木2本、花45群" width="960" height="960" loading="lazy"></a>
+    <figcaption><strong>配置シード 2017313088</strong><br>高木2本を含む緑265株 ／ 花45群<br>オルレア・パンジー・ジギタリス・ルピナス</figcaption>
+  </figure>
+  <figure class="render">
+    <a class="image-link" href="assets/spring-natural-garden-1992768977.png"><img src="assets/spring-natural-garden-1992768977.png" alt="配置シード1992768977の完成庭。高木1本、花47群" width="960" height="960" loading="lazy"></a>
+    <figcaption><strong>配置シード 1992768977</strong><br>高木1本を含む緑269株 ／ 花47群<br>チューリップ・ポピー・カラミンサ・パンジー・カンパニュラ</figcaption>
+  </figure>
+  <figure class="render">
+    <a class="image-link" href="assets/spring-natural-garden-1484653248.png"><img src="assets/spring-natural-garden-1484653248.png" alt="配置シード1484653248の完成庭。高木2本、花43群" width="960" height="960" loading="lazy"></a>
+    <figcaption><strong>配置シード 1484653248</strong><br>高木2本を含む緑281株 ／ 花43群<br>チューリップ・カラミンサ・ビオラ・アリウム</figcaption>
+  </figure>
+  <figure class="render">
+    <a class="image-link" href="assets/spring-natural-garden-4025111320.png"><img src="assets/spring-natural-garden-4025111320.png" alt="配置シード4025111320の完成庭。高木2本、花50群" width="960" height="960" loading="lazy"></a>
+    <figcaption><strong>配置シード 4025111320</strong><br>高木2本を含む緑275株 ／ 花50群<br>プリムローズ・カラミンサ・ビオラ・サルビア・ルピナス</figcaption>
+  </figure>
+  <figure class="render">
+    <a class="image-link" href="assets/spring-natural-garden-2066715327.png"><img src="assets/spring-natural-garden-2066715327.png" alt="配置シード2066715327の完成庭。高木1本、花46群" width="960" height="960" loading="lazy"></a>
+    <figcaption><strong>配置シード 2066715327</strong><br>高木1本を含む緑260株 ／ 花46群<br>カラミンサ・ビオラ・ジギタリス・アリウム</figcaption>
+  </figure>
+  <figure class="render">
+    <a class="image-link" href="assets/spring-natural-garden-1248047171.png"><img src="assets/spring-natural-garden-1248047171.png" alt="配置シード1248047171の完成庭。高木1本、花46群" width="960" height="960" loading="lazy"></a>
+    <figcaption><strong>配置シード 1248047171</strong><br>高木1本を含む緑264株 ／ 花46群<br>ウッドアネモネ・オルレア・パンジー・ビオラ・カンパニュラ</figcaption>
+  </figure>
+  <figure class="render">
+    <a class="image-link" href="assets/spring-natural-garden-2309410621.png"><img src="assets/spring-natural-garden-2309410621.png" alt="配置シード2309410621の完成庭。高木2本、花41群" width="960" height="960" loading="lazy"></a>
+    <figcaption><strong>配置シード 2309410621</strong><br>高木2本を含む緑275株 ／ 花41群<br>ウッドアネモネ・チューリップ・ビオラ・ジギタリス・キンギョソウ</figcaption>
+  </figure>
+  <figure class="render">
+    <a class="image-link" href="assets/spring-natural-garden-862224474.png"><img src="assets/spring-natural-garden-862224474.png" alt="配置シード862224474の完成庭。高木2本、花44群" width="960" height="960" loading="lazy"></a>
+    <figcaption><strong>配置シード 862224474</strong><br>高木2本を含む緑274株 ／ 花44群<br>プリムローズ・ペチュニア・オルレア・ポピー・アリウム・サルビア</figcaption>
+  </figure>
+</div></section>
 </main><script src="site-nav.js"></script></body></html>

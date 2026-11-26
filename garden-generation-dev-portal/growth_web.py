@@ -1,5 +1,4 @@
 """Local growth-PoC pages and validated, persistent simulation inputs."""
-from procedural_cottage import prepare
 from datetime import datetime
 from html import escape
 import json
@@ -15,6 +14,7 @@ PAGES = TOOL / "web"
 RESULTS = TOOL / "generated" / "growth-results"
 RESULT_PATH = re.compile(r"/growth-results/([a-f0-9]{32})")
 THEMES = {"cottage": TOOL / "growth-plants.json", "spring-rose": TOOL / "themes/spring-rose/growth.json"}
+THEMES["spring-natural"] = TOOL / "themes/spring-natural/growth.json"
 THEME_PAGES = {"spring-natural", "spring-rose", "early-summer-white", "midsummer-knot", "autumn-border"}
 STATIC = {"seeds.html", "generate.html", "growth.css", "growth-data.js", "growth-engine.js",
           "growth-sprites.js", "growth-ui.js", "site-nav.js"} | {
@@ -132,7 +132,11 @@ def handle_post(handler):
         return True
     try:
         if theme == "cottage":
+            from procedural_cottage import prepare
             config = prepare(config, layout_seed, seed)
+        elif theme == "spring-natural":
+            from spring_natural_layout import prepare_growth
+            config = prepare_growth(config, layout_seed)
         elif theme == "spring-rose":
             from rose_layout import layout
             ground = layout(layout_seed)
