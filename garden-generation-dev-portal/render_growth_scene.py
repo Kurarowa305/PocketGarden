@@ -7,6 +7,11 @@ output=Path(args[0]).resolve()
 portal_preview='--portal-preview' in args[1:]
 simulation=json.loads((output/'simulation.json').read_text())
 record=json.loads((output/'input.json').read_text())
+if record['theme'] == 'autumn-border':
+ sys.path.insert(0, str(TOOL))
+ from autumn_border_growth import render_days
+ render_days(output, record, simulation)
+ sys.exit(0)
 if record['theme'] == 'early-summer-white':
  sys.path.insert(0, str(TOOL))
  from white_garden_growth import render_days

@@ -12,7 +12,6 @@ sys.path.insert(0, str(ROOT))
 from build_spring_natural import UP, blade, board, branch, direction, export, mesh, petal
 
 from autumn_border_additions import ADDITIONS
-from autumn_border_ornaments import ORNAMENTS
 
 THEME = "autumn-border"
 MODELS = ROOT / "themes" / THEME
@@ -159,9 +158,10 @@ def spiraea():
 
 
 def gravel():
-    board("Compacted gravel",(0,0,-.018),(8,2,.036),(.24,.21,.16))
-    for _ in range(42000):
-        p = Vector((rng.uniform(-3.99,3.99),rng.uniform(-.99,.99),.001))
+    from autumn_border_layout import PATH_WIDTH
+    board("Compacted gravel",(0,0,-.018),(8,PATH_WIDTH,.036),(.24,.21,.16))
+    for _ in range(round(8*PATH_WIDTH*2625)):
+        p = Vector((rng.uniform(-3.99,3.99),rng.uniform(-PATH_WIDTH/2+.012,PATH_WIDTH/2-.012),.001))
         r = rng.uniform(.003,.010)
         a = rng.random()*tau
         rim = [p+direction(a+j*tau/5)*r*rng.uniform(.69,1.18) for j in range(5)]
@@ -191,8 +191,25 @@ def brick():
     links.new(bump.outputs[0],shader.inputs["Normal"])
 
 
+def oak_rail(start, end, width, depth, color):
+    """A chamfered timber with long grain lines following its axis."""
+    start, end = Vector(start), Vector(end)
+    rotation = (end-start).to_track_quat('Z','Y')
+    w,d = width/2,depth/2
+    cut = min(w,d)*.25
+    profile = [(-w+cut,-d),(w-cut,-d),(w,-d+cut),(w,d-cut),
+               (w-cut,d),(-w+cut,d),(-w,d-cut),(-w,-d+cut)]
+    verts = [point+rotation@Vector((x,y,0)) for point in (start,end) for x,y in profile]
+    faces = [(i,(i+1)%8,(i+1)%8+8,i+8) for i in range(8)]
+    mesh("Worn oak",verts,faces+[tuple(reversed(range(8))),tuple(range(8,16))],color)
+    for i in range(4):
+        offset = rotation@Vector((w*(-.61+i*.36),-d-.00015,0))
+        p = start.lerp(end,.09+.07*i)+offset
+        q = start.lerp(end,.73+.046*i)+offset
+        mesh("Oak grain",[p,q,q+rotation@Vector((.0015,0,0))],[(0,1,2)],(.16,.095,.048))
+
+
 def fence(low=False):
-    from autumn_border_ornaments import oak_rail
     timber = (.25,.209,.148)
     height = .48 if low else 2.20
     rails = (.18,.39) if low else (.39,.95,1.52,2.10)
@@ -257,8 +274,8 @@ def garden_base(side):
 
 
 
-def build_scene(seed):
-    from autumn_border_layout import layout, ORNAMENT_BOUNDS
+def build_scene(seed, growth_objects=None):
+    from autumn_border_layout import layout
     length, boundary, units = layout(seed)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     modules = {}
@@ -274,11 +291,11 @@ def build_scene(seed):
             for name,col in modules.items()}
     structures = {"turf","gravel","bed","brick","fence","low-fence","brick-wall"}
     tallest = max(u.z + u.scale[2]*tops[u.asset] for u in units
-                  if u.asset not in structures and u.asset not in ORNAMENT_BOUNDS)
+                  if u.asset not in structures)
     scene = bpy.context.scene
 
     garden_base(length)
-    for unit in units:
+    for i, unit in enumerate(units):
         obj = bpy.data.objects.new(unit.asset, None)
         scene.collection.objects.link(obj)
         obj.instance_type = 'COLLECTION'
@@ -288,6 +305,8 @@ def build_scene(seed):
         if unit.asset == boundary:
             obj.scale.z = tallest/tops[boundary]
         obj.rotation_euler.z = unit.angle
+        if growth_objects is not None and unit.asset not in structures:
+            growth_objects[f"plant-{i}"] = obj
     scene["layout_seed"] = str(seed)
     scene["length_m"] = length
     scene["fenced"] = boundary == "fence"
@@ -330,7 +349,7 @@ BUILDERS = [
     ("sesleria", lambda: grass("sesleria")), ("aster", autumn_flower), ("spiraea", spiraea),
     ("dahlia", lambda: autumn_flower(True)), ("panicum", lambda: grass("panicum")),
     ("calamagrostis", lambda: grass("calamagrostis")), ("gravel", gravel),
-    ("brick", brick), ("fence", fence), ("low-fence", lambda: fence(low=True)), ("brick-wall", brick_wall), *ADDITIONS, *ORNAMENTS,
+    ("brick", brick), ("fence", fence), ("low-fence", lambda: fence(low=True)), ("brick-wall", brick_wall), *ADDITIONS,
 ]
 
 

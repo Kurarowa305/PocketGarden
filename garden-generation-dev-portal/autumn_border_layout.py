@@ -4,10 +4,7 @@ from math import pi, tau
 from random import Random
 
 
-# Model footprint along the path (left, right) and towards the edging.
-ORNAMENT_BOUNDS = {"birdbath":(-.32,.32,.32), "sundial":(-.22,.22,.22),
-                   "watering-can":(-.156,.411,.156), "ladder":(-.28,.28,.30),
-                   "chair":(-.25,.25,.27)}
+PATH_WIDTH = 1.0
 
 
 @dataclass(frozen=True)
@@ -25,9 +22,8 @@ def layout(seed):
         raise ValueError("Expected an unsigned 32-bit layout seed")
     rng = Random(seed)
     length = 8.0  # Same footprint as the spring natural garden.
-    path_width = 2.0
     brick_width = .135
-    bed_start = (path_width / 2) + brick_width
+    bed_start = (PATH_WIDTH / 2) + brick_width
     bed_width = length/2 - bed_start
     boundary = rng.choice(("fence", "brick-wall"))
     surface = rng.choice(("gravel", "turf"))
@@ -92,24 +88,17 @@ def layout(seed):
             drift(middle,.39,depth,facing,stagger)
         for depth, stagger in ((.548,.30),(.652,.70),(.756,.30),(.860,.70),(.946,.30)):
             drift(back,.48,depth,facing,stagger)
-    sites = [(x,side) for x in (-2.7,0,2.7) for side in (-1,1)]
-    remaining = list(ORNAMENT_BOUNDS)
-    for x,side in rng.sample(sites,rng.randint(1,2)):
-        group = rng.sample(remaining,rng.randint(1,2))
-        angle = 0 if side>0 else pi
-        center = x+rng.uniform(-.55,.55)
-        rims = []
-        for kind in group:
-            left,right,depth = ORNAMENT_BOUNDS[kind]
-            rims.append((left,right,depth) if side>0 else (-right,-left,depth))
-        gap = rng.uniform(.025,.05)
-        width = sum(right-left for left,right,_ in rims)+gap*(len(group)-1)
-        cursor = center-width/2
-        for kind,(left,right,depth) in zip(group,rims):
-            units.append(Unit(kind,cursor-left,side*(path_width/2-depth-.025),paving_z,angle))
-            cursor += right-left+gap
-            remaining.remove(kind)
     # With the fixed diagonal camera, the near end is on the left on the Y axis.
     if seed % 2:
         units = [replace(u, x=-u.y, y=u.x, angle=u.angle + pi/2) for u in units]
     return length, boundary, units
+
+
+def prepare_growth(config, seed):
+    from math import ceil
+    species = {p["id"] for p in config["plants"]}
+    slots = [dict(id=f"plant-{i}", species=u.asset, x=u.x, y=u.y, scale=u.scale[0])
+             for i,u in enumerate(layout(seed)[2]) if u.asset in species]
+    planting = {rank: ceil(len(slots)/days) for rank,days in
+                (("gussuri",3), ("suyasuya",5), ("missing",5))}
+    return dict(config, layout=slots, planting=planting)

@@ -86,7 +86,9 @@ def miscanthus():
                 blade(node.lerp(tip,k/12),b+k,.016,.0014,.025,.004,(.72,.62,.49))
 
 
-def turf(length=8, width=2):
+def turf():
+    from autumn_border_layout import PATH_WIDTH
+    length, width = 8, PATH_WIDTH
     # One continuous sod surface; scatter blades across its full footprint.
     board("Mown turf",(0,0,-.018),(length,width,.036),(.084,.155,.047))
     grass_rng = Random(1802)
