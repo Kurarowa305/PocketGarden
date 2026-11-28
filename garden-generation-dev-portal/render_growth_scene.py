@@ -37,19 +37,30 @@ sys.path.insert(0, str(TOOL))
 from cottage_species import SPECIES, draw
 from cottage_layout import place_meshes
 ground = record['config'].get('groundPlan')
+lawn_mask = None
 if ground:
  from render_cottage_ground import build_ground
- build_ground(env, simulation['layout'], ground)
+ lawn_mask = build_ground(env, simulation['layout'], ground)
 else:
  place_meshes(scene, env['units'], simulation['layout'], record['config'].get('arborOffset', 0))
-original={unit['id']:[o for o in scene.objects if o.type=='MESH' and (o.name==unit['id'] or o.name.startswith(unit['id']+'.'))] for unit in simulation['layout']}
+original={unit['id']:[o for o in scene.objects if o.name==unit['id'] or o.name.startswith(unit['id']+'.')] for unit in simulation['layout']}
 assert set(original)=={p['id'] for p in simulation['layout']}
 assert all(original.values())
-env['batches'].clear()
-env['seedmat']=env['mat']('Seed',(.47,.24,.10))
-env['colors']={key:env[color] for key,color in dict(delphinium='blue',foxglove='fox',salvia='purple',nepeta='lilac',geranium='purple',alchemilla='lime',orlaya='white',rose='pinklight',mock='white',climber='pink',potted='white').items()}
-exec((TOOL/'growth_geometry.py').read_text(),env)
+if lawn_mask is None:
+ env['batches'].clear()
+ env['seedmat']=env['mat']('Seed',(.47,.24,.10))
+ env['colors']={key:env[color] for key,color in dict(delphinium='blue',foxglove='fox',salvia='purple',nepeta='lilac',geranium='purple',alchemilla='lime',orlaya='white',rose='pinklight',mock='white',climber='pink',potted='white').items()}
+ exec((TOOL/'growth_geometry.py').read_text(),env)
 plants={p['id']:p for p in record['config']['plants']}
+if lawn_mask is not None:
+ from cottage_mature import load_growth_stages
+ species = {unit['species'] for unit in simulation['layout']}
+ stages = load_growth_stages(species, lawn_mask, ground['tileExtent'])
+ for key in species:
+  for index in range(len(plants[key]['stages'])-1):
+   if (key,index) not in stages:
+    raise ValueError(f'Missing cottage stage {key} {index}')
+ mature = {key:objects[0].instance_collection for key,objects in original.items()}
 def status(**fields):
  temporary=output/'status.tmp'
  temporary.write_text(json.dumps(fields,ensure_ascii=False));temporary.replace(output/'status.json')
@@ -58,7 +69,16 @@ for day in simulation['days']:
  temporary_objects=[]
  for unit in day['plants']:
   final=unit['stage']==len(plants[unit['species']]['stages'])-1
-  for ob in original[unit['id']]:ob.hide_render=not final
+  if lawn_mask is not None:
+   stage = unit['stage']
+   for ob in original[unit['id']]:
+    ob.hide_render = ob.hide_viewport = stage < 0
+    if stage >= 0:
+     ob.instance_collection = mature[unit['id']] if final else stages[unit['species'],stage]
+   continue
+  for ob in original[unit['id']]:
+   ob.hide_render=not final
+   ob.hide_viewport=not final
   if unit['stage']<0 or final:continue
   random.seed(record['seed']+int(unit['id'].split('-')[-1]))
   if ground and ground.get('version')==2 and unit['species']=='lawn':

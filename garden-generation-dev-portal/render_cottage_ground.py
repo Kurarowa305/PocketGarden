@@ -8,6 +8,9 @@ from cottage_layout import place_meshes
 
 
 def build_ground(env, layout, plan):
+    if layout and plan.get('partitionRules', 0) >= 4:
+        from cottage_mature import build_mature_garden
+        return build_mature_garden(layout, plan)
     bpy=env['bpy']
     scene=bpy.context.scene
     place_meshes(scene, env['units'], layout, 0)

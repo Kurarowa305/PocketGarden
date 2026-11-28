@@ -65,7 +65,7 @@ blender -b --python-exit-code 1 --python garden-generation-dev-portal/render.py 
 
 芝生はすべてのコテージガーデンの完成案に1面設け、舗装や土台の縁に囲まれた一区画全体を使います。
 
-`blender -b --python-exit-code 1 --python garden-generation-dev-portal/render_layout_gallery.py` で基準シード0と、無作為抽出して `gallery-seeds.json` に保存した10シードの完成PNGとシード0の土台を再描画できます。芝生の4段階の透過見本は `render_turf_assets.py` で生成します。
+`blender -b --python-exit-code 1 --python garden-generation-dev-portal/render_layout_gallery.py` で基準シード0と、無作為抽出して `gallery-seeds.json` に保存した10シードの完成PNGとシード0の土台を再描画できます。植物23種の成長途中のモデルと各段階の掲載画像は `blender -b --python-exit-code 1 --python garden-generation-dev-portal/themes/cottage-review/build_stages.py` で再生成できます。
 
 ## テーマページ
 
@@ -96,4 +96,6 @@ blender -b --python-exit-code 1 --python garden-generation-dev-portal/render_spr
 - 初夏の英国ホワイトガーデン `/themes/early-summer-white`
 - 秋の英国ボーダーガーデン `/themes/autumn-border`
 
-コテージガーデンの非植物アセット、ローズガーデンのレンガ縁の見本画像は、`blender -b --python-exit-code 1 --python garden-generation-dev-portal/render_theme_asset_previews.py` で再描画できます。
+コテージガーデンの完成形36点は `themes/cottage-review/cottage-mature.blend` に収録しています。モデルと掲載用の単体画像は `blender -b --python-exit-code 1 --python garden-generation-dev-portal/themes/cottage-review/build.py` で再生成できます。
+
+ローズガーデンで使用する従来の土台・構造物とレンガ縁の見本画像は、`blender -b --python-exit-code 1 --python garden-generation-dev-portal/render_theme_asset_previews.py` で再描画できます。

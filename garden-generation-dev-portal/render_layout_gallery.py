@@ -4,12 +4,16 @@ import runpy
 import sys
 from pathlib import Path
 
+import bpy
+
 tool = Path(__file__).resolve().parent
 sys.path.insert(0, str(tool))
 from render_cottage_ground import build_ground
 
 seeds = [int(arg) for arg in sys.argv[sys.argv.index("--")+1:]] if "--" in sys.argv else [0]+json.loads((tool/"gallery-seeds.json").read_text())
+
 for seed in seeds:
+    bpy.ops.wm.read_factory_settings(use_empty=True)
     env = runpy.run_path(str(tool / 'original_scene.py'))
     env['bpy'].data.orphans_purge(do_recursive=True)
     scene = env['bpy'].context.scene
