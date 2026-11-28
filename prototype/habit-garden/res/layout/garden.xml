@@ -1,0 +1,4 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/card" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#e8ecdf">
+<ImageView android:id="@+id/scene" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:contentDescription="現在の庭"/>
+<TextView android:id="@+id/count" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:padding="6dp" android:textColor="#ffffff" android:background="#ce243a31"/>
+</FrameLayout>
