@@ -1,5 +1,196 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>初夏の英国ホワイトガーデン | Slumber-Garden</title><link rel="stylesheet" href="report.css"><link rel="stylesheet" href="growth.css"></head><body><a class="skip" href="#main">本文へ移動</a><aside class="page-sidebar"><nav aria-label="ページメニュー"><p class="sidebar-title">Slumber-Garden</p><p class="sidebar-category">仕組み</p><a href="seeds.html">配置と成長の仕組み</a><p class="sidebar-category">テーマ</p><a href="index.html">初夏の英国コテージガーデン</a><a href="spring-natural.html">春の英国ナチュラルガーデン</a><a href="spring-rose.html">春の英国ローズガーデン</a><a href="early-summer-white.html">初夏の英国ホワイトガーデン</a><a href="midsummer-knot.html">盛夏の英国ノットガーデン</a><a href="autumn-border.html">秋の英国ボーダーガーデン</a><p class="sidebar-category">試す</p><a href="generate.html">生成を試す</a><div id="sidebar-results" class="sidebar-results" aria-label="生成結果"></div></nav></aside><main class="wrap" id="main"><h1>初夏の英国ホワイトガーデン</h1><p>準備中</p><nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#layout">1. 配置の生成手順</a></li><li><a href="#assets">2. 植物以外のアセット一覧</a></li><li><a href="#plants">3. 植物一覧と成長段階</a></li></ol></nav>
-<section id="layout"><h2>1. 配置の生成手順</h2></section>
-<section id="assets"><h2>2. 植物以外のアセット一覧</h2></section>
-<section id="plants"><h2>3. 植物一覧と成長段階</h2></section>
-</main><script src="site-nav.js"></script></body></html>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>初夏の英国ホワイトガーデン | Slumber-Garden</title><link rel="stylesheet" href="report.css"><link rel="stylesheet" href="growth.css"><style>
+.white-catalogue { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:1.25rem; }
+.white-catalogue article { padding:1rem; background:var(--panel); border:1px solid var(--line); border-radius:.5rem; }
+.white-catalogue img { display:block; width:100%; height:auto; background:#f8f5ed; border-radius:.3rem; }
+.white-catalogue h3 { margin:.8rem 0 .4rem; }
+.white-catalogue p { margin:0 0 .6rem; }
+.white-stages {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr));gap:1rem}
+.white-stages figure {margin:0}.white-stages img {width:100%;height:auto}
+</style></head><body><a class="skip" href="#main">本文へ移動</a><aside class="page-sidebar"><nav aria-label="ページメニュー"><p class="sidebar-title">Slumber-Garden</p><p class="sidebar-category">仕組み</p><a href="seeds.html">配置と成長の仕組み</a><p class="sidebar-category">テーマ</p><a href="index.html">初夏の英国コテージガーデン</a><a href="spring-natural.html">春の英国ナチュラルガーデン</a><a href="spring-rose.html">春の英国ローズガーデン</a><a href="early-summer-white.html">初夏の英国ホワイトガーデン</a><a href="midsummer-knot.html">盛夏の英国ノットガーデン</a><a href="autumn-border.html">秋の英国ボーダーガーデン</a><p class="sidebar-category">試す</p><a href="generate.html">生成を試す</a><div id="sidebar-results" class="sidebar-results" aria-label="生成結果"></div></nav></aside><main class="wrap" id="main"><h1>初夏の英国ホワイトガーデン</h1>
+<p>シシングハーストをイメージした整形式庭園。直線の主園路から枝道が分かれ、イチイとレンガ塀で囲んだ小部屋が連なる。白花は庭の各所に群落をつくり、芝生だけの部屋には開けた緑が残る。</p>
+<p>庭を見渡したときの配色は緑が約8割、白が約2割。群落の間には緑だけの区間を挟み、小径の奥では高い円形の生け垣に視線が届く。</p>
+<nav class="toc" aria-label="目次"><h2>目次</h2><ol>
+<li><a href="#generation">配置シードによる生成手順</a></li>
+<li><a href="#plants">植物（16点）</a></li>
+<li><a href="#growth">植物の成長段階</a></li>
+<li><a href="#assets">非植物（4点）</a></li>
+<li><a href="#gallery">シード別の完成形（10例）</a></li>
+</ol></nav>
+<section id="generation"><h2>配置シードによる生成手順</h2>
+<ol>
+<li><strong>主園路と円を通す。</strong> 16 m 四方の土台に幅約1 m の主園路を通す。シードで庭の向き、中心からのずれと円の位置を決め、高さ約2.2 m の円形生け垣を主園路の奥に据え、二つの開口に道を通す。直線の生け垣は高いものでも約1.8 m に収める。</li>
+<li><strong>大小の矩形を組み合わせる。</strong> 左右それぞれを独立に2〜3列に分け、列の奥行きを抽選する。幅に余裕がある列は、さらに左右に分けるかどうかと分割位置を抽選する。広間・細長い部屋・小さな部屋の組み合わせがシードで変わる。</li>
+<li><strong>つながった枝道を引く。</strong> 列の境に幅約0.76 m の横道を引き、主園路につなぐ。細分した列では横道からさらに直角に分岐する。各室は横道に面して開き、最も幅の広い部屋にはレンガの門を置く。</li>
+<li><strong>高低の生け垣で仕切る。</strong> 高いイチイは木のある部屋の背景や境界に置き、低いイチイは入口の両脇に使う。ほかの仕切りの高さはシードで変え、枝道から隣の部屋を見渡せる場所をつくる。</li>
+<li><strong>芝生と土を割り当てる。</strong> 同じシードの従来配置で芝を敷いた平面積の半分を、芝生だけの部屋と円のまわりの芝に割り当てる。庭は256 m²。土の部屋では入口から石板の小径を延ばし、その両側をセイヨウキヅタで密に覆う。</li>
+<li><strong>地被の上に葉と白花を重ねる。</strong> 土の部屋と円の左右では、キヅタの上にギボウシ・ヒマラヤユキノシタ・コタニワタリなどの緑の葉を重ねる。上層の植え付け位置の約2割を中心点の周囲にまとめ、同じ種類の白花を植える。面積の大きい土の部屋から順にフィールドメープルとセイヨウハシバミを各1本配置する。</li>
+<li><strong>レンガ塔を据える。</strong> 円形生け垣の左右の植栽帯から塔の幅が収まる場所を抽選し、1基を置く。塔の位置・向き・高さの個体差は配置シードで決まる。足元は地被と下草が塔の外周まで覆う。</li>
+</ol>
+<p>同じ配置シードで、区画・入口・芝生の部屋・群落の位置・株の向きまで再現できる。全株を完成形で描画する。</p>
+<form method="post" action="/white-garden-render" target="_blank">
+<label for="white-seed">配置シード（0〜4294967295）</label>
+<input type="number" id="white-seed" name="layoutSeed" min="0" max="4294967295" step="1" value="0" required>
+<button type="submit">完成形を別タブで表示</button>
+</form><p><a href="generate.html?theme=early-summer-white">配置シードと成長シードを指定して0〜7日目を生成する</a></p></section>
+<section id="plants"><h2>植物</h2><div class="white-catalogue">
+<article>
+<img src="assets/white-garden/yew.png?v=2" width="700" height="560" alt="直線のイチイ生け垣の完成モデル">
+<h3>高いイチイ生け垣</h3><p>深緑の高い壁を直線につなぐ。上面の高さをそろえ、小部屋の入口に切れ目を設ける。</p>
+<a href="assets/white-garden/yew.blend" download aria-label="直線のイチイ生け垣のBlenderモデルを保存">Blenderモデルを保存</a>
+</article>
+<article>
+<img src="assets/white-garden/low-yew.png" width="700" height="560" alt="低く刈り込んだ直線のイチイ">
+<h3>低いイチイ生け垣</h3><p>高さ約0.65 m。入口の両脇や園路沿いに置き、葉越しに室内の植栽や芝が見える高さにそろえる。</p>
+<a href="assets/white-garden/low-yew.blend" download>低いイチイのBlenderモデルを保存</a>
+</article>
+<article>
+<img src="assets/white-garden/ring.png?v=4" width="700" height="560" alt="円形のイチイ生け垣の完成モデル">
+<h3>円形のイチイ生け垣</h3><p>直線のイチイより高く刈りそろえた二つの弧を小径の奥に置く。向かい合う開口部に道の中心線を通す。</p>
+<a href="assets/white-garden/ring.blend" download aria-label="円形のイチイ生け垣のBlenderモデルを保存">Blenderモデルを保存</a>
+</article>
+<article>
+<img src="assets/white-garden/lawn.png?v=2" width="700" height="560" alt="刈り込んだ芝生の完成モデル">
+<h3>刈り込んだ芝生</h3><p>明るい緑の面に刈り筋が通る。矩形の一室を芝生だけで満たし、入口から奥まで視界を開く。</p>
+<a href="assets/white-garden/lawn.blend" download aria-label="刈り込んだ芝生のBlenderモデルを保存">Blenderモデルを保存</a>
+</article>
+<article>
+<img src="assets/white-garden/rose.png?v=2" width="700" height="560" alt="白いシュラブローズの完成モデル">
+<h3>白いシュラブローズ</h3><p>枝先に丸みのある白い花が重なる。レンガ塀の際に株を寄せ、庭の数か所に厚みのある群落をつくる。</p>
+<a href="assets/white-garden/rose.blend" download aria-label="白いシュラブローズのBlenderモデルを保存">Blenderモデルを保存</a>
+</article>
+<article>
+<img src="assets/white-garden/delphinium.png?v=2" width="700" height="560" alt="白いデルフィニウムの完成モデル">
+<h3>白いデルフィニウム</h3><p>高く立ち上がる白い花穂。イチイの手前に数株ずつ寄せ、園路沿いに間を空けて繰り返す。</p>
+<a href="assets/white-garden/delphinium.blend" download aria-label="白いデルフィニウムのBlenderモデルを保存">Blenderモデルを保存</a>
+</article>
+<article>
+<img src="assets/white-garden/geranium.png?v=2" width="700" height="560" alt="白い宿根フウロの完成モデル">
+<h3>白い宿根フウロ</h3><p>低い葉の上に白い花が開く。小径の縁と円形生け垣の外側に、長さの異なる群落をつくる。</p>
+<a href="assets/white-garden/geranium.blend" download aria-label="白い宿根フウロのBlenderモデルを保存">Blenderモデルを保存</a>
+</article>
+<article>
+<img src="assets/white-garden/lambs-ear.png?v=2" width="700" height="560" alt="ラムズイヤーの完成モデル">
+<h3>ラムズイヤー</h3><p>柔らかな銀緑の葉が重なる。群落の端に少量を添え、花の白から芝や生け垣の緑につなぐ。</p>
+<a href="assets/white-garden/lambs-ear.blend" download aria-label="ラムズイヤーのBlenderモデルを保存">Blenderモデルを保存</a>
+</article>
+<article>
+<img src="assets/spring-natural-field-maple.png" alt="フィールドメープルの完成モデル" width="384" height="384" loading="lazy">
+<h3>フィールドメープル</h3><p>広い土の部屋に1本を置き、高いイチイの上に樹冠を見せる。</p><a href="assets/spring-natural-field-maple.png">ナチュラルガーデン共通モデルの画像を拡大</a>
+</article>
+<article>
+<img src="assets/spring-natural-hazel.png" alt="セイヨウハシバミの完成モデル" width="384" height="384" loading="lazy">
+<h3>セイヨウハシバミ</h3><p>別の土の部屋に置く株立ちの低木。高木と下草の間を埋める。</p><a href="assets/spring-natural-hazel.png">ナチュラルガーデン共通モデルの画像を拡大</a>
+</article>
+<article>
+<img src="assets/spring-natural-fern.png" alt="シダの完成モデル" width="384" height="384" loading="lazy">
+<h3>シダ</h3><p>キヅタの上に透ける葉を広げ、白花の群落の間を埋める。</p><a href="assets/spring-natural-fern.png">ナチュラルガーデン共通モデルの画像を拡大</a>
+</article>
+<article>
+<img src="assets/spring-natural-sedge.png" alt="スゲの完成モデル" width="384" height="384" loading="lazy">
+<h3>スゲ</h3><p>細い葉が弧を描く株を重ねて、土の部屋の足元に厚みをつける。</p><a href="assets/spring-natural-sedge.png">ナチュラルガーデン共通モデルの画像を拡大</a>
+</article>
+<article>
+<img src="assets/spring-natural-ivy.png" alt="セイヨウキヅタの完成モデル" width="384" height="384" loading="lazy">
+<h3>セイヨウキヅタ</h3><p>石板の両側から区画の縁まで葉を重ね、低い地被の層をつくる。</p><a href="assets/spring-natural-ivy.png">ナチュラルガーデン共通モデルの画像を拡大</a>
+</article>
+<article>
+<img src="assets/white-garden/hosta.png" width="700" height="560" alt="ギボウシの完成モデル" loading="lazy">
+<h3>ギボウシ</h3><p>盛り上がった葉脈と大きな葉を重ね、白花のまわりに濃淡のある緑の塊をつくる。</p>
+<a href="assets/white-garden/hosta.blend" download>ギボウシのBlenderモデルを保存</a>
+</article>
+<article>
+<img src="assets/white-garden/bergenia.png" width="700" height="560" alt="ヒマラヤユキノシタの完成モデル" loading="lazy">
+<h3>ヒマラヤユキノシタ</h3><p>丸く厚い葉が地表を覆う。初夏の葉姿を使い、下草の間に低い面をつくる。</p>
+<a href="assets/white-garden/bergenia.blend" download>ヒマラヤユキノシタのBlenderモデルを保存</a>
+</article>
+<article>
+<img src="assets/white-garden/hartstongue.png" width="700" height="560" alt="コタニワタリの完成モデル" loading="lazy">
+<h3>コタニワタリ</h3><p>細長い一枚葉が放射状に立ち上がる。ギボウシの広い葉と組み合わせて植える。</p>
+<a href="assets/white-garden/hartstongue.blend" download>コタニワタリのBlenderモデルを保存</a>
+</article>
+</div></section>
+<section id="growth"><h2>植物の成長段階</h2>
+<p>0日目には土台・石板の小径・レンガの門と塔が立つ。1日目から植え付けが始まり、配置シードで決めた位置に株が育つ。成長シードで植え付け順と各株の到達ポイントが変わる。</p>
+<p>図は左から植え付け、成長、展開、完成の4段階。基準は累積0・4・9・16ポイントで、植え付け翌日から「ぐっすり」は6ポイント、「すやすや」と未記録は4ポイントずつ加わる。イチイは3段階目まで枝先を自由に伸ばし、4段階目で上面と側面を刈りそろえる。芝も3段階目までは草丈の異なる株が広がり、4段階目で初めて短い刈り筋が現れる。白花は葉だけの株から咲き始めて満開になる。</p>
+<p><a href="generate.html?theme=early-summer-white">ホワイトガーデンの成長を生成する</a></p>
+<div class="white-stages"><figure><img loading="lazy" width="1024" height="256" src="assets/white-garden/stages-yew.png?v=2" alt="高いイチイ生け垣の4段階"><figcaption><strong>高いイチイ生け垣</strong><br>まばらな苗木（0 pt） → 横枝が伸びる（4 pt） → 高さの違う枝先が茂る（9 pt） → 高く直線に刈り込む（16 pt）</figcaption></figure>
+<figure><img loading="lazy" width="1024" height="256" src="assets/white-garden/stages-low-yew.png?v=2" alt="低いイチイ生け垣の4段階"><figcaption><strong>低いイチイ生け垣</strong><br>低い苗木（0 pt） → 枝が横に張る（4 pt） → 不揃いな低木が茂る（9 pt） → 低く直線に刈り込む（16 pt）</figcaption></figure>
+<figure><img loading="lazy" width="1024" height="256" src="assets/white-garden/stages-ring.png?v=2" alt="円形のイチイ生け垣の4段階"><figcaption><strong>円形のイチイ生け垣</strong><br>弧に沿った苗木（0 pt） → 弧に沿って枝が張る（4 pt） → 枝先が不揃いに伸びる（9 pt） → 高い円形に刈り込む（16 pt）</figcaption></figure>
+<figure><img loading="lazy" width="1024" height="256" src="assets/white-garden/stages-lawn.png?v=2" alt="刈り込んだ芝生の4段階"><figcaption><strong>刈り込んだ芝生</strong><br>まばらな草の芽（0 pt） → 草丈の異なる株が広がる（4 pt） → 長い葉が重なる草地（9 pt） → 短く刈り筋をそろえる（16 pt）</figcaption></figure>
+<figure><img loading="lazy" width="1024" height="256" src="assets/white-garden/stages-rose.png" alt="白いシュラブローズの4段階"><figcaption><strong>白いシュラブローズ</strong><br>小苗（0 pt） → 枝葉が育つ（4 pt） → 白花が咲き始める（9 pt） → 花房がそろう（16 pt）</figcaption></figure>
+<figure><img loading="lazy" width="1024" height="256" src="assets/white-garden/stages-delphinium.png" alt="白いデルフィニウムの4段階"><figcaption><strong>白いデルフィニウム</strong><br>小苗（0 pt） → 葉と茎が育つ（4 pt） → 花穂が咲き始める（9 pt） → 白い花穂がそろう（16 pt）</figcaption></figure>
+<figure><img loading="lazy" width="1024" height="256" src="assets/white-garden/stages-geranium.png" alt="白い宿根フウロの4段階"><figcaption><strong>白い宿根フウロ</strong><br>小苗（0 pt） → 株が広がる（4 pt） → 白花が咲き始める（9 pt） → 花が咲きそろう（16 pt）</figcaption></figure>
+<figure><img loading="lazy" width="1024" height="256" src="assets/white-garden/stages-lambs-ear.png" alt="ラムズイヤーの4段階"><figcaption><strong>ラムズイヤー</strong><br>小株（0 pt） → 銀葉が育つ（4 pt） → 葉が広がる（9 pt） → 銀葉が茂る（16 pt）</figcaption></figure>
+<figure><img loading="lazy" width="1024" height="256" src="assets/white-garden/stages-hosta.png" alt="ギボウシの4段階"><figcaption><strong>ギボウシ</strong><br>小株（0 pt） → 葉が育つ（4 pt） → 葉幅が広がる（9 pt） → 大きな葉が重なる（16 pt）</figcaption></figure>
+<figure><img loading="lazy" width="1024" height="256" src="assets/white-garden/stages-bergenia.png" alt="ヒマラヤユキノシタの4段階"><figcaption><strong>ヒマラヤユキノシタ</strong><br>小株（0 pt） → 丸葉が育つ（4 pt） → 株が広がる（9 pt） → 厚い葉が重なる（16 pt）</figcaption></figure>
+<figure><img loading="lazy" width="1024" height="256" src="assets/white-garden/stages-hartstongue.png" alt="コタニワタリの4段階"><figcaption><strong>コタニワタリ</strong><br>小株（0 pt） → 葉が伸びる（4 pt） → 葉が広がる（9 pt） → 長い葉が放射状に茂る（16 pt）</figcaption></figure>
+<figure><img loading="lazy" width="1024" height="256" src="assets/spring-natural-stages-field-maple.png" alt="フィールドメープルの4段階"><figcaption><strong>フィールドメープル</strong><br>幼木（0 pt） → 若木（4 pt） → 樹冠が広がる（9 pt） → 高木の姿に育つ（16 pt）</figcaption></figure>
+<figure><img loading="lazy" width="1024" height="256" src="assets/spring-natural-stages-hazel.png" alt="セイヨウハシバミの4段階"><figcaption><strong>セイヨウハシバミ</strong><br>小さな株立ち（0 pt） → 枝が伸びる（4 pt） → 茂みが広がる（9 pt） → 株立ちが茂る（16 pt）</figcaption></figure>
+<figure><img loading="lazy" width="1024" height="256" src="assets/spring-natural-stages-fern.png" alt="シダの4段階"><figcaption><strong>シダ</strong><br>小さなシダ（0 pt） → 葉が伸びる（4 pt） → 羽状の葉が広がる（9 pt） → 葉が弧を描く（16 pt）</figcaption></figure>
+<figure><img loading="lazy" width="1024" height="256" src="assets/spring-natural-stages-sedge.png" alt="スゲの4段階"><figcaption><strong>スゲ</strong><br>小さな草株（0 pt） → 細葉が伸びる（4 pt） → 葉束が広がる（9 pt） → 葉がしだれる（16 pt）</figcaption></figure>
+<figure><img loading="lazy" width="1024" height="256" src="assets/spring-natural-stages-ivy.png" alt="セイヨウキヅタの4段階"><figcaption><strong>セイヨウキヅタ</strong><br>小さなつる（0 pt） → つるが伸びる（4 pt） → 葉が広がる（9 pt） → 地表を覆う（16 pt）</figcaption></figure></div></section>
+<section id="assets"><h2>非植物</h2><div class="white-catalogue">
+<article>
+<img src="assets/white-garden/base.png?v=2" width="700" height="560" alt="土層付きの土台の完成モデル">
+<h3>土層付きの土台</h3><p>庭全体を支える正方形の地面。上面に芝・舗装・植栽を載せ、側面に土の層を見せる。</p>
+<a href="assets/white-garden/base.blend" download aria-label="土層付きの土台のBlenderモデルを保存">Blenderモデルを保存</a>
+</article>
+<article>
+<img src="assets/white-garden/stone.png?v=2" width="700" height="560" alt="石灰岩の舗装板の完成モデル">
+<h3>石灰岩の舗装板</h3><p>淡い石板を連ねて一直線の主園路をつくる。横道は小部屋の入口に合わせて直角に分ける。</p>
+<a href="assets/white-garden/stone.blend" download aria-label="石灰岩の舗装板のBlenderモデルを保存">Blenderモデルを保存</a>
+</article>
+<article>
+<img src="assets/white-garden/brick.png?v=2" width="700" height="560" alt="レンガ塀の完成モデル">
+<h3>レンガ塀</h3><p>目地を半枚ずらして積んだ赤褐色の壁。イチイと組み合わせて小部屋を仕切り、石のまぐさの下を小径からの出入口にする。</p>
+<a href="assets/white-garden/brick.blend" download aria-label="レンガ塀のBlenderモデルを保存">Blenderモデルを保存</a>
+</article>
+<article>
+<img src="assets/white-garden/tower.png" width="700" height="560" alt="レンガの方塔の完成モデル" loading="lazy">
+<h3>レンガの方塔</h3><p>厚い角柱状の塔身にレンガを段違いに積み、上部に細い窓と凹凸のある胸壁を設けた。高さは約4 m。</p>
+<a href="assets/white-garden/tower.blend" download>レンガの方塔のBlenderモデルを保存</a>
+</article>
+</div></section><section id="gallery"><h2>シード別の完成形</h2>
+<p>32ビットの配置シードから無作為に選んだ10例を、同じ視点・縮尺でBlenderで描画した。画像を選ぶと拡大できる。枝道には主園路から分かれる横道と、そこから区画の間へ分かれる小径を数える。</p>
+<div class="results-gallery">
+<figure class="render">
+<a class="image-link" href="assets/white-garden/garden-304054797.png?v=4"><img src="assets/white-garden/garden-304054797.png?v=4" alt="配置シード304054797の完成庭。レンガ塔1基、芝生面積23.6%。" width="960" height="960" loading="lazy"></a>
+<figcaption><strong>配置シード 304054797</strong><br>芝生2室 ／ 土7室 ／ 芝生面積23.6%<br>枝道7本 ／ 白花16群</figcaption>
+</figure>
+<figure class="render">
+<a class="image-link" href="assets/white-garden/garden-4259882998.png?v=4"><img src="assets/white-garden/garden-4259882998.png?v=4" alt="配置シード4259882998の完成庭。レンガ塔1基、芝生面積26.0%。" width="960" height="960" loading="lazy"></a>
+<figcaption><strong>配置シード 4259882998</strong><br>芝生3室 ／ 土5室 ／ 芝生面積26.0%<br>枝道6本 ／ 白花12群</figcaption>
+</figure>
+<figure class="render">
+<a class="image-link" href="assets/white-garden/garden-3514484736.png?v=4"><img src="assets/white-garden/garden-3514484736.png?v=4" alt="配置シード3514484736の完成庭。レンガ塔1基、芝生面積25.9%。" width="960" height="960" loading="lazy"></a>
+<figcaption><strong>配置シード 3514484736</strong><br>芝生2室 ／ 土3室 ／ 芝生面積25.9%<br>枝道3本 ／ 白花8群</figcaption>
+</figure>
+<figure class="render">
+<a class="image-link" href="assets/white-garden/garden-661083648.png?v=4"><img src="assets/white-garden/garden-661083648.png?v=4" alt="配置シード661083648の完成庭。レンガ塔1基、芝生面積29.2%。" width="960" height="960" loading="lazy"></a>
+<figcaption><strong>配置シード 661083648</strong><br>芝生1室 ／ 土4室 ／ 芝生面積29.2%<br>枝道3本 ／ 白花10群</figcaption>
+</figure>
+<figure class="render">
+<a class="image-link" href="assets/white-garden/garden-3657427314.png?v=4"><img src="assets/white-garden/garden-3657427314.png?v=4" alt="配置シード3657427314の完成庭。レンガ塔1基、芝生面積28.8%。" width="960" height="960" loading="lazy"></a>
+<figcaption><strong>配置シード 3657427314</strong><br>芝生1室 ／ 土5室 ／ 芝生面積28.8%<br>枝道4本 ／ 白花12群</figcaption>
+</figure>
+<figure class="render">
+<a class="image-link" href="assets/white-garden/garden-621836607.png?v=4"><img src="assets/white-garden/garden-621836607.png?v=4" alt="配置シード621836607の完成庭。レンガ塔1基、芝生面積23.4%。" width="960" height="960" loading="lazy"></a>
+<figcaption><strong>配置シード 621836607</strong><br>芝生1室 ／ 土5室 ／ 芝生面積23.4%<br>枝道4本 ／ 白花12群</figcaption>
+</figure>
+<figure class="render">
+<a class="image-link" href="assets/white-garden/garden-4019908817.png?v=4"><img src="assets/white-garden/garden-4019908817.png?v=4" alt="配置シード4019908817の完成庭。レンガ塔1基、芝生面積27.0%。" width="960" height="960" loading="lazy"></a>
+<figcaption><strong>配置シード 4019908817</strong><br>芝生3室 ／ 土3室 ／ 芝生面積27.0%<br>枝道4本 ／ 白花8群</figcaption>
+</figure>
+<figure class="render">
+<a class="image-link" href="assets/white-garden/garden-573477103.png?v=4"><img src="assets/white-garden/garden-573477103.png?v=4" alt="配置シード573477103の完成庭。レンガ塔1基、芝生面積23.7%。" width="960" height="960" loading="lazy"></a>
+<figcaption><strong>配置シード 573477103</strong><br>芝生1室 ／ 土5室 ／ 芝生面積23.7%<br>枝道4本 ／ 白花12群</figcaption>
+</figure>
+<figure class="render">
+<a class="image-link" href="assets/white-garden/garden-142538427.png?v=4"><img src="assets/white-garden/garden-142538427.png?v=4" alt="配置シード142538427の完成庭。レンガ塔1基、芝生面積19.8%。" width="960" height="960" loading="lazy"></a>
+<figcaption><strong>配置シード 142538427</strong><br>芝生1室 ／ 土6室 ／ 芝生面積19.8%<br>枝道5本 ／ 白花14群</figcaption>
+</figure>
+<figure class="render">
+<a class="image-link" href="assets/white-garden/garden-3594139002.png?v=4"><img src="assets/white-garden/garden-3594139002.png?v=4" alt="配置シード3594139002の完成庭。レンガ塔1基、芝生面積25.4%。" width="960" height="960" loading="lazy"></a>
+<figcaption><strong>配置シード 3594139002</strong><br>芝生3室 ／ 土5室 ／ 芝生面積25.4%<br>枝道6本 ／ 白花12群</figcaption>
+</figure>
+</div></section></main><script src="site-nav.js"></script></body></html>

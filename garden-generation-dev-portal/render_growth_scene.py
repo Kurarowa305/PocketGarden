@@ -5,6 +5,11 @@ TOOL=Path(__file__).resolve().parent
 output=Path(sys.argv[sys.argv.index('--')+1]).resolve()
 simulation=json.loads((output/'simulation.json').read_text())
 record=json.loads((output/'input.json').read_text())
+if record['theme'] == 'early-summer-white':
+ sys.path.insert(0, str(TOOL))
+ from white_garden_growth import render_days
+ render_days(output,record,simulation)
+ sys.exit(0)
 if record['theme'] == 'spring-natural':
  sys.path.insert(0, str(TOOL))
  from spring_natural_growth import render_days

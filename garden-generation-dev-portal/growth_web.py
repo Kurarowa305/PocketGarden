@@ -1,6 +1,9 @@
 """Local growth-PoC pages and validated, persistent simulation inputs."""
 from datetime import datetime
 from html import escape
+from tempfile import TemporaryDirectory
+from threading import BoundedSemaphore
+from urllib.parse import parse_qs
 import json
 from pathlib import Path
 import re
@@ -15,6 +18,7 @@ RESULTS = TOOL / "generated" / "growth-results"
 RESULT_PATH = re.compile(r"/growth-results/([a-f0-9]{32})")
 THEMES = {"cottage": TOOL / "growth-plants.json", "spring-rose": TOOL / "themes/spring-rose/growth.json"}
 THEMES["spring-natural"] = TOOL / "themes/spring-natural/growth.json"
+THEMES["early-summer-white"] = TOOL / "themes/white/mature-growth.json"
 THEME_PAGES = {"spring-natural", "spring-rose", "early-summer-white", "midsummer-knot", "autumn-border"}
 STATIC = {"seeds.html", "generate.html", "growth.css", "growth-data.js", "growth-engine.js",
           "growth-sprites.js", "growth-ui.js", "site-nav.js"} | {
@@ -86,7 +90,7 @@ def handle_get(handler, path):
         handler.file(PAGES / path.removeprefix("/"))
     elif path.startswith("/assets/"):
         name = path.removeprefix("/assets/")
-        if not re.fullmatch(r"[a-z0-9-]+\.(png|json)", name):
+        if not re.fullmatch(r"[a-z0-9-]+\.(png|json)|white-garden/[a-z0-9-]+\.(png|blend)", name):
             handler.send_error(404)
         else:
             handler.file(PAGES / "assets" / name)
@@ -95,7 +99,56 @@ def handle_get(handler, path):
     return True
 
 
+WHITE_RENDER_SLOT = BoundedSemaphore(1)
+
+
+def render_mature_white(handler):
+    port = handler.server.server_port
+    if handler.headers.get("Origin") not in (f"http://127.0.0.1:{port}", f"http://localhost:{port}"):
+        handler.send_error(403)
+        return
+    try:
+        length = int(handler.headers.get("Content-Length", "0"))
+        if not 0 < length <= 64:
+            raise ValueError
+        fields = parse_qs(handler.rfile.read(length).decode("ascii"), strict_parsing=True)
+        values = fields.get("layoutSeed", [])
+        if len(values) != 1 or not re.fullmatch(r"[0-9]{1,10}",values[0]):
+            raise ValueError
+        seed = int(values[0])
+        if seed > 0xffffffff:
+            raise ValueError
+    except (UnicodeError, ValueError):
+        handler.send_error(400, "Invalid layout seed")
+        return
+    filename = f"garden-{seed}.png"
+    published = PAGES / "assets/white-garden" / filename
+    if published.is_file():
+        handler.redirect("/assets/white-garden/" + filename)
+        return
+    if not handler.server.blender or not shutil.which(handler.server.blender):
+        handler.respond("Blender の実行ファイルを確認してください。",503)
+        return
+    if not WHITE_RENDER_SLOT.acquire(blocking=False):
+        handler.respond("別のホワイトガーデンを描画中です。少し待って再度お試しください。",409)
+        return
+    try:
+        with TemporaryDirectory(prefix="white-garden-") as directory:
+            subprocess.run([handler.server.blender,"-b","-t","6","--python-exit-code","1","-P",
+                            str(TOOL/"render_white_garden_gallery.py"),"--",str(seed),
+                            "--output",directory], check=True,timeout=240)
+            handler.file(Path(directory)/filename)
+    except (OSError, subprocess.SubprocessError) as error:
+        print(f"White Garden render failed: {error}",flush=True)
+        handler.respond("庭を描画できませんでした。",500)
+    finally:
+        WHITE_RENDER_SLOT.release()
+
+
 def handle_post(handler):
+    if handler.path == "/white-garden-render":
+        render_mature_white(handler)
+        return True
     if handler.path != "/growth-results":
         return False
     port = handler.server.server_port
@@ -134,6 +187,9 @@ def handle_post(handler):
         if theme == "cottage":
             from procedural_cottage import prepare
             config = prepare(config, layout_seed, seed)
+        elif theme == "early-summer-white":
+            from white_garden_layout import prepare_growth
+            config = prepare_growth(config, layout_seed)
         elif theme == "spring-natural":
             from spring_natural_layout import prepare_growth
             config = prepare_growth(config, layout_seed)
