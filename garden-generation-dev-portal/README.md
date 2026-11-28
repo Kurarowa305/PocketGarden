@@ -91,10 +91,9 @@ blender -b --python-exit-code 1 --python garden-generation-dev-portal/render_spr
 
 [ナチュラルガーデンの生成画面](/generate?theme=spring-natural)では、配置シードと成長シードを指定して0〜7日目を描画できます。[成長段階の図](web/spring-natural.html#growth)の再描画には `blender -b --python-exit-code 1 --python garden-generation-dev-portal/spring_natural_growth.py` を実行します。
 
-次の3テーマには章見出しを用意しています。
+次の2テーマには章見出しを用意しています。
 
 - 初夏の英国ホワイトガーデン `/themes/early-summer-white`
-- 盛夏の英国ノットガーデン `/themes/midsummer-knot`
 - 秋の英国ボーダーガーデン `/themes/autumn-border`
 
 コテージガーデンの非植物アセット、ローズガーデンのレンガ縁の見本画像は、`blender -b --python-exit-code 1 --python garden-generation-dev-portal/render_theme_asset_previews.py` で再描画できます。
