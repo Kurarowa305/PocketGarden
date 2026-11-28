@@ -1,4 +1,4 @@
-"""Daily plant geometry and catalogue strips for the spring natural garden."""
+"""Daily plant geometry and catalogue previews for the spring natural garden."""
 import json
 import sys
 from pathlib import Path
@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from render_spring_natural_gallery import THEME, build_scene
 from spring_natural_layout import LOW, TALL
+from portal_previews import render_stage_tiles, transparent_background
 
 STAGE_SCALE = (.23, .48, .76, 1.0)
 
@@ -61,7 +62,7 @@ def render_days(output, record, simulation):
     bpy.ops.wm.save_as_mainfile(filepath=str(output / "garden.blend"), compress=True)
 
 
-def render_strip(kind):
+def render_catalogue_stages(kind):
     bpy.ops.wm.open_mainfile(filepath=str(THEME / f"{kind}.blend"))
     scene = bpy.context.scene
     plant = scene.objects[kind]
@@ -76,11 +77,10 @@ def render_strip(kind):
         obj.scale = (scale,) * 3
     camera.location -= right * cell * 1.5
     camera.data.ortho_scale = 4 * cell
-    scene.render.resolution_x, scene.render.resolution_y = 1024,256
-    scene.render.filepath = str(ROOT / f"web/assets/spring-natural-stages-{kind}.png")
-    bpy.ops.render.render(write_still=True)
+    transparent_background(scene)
+    render_stage_tiles(scene, ROOT / "web" / "assets" / f"spring-natural-{kind}", len(STAGE_SCALE))
 
 
 if __name__ == "__main__":
     for species in json.loads((THEME/"growth.json").read_text())["plants"]:
-        render_strip(species["id"])
+        render_catalogue_stages(species["id"])

@@ -13,6 +13,7 @@ from growth_web import write_status
 from render_white_garden_gallery import ASSETS, build_scene
 from white_garden_layout import NATURAL
 from white_garden_unclipped import natural_stage
+from portal_previews import render_stage_tiles, transparent_background
 
 SIZES = (.23,.48,.76,1)
 FLOWERS = {"rose","delphinium","geranium"}
@@ -75,7 +76,7 @@ def render_days(output, record, simulation):
     bpy.ops.wm.save_as_mainfile(filepath=str(output/"garden.blend"),compress=True)
 
 
-def render_strip(kind):
+def render_catalogue_stages(kind):
     bpy.ops.wm.open_mainfile(filepath=str(ASSETS/f"{kind}.blend"))
     scene = bpy.context.scene
     mature = bpy.data.collections.new(kind+" mature")
@@ -95,13 +96,12 @@ def render_strip(kind):
         obj.location = right*((stage-1.5)*cell)
         apply_stage(obj,kind,mature,(1,1,1),stage,cache)
     camera.data.ortho_scale = 4*cell
-    scene.render.resolution_x,scene.render.resolution_y = 1024,256
     scene.cycles.samples = 10
-    scene.render.filepath = str(ASSETS/f"stages-{kind}.png")
-    bpy.ops.render.render(write_still=True)
+    transparent_background(scene, "Studio backdrop")
+    render_stage_tiles(scene, ASSETS / kind, len(SIZES))
 
 
 if __name__ == "__main__":
     for plant in json.loads((ROOT/"themes/white/mature-growth.json").read_text())["plants"]:
         if plant["id"] not in NATURAL:
-            render_strip(plant["id"])
+            render_catalogue_stages(plant["id"])

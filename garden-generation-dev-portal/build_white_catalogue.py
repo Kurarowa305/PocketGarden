@@ -8,6 +8,7 @@ from mathutils import Vector
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "web/assets/white-garden"
 sys.path.insert(0, str(ROOT))
+from portal_previews import transparent_background
 from white_garden_details import Surface, foliage, flowers, grass, rng
 
 
@@ -191,6 +192,7 @@ def photograph(key):
     scene.render.filepath = "//" + key + ".png"
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT / (key + ".blend")), compress=True)
+    transparent_background(scene, "Studio backdrop")
     bpy.ops.render.render(write_still=True)
 
 

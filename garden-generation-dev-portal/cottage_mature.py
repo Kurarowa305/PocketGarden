@@ -4,6 +4,7 @@ from pathlib import Path
 from random import Random
 
 import bpy
+from mathutils import Vector
 import numpy as np
 
 LIBRARY = Path(__file__).parent / "themes/cottage-review/cottage-mature.blend"
@@ -111,7 +112,12 @@ def build_mature_garden(layout, plan):
                     place(key,xmin-extent+width/2,ymin-extent+depth/2,z,name=name)
         return image
 
-    place('base',0,0,-.82,(2*extent/1.68,2*extent/1.68,2.38))
+    base = place('base',0,0,-.82,(2*extent/1.68,2*extent/1.68,2.38))
+    # The source collection is displayed away from the origin in its library.
+    base_model = models['base']
+    soil_top = max((obj.matrix_world @ Vector(corner)).z for obj in base_model.objects
+                   for corner in obj.bound_box) - base_model.instance_offset.z
+    lawn_z = base.location.z + base.scale.z * soil_top
     style = plan['paving']
     surface = {'brick':'brick','stone':'flags','gravel':'gravel'}[style]
     tiled(surface,plan['pavement'],1.5 if style=='gravel' else 1.6,
@@ -151,7 +157,7 @@ def build_mature_garden(layout, plan):
     for unit in layout:
         key=unit['species']
         if key=='lawn':
-            lawn_mask = tiled(key,plan['lawn']['triangles'],1.4,1,.115,unit['id'])
+            lawn_mask = tiled(key,plan['lawn']['triangles'],1.4,1,lawn_z,unit['id'])
             continue
         x,y,z=unit['x'],unit['y'],.115
         s=unit['scale']

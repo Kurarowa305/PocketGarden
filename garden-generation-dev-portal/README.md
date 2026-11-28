@@ -26,7 +26,7 @@ python3 garden-generation-dev-portal/serve.py
 
 成長状態は `simulate_growth.cjs` が共通エンジンで計算し、`render_growth_scene.py` が `original_scene.py` の元シーンと `growth_geometry.py` の成長メッシュを使って描画します。土台・構造物・植物を同じ3Dシーンでレンダリングするため、遮蔽と影も計算されます。資料のアセット一覧のみ、事前に用意したPNGを掲載します。旧画像合成結果は保存したまま履歴から除外し、直接開いた場合は再生成を案内します。
 
-7日間は植物の実時間を圧縮した演出で、ポイントはPoC用です。コテージガーデンの設定版5は「ぐっすり」（植え付け52・成長6）と「すやすや」（植え付け40・成長4）の2段階です。入力の初期値は「ぐっすり」。未記録は「すやすや」と同じポイントで成長し、入力記録としては区別します。個体差を無視した標準計算では、全日「ぐっすり」なら7日目にその完成案の全単位が最終段階へ到達します。実際には株ごと（0.8〜1.2倍）・段階ごと（0.85〜1.15倍）の個体差を適用するため、成長途中の株が残る場合があります。配置シードで区画・構造物・植物の種類と配置を決め、成長シードで植え付け順と個体差を決めます。保存済みの旧設定の結果は当時の計算と画像を保持します。保存先は `generated/growth-results/` です。
+7日間は植物の実時間を圧縮した演出で、ポイントはPoC用です。コテージガーデンの設定版5は「ぐっすり」（植え付け52・成長6）と「すやすや」（植え付け40・成長4）の2段階です。コテージとローズは同じポイントを使い、ナチュラルとホワイトは全配置数の3分の1と5分の1（端数切り上げ）を1日の植え付けに割り当てます。入力の初期値は「ぐっすり」。未記録は「すやすや」と同じポイントで成長し、入力記録としては区別します。個体差を無視した標準計算では、全日「ぐっすり」なら7日目にその完成案の全単位が最終段階へ到達します。実際には株ごと（0.8〜1.2倍）・段階ごと（0.85〜1.15倍）の個体差を適用するため、成長途中の株が残る場合があります。配置シードで区画・構造物・植物の種類と配置を決め、成長シードで植え付け順と個体差を決めます。保存済みの旧設定の結果は当時の計算と画像を保持します。保存先は `generated/growth-results/` です。
 
 ## 既存のBlenderレンダリング試作
 
@@ -69,10 +69,15 @@ blender -b --python-exit-code 1 --python garden-generation-dev-portal/render.py 
 
 ## テーマページ
 
-配置の生成手順と植物以外のアセット一覧はテーマごとに掲載します。現在、生成を試せるのは初夏の英国コテージガーデンです。春の英国ローズガーデンの資料では、バラ24種と緑の植物2種の成長段階を参照できます。
+テーマごとに配置生成の手順とアセットを掲載しています。生成画面で0〜7日目を試せるのは、コテージ・ナチュラル・ローズ・ホワイトの4テーマです。
 
+- [初夏の英国コテージガーデン](web/index.html) `/`
 - [春の英国ナチュラルガーデン](web/spring-natural.html) `/themes/spring-natural`
 - [春の英国ローズガーデン](web/spring-rose.html) `/themes/spring-rose`
+- [初夏の英国ホワイトガーデン](web/early-summer-white.html) `/themes/early-summer-white`
+- [秋の英国ボーダーガーデン](web/autumn-border.html) `/themes/autumn-border` （完成形の資料）
+
+[配置と成長の仕組み](web/seeds.html#score) にテーマ別の植え付けポイントを掲載しています。
 
 ローズガーデンの配置は `python3 garden-generation-dev-portal/rose_layout.py 42` で JSON として確認できます。[完成形10例](web/spring-rose.html#gallery) のシードは `themes/spring-rose/gallery-seeds.json` に保存しています。再描画はリポジトリのルートから `blender -b --python-exit-code 1 --python garden-generation-dev-portal/render_rose_gallery.py` を実行します。末尾に `-- 42` を付けると、そのシードの完成画像を `web/assets/rose-garden-42.png` に出力します。
 
@@ -89,12 +94,9 @@ blender -b --python-exit-code 1 --python garden-generation-dev-portal/render_spr
 
 ローズガーデン専用のツゲ（4段階）とアルケミラ（5段階）は、同じ場所に `rose-foliage-` 接頭辞で保存します。専用モデルと見本の再作成は `blender -b --python-exit-code 1 --python garden-generation-dev-portal/build_rose_foliage.py` を実行します。
 
-[ナチュラルガーデンの生成画面](/generate?theme=spring-natural)では、配置シードと成長シードを指定して0〜7日目を描画できます。[成長段階の図](web/spring-natural.html#growth)の再描画には `blender -b --python-exit-code 1 --python garden-generation-dev-portal/spring_natural_growth.py` を実行します。
+[ナチュラルガーデンの生成画面](http://127.0.0.1:8765/generate?theme=spring-natural)では、配置シードと成長シードを指定して0〜7日目を描画できます。[成長段階の図](web/spring-natural.html#growth)を段階別のPNGとして再描画するには `blender -b --python-exit-code 1 --python garden-generation-dev-portal/spring_natural_growth.py` を実行します。
 
-次の2テーマには章見出しを用意しています。
-
-- 初夏の英国ホワイトガーデン `/themes/early-summer-white`
-- 秋の英国ボーダーガーデン `/themes/autumn-border`
+[ホワイトガーデンの成長段階](web/early-summer-white.html#growth)の専用モデルの掲載画像は `blender -b --python-exit-code 1 --python garden-generation-dev-portal/white_garden_growth.py` で段階別に再描画できます。ナチュラルガーデン共通の植物は共通の画像を参照します。
 
 コテージガーデンの完成形36点は `themes/cottage-review/cottage-mature.blend` に収録しています。モデルと掲載用の単体画像は `blender -b --python-exit-code 1 --python garden-generation-dev-portal/themes/cottage-review/build.py` で再生成できます。
 

@@ -2,7 +2,9 @@
 import sys, json, runpy, random
 from pathlib import Path
 TOOL=Path(__file__).resolve().parent
-output=Path(sys.argv[sys.argv.index('--')+1]).resolve()
+args=sys.argv[sys.argv.index('--')+1:]
+output=Path(args[0]).resolve()
+portal_preview='--portal-preview' in args[1:]
 simulation=json.loads((output/'simulation.json').read_text())
 record=json.loads((output/'input.json').read_text())
 if record['theme'] == 'early-summer-white':
@@ -34,6 +36,9 @@ scene.render.film_transparent=False
 scene.render.use_border=False
 scene.render.use_compositing=False
 sys.path.insert(0, str(TOOL))
+if portal_preview:
+ from portal_previews import transparent_background
+ transparent_background(scene, "Studio floor")
 from cottage_species import SPECIES, draw
 from cottage_layout import place_meshes
 ground = record['config'].get('groundPlan')
@@ -65,6 +70,8 @@ def status(**fields):
  temporary=output/'status.tmp'
  temporary.write_text(json.dumps(fields,ensure_ascii=False));temporary.replace(output/'status.json')
 for day in simulation['days']:
+ if portal_preview and day['day'] not in (0,2,4,7):
+  continue
  status(state='rendering',day=day['day'],message=f"{day['day']}日目の3Dシーンをレンダリングしています（0〜7日目）。")
  temporary_objects=[]
  for unit in day['plants']:
@@ -107,7 +114,7 @@ for day in simulation['days']:
   env['batches'].clear()
  scene.render.filepath=str(output/f"day-{day['day']}.png")
  bpy.ops.render.render(write_still=True)
- if day['day']==7:
+ if day['day']==7 and not portal_preview:
   bpy.context.preferences.filepaths.save_version=0
   bpy.ops.wm.save_as_mainfile(filepath=str(output/'garden.blend'))
  for ob in temporary_objects:

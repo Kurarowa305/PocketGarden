@@ -123,9 +123,8 @@ def plant(k):
             sprig(base,a,.15+z*.2,radius*.9,gold if k=='goldcrest' else greens,k!='boxwood')
         return
     if k=='lawn':
-        slab(0,0,0,1.4,1,.04,greens[1])
         for j in range(10000):
-            p=V((rand(-.69,.69),rand(-.49,.49),.04))
+            p=V((rand(-.70,.70),rand(-.50,.50),0))
             blade(p,radial(rand(0,tau))*.014+up*rand(.022,.054),.003,rng.choice(greens))
         return
     shrub=k in ('rose','mock','lilac','climber','jasmine')
@@ -303,6 +302,22 @@ def finish(key):
         mesh.from_pydata(vs,[],fs);mesh.materials.append(m);mesh.update()
         ob=bpy.data.objects.new(mesh.name,mesh);col.objects.link(ob)
     return col
+def render_preview(key):
+    # The substrate is a studio prop. A planted lawn shares the garden's topsoil.
+    if key != 'lawn':
+        bpy.ops.render.render(write_still=True)
+        return
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0,0,-.021))
+    sample = bpy.context.object
+    sample.dimensions = (1.4,1,.04)
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    sample.data.materials.append(earth[2])
+    try:
+        bpy.ops.render.render(write_still=True)
+    finally:
+        bpy.data.objects.remove(sample, do_unlink=True)
+
+
 def setup_camera():
     scene.render.engine='CYCLES';scene.cycles.samples=8
     scene.cycles.use_denoising=True
@@ -336,7 +351,7 @@ if __name__=='__main__':
         cam.location+=cam.rotation_euler.to_matrix()@V((sum(limits[0])/2,sum(limits[1])/2,0))
         cam.data.ortho_scale=max(b-a for a,b in limits)*1.14
         scene.render.filepath=str(ROOT/(key+'.png'))
-        bpy.ops.render.render(write_still=True)
+        render_preview(key)
         copyfile(scene.render.filepath, ROOT.parents[1] / "web/assets" / f"cottage-mature-{key}.png")
         col.hide_render=True
     for i,col in enumerate(cols):

@@ -7,7 +7,6 @@ import bpy
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parent
-MODELS = ROOT / "themes/spring-natural"
 PICTURES = ROOT / "web/assets"
 rng = Random(41)
 greens = [(0.08, .23, .052), (.16, .34, .065), (.28, .46, .095), (.38, .52, .13)]
@@ -383,7 +382,9 @@ def path():
     mesh("Trodden earth",verts,faces,(.33,.23,.14))
 
 
-def export(name, build):
+def export(name, build, theme='spring-natural'):
+    models = ROOT / 'themes' / theme
+    models.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     parts.clear()
     build()
@@ -420,7 +421,7 @@ def export(name, build):
     scene.render.film_transparent = True
     scene.render.resolution_x = scene.render.resolution_y = 384
     scene.render.resolution_percentage = 100
-    scene.render.filepath = str(PICTURES / f"spring-natural-{name}.png")
+    scene.render.filepath = str(PICTURES / f"{theme}-{name}.png")
     bpy.ops.render.render(write_still=True)
     bpy.ops.object.select_all(action='DESELECT')
     obj.select_set(True)
@@ -430,21 +431,21 @@ def export(name, build):
             if area.type == 'VIEW_3D':
                 area.spaces.active.region_3d.view_perspective = 'CAMERA'
                 area.spaces.active.shading.color_type = 'MATERIAL'
-    scene.render.filepath = f"//../../web/assets/spring-natural-{name}.png"
+    scene.render.filepath = f"//../../web/assets/{theme}-{name}.png"
     bpy.context.preferences.filepaths.save_version = 0
-    bpy.ops.wm.save_as_mainfile(filepath=str(MODELS / f"{name}.blend"), compress=True, relative_remap=False)
+    bpy.ops.wm.save_as_mainfile(filepath=str(models / f"{name}.blend"), compress=True, relative_remap=False)
 
 
-MODELS.mkdir(parents=True, exist_ok=True)
-for name, builder in [
-    ("field-maple", canopy), ("hazel", lambda: canopy(True)), ("fern", fern),
-    ("sedge", sedge), ("ivy", groundcover), ("primrose", lambda: flowers(False)),
-    ("wood-anemone", lambda: flowers(True)), ("soil", soil), ("path", path), ("bench", bench),
-]:
-    export(name, builder)
+if __name__ == "__main__":
+    for name, builder in [
+        ("field-maple", canopy), ("hazel", lambda: canopy(True)), ("fern", fern),
+        ("sedge", sedge), ("ivy", groundcover), ("primrose", lambda: flowers(False)),
+        ("wood-anemone", lambda: flowers(True)), ("soil", soil), ("path", path), ("bench", bench),
+    ]:
+        export(name, builder)
 
-rng.seed(170)
-for name in ("tulip", "petunia", "orlaya", "poppy", "calamint", "pansy", "viola"):
-    export(name, lambda: low_flower(name))
-for name in ("foxglove", "allium", "salvia", "lupin", "snapdragon", "campanula"):
-    export(name, lambda: tall_flower(name))
+    rng.seed(170)
+    for name in ("tulip", "petunia", "orlaya", "poppy", "calamint", "pansy", "viola"):
+        export(name, lambda: low_flower(name))
+    for name in ("foxglove", "allium", "salvia", "lupin", "snapdragon", "campanula"):
+        export(name, lambda: tall_flower(name))

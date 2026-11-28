@@ -9,6 +9,7 @@ import bpy
 tool = Path(__file__).resolve().parent
 sys.path.insert(0, str(tool))
 from render_cottage_ground import build_ground
+from portal_previews import transparent_background
 
 seeds = [int(arg) for arg in sys.argv[sys.argv.index("--")+1:]] if "--" in sys.argv else [0]+json.loads((tool/"gallery-seeds.json").read_text())
 
@@ -19,6 +20,7 @@ for seed in seeds:
     scene = env['bpy'].context.scene
     scene.render.resolution_x = scene.render.resolution_y = 1024
     scene.cycles.samples = 32
+    transparent_background(scene, "Studio floor")
     config=json.loads(subprocess.check_output(['python3',str(tool/'procedural_cottage.py'),str(seed)]))
     layout, ground = config['layout'], config['groundPlan']
     build_ground(env, layout, ground)

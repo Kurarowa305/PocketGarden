@@ -15,6 +15,7 @@ from mathutils import Matrix, Vector
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from cottage_paving import build_paving
+from portal_previews import transparent_background
 from build_rose_candidates import Plant, WHORLS
 
 THEME = ROOT / "themes/spring-rose"
@@ -206,6 +207,7 @@ def main():
              else json.loads((THEME/"gallery-seeds.json").read_text()))
     env, prototypes = setup()
     scene = bpy.context.scene
+    transparent_background(scene, "Studio floor")
     for seed in seeds:
         before = set(scene.objects)
         plan = json.loads(subprocess.check_output(["python3",str(ROOT/"rose_layout.py"),str(seed)]))

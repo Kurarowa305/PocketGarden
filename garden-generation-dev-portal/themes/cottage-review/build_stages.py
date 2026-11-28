@@ -46,15 +46,14 @@ def leaf(key, base, angle, length):
 
 
 def lawn(stage):
-    model.slab(0,0,0,1.4,1,.04,model.earth[2])
-    for i in range((290,1850,5600)[stage]):
-        x,y = model.rand(-.69,.69),model.rand(-.49,.49)
-        p = Vector((x,y,.041))
-        if stage==0:
-            model.blade(p,radial(i*2.4)*.012+UP*.004,.002,model.wood[2])
-        else:
-            model.blade(p,radial(i*2.4)*.014+UP*model.rand(.016,.032)*stage,
-                        .0025,model.rng.choice(model.greens))
+    count = (1050, 2850, 5600)[stage]
+    for i in range(count):
+        x,y = model.rand(-.70,.70),model.rand(-.50,.50)
+        p = Vector((x,y,0))
+        height = model.rand(.016,.032) * (.95,1.55,2)[stage]
+        color = model.rng.choice(model.greens)
+        model.blade(p,radial(i*2.4)*(.006,.012,.014)[stage]+UP*height,
+                    (.003,.003,.0025)[stage],color)
 
 
 def evergreen(key, stage, height):
@@ -192,7 +191,7 @@ def main():
             col['stage']=stage
             col['label']=plant['stages'][stage]
             model.scene.render.filepath=str(PORTAL/'web/assets'/f'cottage-{name}.png')
-            bpy.ops.render.render(write_still=True)
+            model.render_preview(key)
             model.scene.collection.children.unlink(col)
             stages.add(col)
     bpy.data.libraries.write(str(ROOT/'cottage-stages.blend'),stages,compress=True)
