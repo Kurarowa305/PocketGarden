@@ -1,7 +1,7 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ペルソナ設計 | Slumber Garden</title><link rel="stylesheet" href="portal.css"><header><strong>Slumber Garden</strong><nav aria-label="設計領域"><a href="index.html">設計ポータル</a><a href="index.html#ux">UX設計</a><a href="index.html#system">システム設計</a></nav></header><main>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ペルソナ設計とCJM | Slumber Garden</title><link rel="stylesheet" href="portal.css"><aside class="sidebar"><nav class="site-menu" aria-label="ポータルメニュー"><a href="index.html">設計ポータル</a><p>UI/UX設計</p><a href="research.html">類似サービス調査</a><a href="persona.html" aria-current="page">ペルソナ設計とCJM</a><a href="screens.html">画面情報設計</a><p><a href="index.html#system">システム設計</a></p><a href="../API設計.md">API設計</a><a href="../DB設計.md">データ設計</a><a href="../画像生成設計.md">庭の画像生成</a><a href="../adr/DB設計ADR.md">設計判断の記録</a></nav><button class="menu-button" popovertarget="mobile-menu" aria-label="メニューを開く">☰</button></aside><div popover id="mobile-menu"><button popovertarget="mobile-menu" popovertargetaction="hide">閉じる</button><nav class="site-menu" aria-label="ポータルメニュー"><a href="index.html">設計ポータル</a><p>UI/UX設計</p><a href="research.html">類似サービス調査</a><a href="persona.html" aria-current="page">ペルソナ設計とCJM</a><a href="screens.html">画面情報設計</a><p><a href="index.html#system">システム設計</a></p><a href="../API設計.md">API設計</a><a href="../DB設計.md">データ設計</a><a href="../画像生成設計.md">庭の画像生成</a><a href="../adr/DB設計ADR.md">設計判断の記録</a></nav></div><main>
 <p class="kicker">UX設計</p>
-<h1>ペルソナ設計</h1>
-<nav class="toc" aria-label="目次"><b>目次</b><a href="#needs">1. 続けたいことと、生活の中で困ること</a><a href="#stories">2. 英会話と5年手帳のエピソード</a><a href="#design">3. 庭の体験で検証したいこと</a><a href="#profile">4. プロフィール</a></nav>
+<h1>ペルソナ設計とCJM</h1>
+<nav class="toc" aria-label="目次"><b>目次</b><a href="#needs">1. 続けたいことと、生活の中で困ること</a><a href="#stories">2. 英会話と5年手帳のエピソード</a><a href="#design">3. 庭の体験で検証したいこと</a><a href="#cjm">4. カスタマージャーニーマップ（CJM）</a><a href="#profile">5. プロフィール</a></nav>
 <section id="needs"><h2>1. 続けたいことと、生活の中で困ること</h2>
 <div class="persona-intro"><div><p><strong>仕事や日々の用事に追われると、やりたかったことを思い出す機会が減る。一方で、忘れたくない出来事があれば、半年空いても手帳を開ける。</strong></p>
 <ul><li>仕事で言いたいことを英語にできるようになりたい。練習を思いついたときに、人前で声を出せるとは限らない。</li><li>社会人になって日々が速く過ぎる感覚があり、大切な出来事まで忘れてしまうのが嫌だと感じている。</li><li>書きたい日は自分で決め、その年に使うペンは先に決めておく。思い立った瞬間に書き始められる。</li></ul></div>
@@ -17,7 +17,17 @@
 <li><strong>今日の欄を開くと、過去が見える。</strong> 同じ日付の5年分が1ページに並ぶので、振り返る時間を別に取らなくても、以前の同じ日の出来事が目に入る。</li></ul></article></section>
 <section id="design"><h2>3. 庭の体験で検証したいこと</h2><p>次の3点は、本人のエピソードから導いた設計仮説。習慣そのものを実行する場面と、達成をアプリに記録する場面を区別して確かめる。</p>
 <dl><dt>達成した瞬間に、迷わず記録できるか</dt><dd>その年のペンを先に決めるように、いつもの習慣は同じ場所からチェックできるようにする。庭の育て方を毎回選ぶ手間があると、その場で記録する気持ちが途切れるかを確かめる。</dd>
-<dt>久しぶりに開いた日に、今日の一件から戻れるか</dt><dd>空白の日を含むカレンダーと、以前の達成で育った庭を見せる。過去の空欄を埋める必要を感じず、今日できたことを記録できるかを見る。</dd>
+<dt>久しぶりにアプリを開いても、今日できたことをそのまま記録できるか</dt><dd>空白の日を含むカレンダーと、以前の達成で育った庭を見せる。再開した日に、今日の達成を迷わず記録できるかを確かめる。</dd>
 <dt>記録するついでに、積み重ねが目に入るか</dt><dd>チェックを付けた日付と、その達成で変わった庭を同じ場面で見られるようにする。どの習慣を続けた結果なのか、本人が自然に読み取れるかを確かめる。</dd></dl></section>
-<section id="profile"><h2>4. プロフィール</h2><p>25歳の女性。社会人2年目のセキュリティエンジニア。</p><p>趣味は手帳、文具、漫画を読むこと、ゲーム、ピアノ、読書、塗り絵。</p></section>
+<section id="cjm">
+<h2 id="cjm-title">4. カスタマージャーニーマップ（CJM）</h2>
+<p>仕事で使う英語の表現を一つ声に出して練習し、その達成を記録して庭を育てる場面を想定する。再開の場面とアプリを使ったときの気持ちは、ペルソナのエピソードに基づく仮説。</p>
+<p>左から右へ、習慣を始めてから再開するまでをたどる。感情曲線は各場面での気持ちを推定したもので、上ほど喜びや期待が強く、下ほど気がかりや負担が大きい。</p><div class="table-wrap" tabindex="0" role="region" aria-labelledby="cjm-title"><table class="journey" aria-labelledby="cjm-title"><colgroup><col class="journey-axis"><col span="6"></colgroup><thead><tr><th scope="col">場面 →</th><th scope="col">① 習慣を始める</th><th scope="col">② 初めて達成する</th><th scope="col">③ 数日続ける</th><th scope="col">④ 忙しくて間が空く</th><th scope="col">⑤ もう一度取り組む</th><th scope="col">⑥ 再開した実感を得る</th></tr></thead><tbody>
+<tr><th scope="row">ユーザーの行動</th><td>仕事で言えなかった表現を思い出し、「英語の表現を一つ声に出す」という習慣を登録する。</td><td>一人で声を出せる時間に練習し、初めて達成を記録する。</td><td>練習を終えるたびに達成を記録する。そのとき、前に練習した日の記録や庭の変化も目に入る。</td><td>家に人がいて練習を見送る。その後は仕事に追われ、アプリを開かない日が続く。</td><td>仕事でまた使いたい表現に出会い、その晩に練習する。今日の分を残そうと、久しぶりにアプリを開く。</td><td>再開した日の達成を記録し、以前に取り組んだ日々と、そこから育った庭を眺める。</td></tr>
+<tr><th scope="row">感情曲線<br><small>（仮説）</small></th><td colspan="6" class="journey-plot"><svg viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true"><path d="M 50 46 C 100 46, 100 30, 150 30 C 200 30, 200 17, 250 17 C 300 17, 300 83, 350 83 C 400 83, 400 54, 450 54 C 500 54, 500 16, 550 16" fill="none" stroke="#39755f" stroke-width="3" vector-effect="non-scaling-stroke"/><ellipse cx="50" cy="46" rx="2.8" ry="4" fill="#245441"/><ellipse cx="150" cy="30" rx="2.8" ry="4" fill="#245441"/><ellipse cx="250" cy="17" rx="2.8" ry="4" fill="#245441"/><ellipse cx="350" cy="83" rx="2.8" ry="4" fill="#245441"/><ellipse cx="450" cy="54" rx="2.8" ry="4" fill="#245441"/><ellipse cx="550" cy="16" rx="2.8" ry="4" fill="#245441"/></svg><div class="journey-emotions"><span>期待</span><span>達成感</span><span>続ける喜び</span><span>気恥ずかしさ・余裕のなさ</span><span>再開へのためらいと意欲</span><span>積み重ねを感じる喜び</span></div></td></tr>
+<tr><th scope="row">気持ち・課題</th><td>仕事に役立つことを始めたい。やる気があるうちに最初の練習に取りかかりたい。</td><td>今できたことを、忘れる前に残したい。</td><td>忙しい中でも何日か取り組めたことがうれしい。日々の記録には手間をかけたくない。</td><td>人前で声を出すのは恥ずかしい。忙しい時期は、練習すること自体を思い出しにくい。</td><td>久しぶりだけれど、今日できた一回を気軽に残したい。</td><td>間が空く前にやった分も、今日の一回も、自分の積み重ねとして感じたい。</td></tr>
+<tr><th scope="row">アプリが提供する体験</th><td>少ないステップで簡単に習慣を登録できる。</td><td>その場で迷わず記録でき、一回の達成が庭の成長につながったと分かる。</td><td>毎回同じやり方で手軽に記録でき、そのついでに積み重ねを振り返れる。</td><td>自分のペースで休める。間が空いても、以前の記録や育てた庭が残る。</td><td>久しぶりにアプリを開いても、今日できたことをそのまま記録できる。</td><td>カレンダーから自分のペースが分かり、庭の成長から、間を空けて重ねた努力のつながりを実感できる。</td></tr>
+</tbody></table></div>
+</section>
+<section id="profile"><h2>5. プロフィール</h2><p>25歳の女性。社会人2年目のセキュリティエンジニア。</p><p>趣味は手帳、文具、漫画を読むこと、ゲーム、ピアノ、読書、塗り絵。</p></section>
 </main><footer>Slumber Garden · 設計資料</footer></html>
