@@ -23,10 +23,11 @@ with tempfile.TemporaryDirectory() as temp:
     shutil.copytree(root / "res", w / "res")
     draw = w / "res/drawable-nodpi"
     draw.mkdir()
-    for i in range(8):
-        with Image.open(w / f"assets/garden{i}.webp") as im:
-            im.thumbnail((420,420))
-            im.save(draw / f"stage{i}.webp",quality=80)
+    for asset, resource in [("garden","stage"), ("rose","rose")]:
+        for i in range(8):
+            with Image.open(w / f"assets/{asset}{i}.webp") as im:
+                im.thumbnail((420,420))
+                im.save(draw / f"{resource}{i}.webp", quality=80)
     with Image.open(root.parent / "assets/icon.png") as im:
         im.thumbnail((144,144))
         im.save(draw / "app_icon.png")

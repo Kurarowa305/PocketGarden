@@ -1,4 +1,14 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/card" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#e8ecdf">
 <ImageView android:id="@+id/scene" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:contentDescription="現在の庭"/>
-<TextView android:id="@+id/count" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:padding="6dp" android:textColor="#ffffff" android:background="#ce243a31"/>
+<TextView android:id="@+id/theme_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="top|start" android:layout_marginStart="8dp" android:layout_marginTop="6dp" android:textSize="14sp" android:textStyle="bold" android:textColor="#ffffff" android:shadowColor="#bb263229" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+<TextView android:id="@+id/step_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|start" android:layout_marginStart="8dp" android:layout_marginBottom="16dp" android:textSize="12sp" android:textStyle="bold" android:textColor="#ffffff" android:shadowColor="#bb263229" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+<LinearLayout android:id="@+id/segments" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:orientation="horizontal" android:padding="6dp">
+<ImageView android:id="@+id/step0" android:layout_width="0dp" android:layout_weight="1" android:layout_height="4dp" android:layout_marginLeft="2dp" android:layout_marginRight="2dp" android:background="#88e3e4df"/>
+<ImageView android:id="@+id/step1" android:layout_width="0dp" android:layout_weight="1" android:layout_height="4dp" android:layout_marginLeft="2dp" android:layout_marginRight="2dp" android:background="#88e3e4df"/>
+<ImageView android:id="@+id/step2" android:layout_width="0dp" android:layout_weight="1" android:layout_height="4dp" android:layout_marginLeft="2dp" android:layout_marginRight="2dp" android:background="#88e3e4df"/>
+<ImageView android:id="@+id/step3" android:layout_width="0dp" android:layout_weight="1" android:layout_height="4dp" android:layout_marginLeft="2dp" android:layout_marginRight="2dp" android:background="#88e3e4df"/>
+<ImageView android:id="@+id/step4" android:layout_width="0dp" android:layout_weight="1" android:layout_height="4dp" android:layout_marginLeft="2dp" android:layout_marginRight="2dp" android:background="#88e3e4df"/>
+<ImageView android:id="@+id/step5" android:layout_width="0dp" android:layout_weight="1" android:layout_height="4dp" android:layout_marginLeft="2dp" android:layout_marginRight="2dp" android:background="#88e3e4df"/>
+<ImageView android:id="@+id/step6" android:layout_width="0dp" android:layout_weight="1" android:layout_height="4dp" android:layout_marginLeft="2dp" android:layout_marginRight="2dp" android:background="#88e3e4df"/>
+</LinearLayout>
 </FrameLayout>
