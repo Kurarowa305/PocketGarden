@@ -1,6 +1,6 @@
 # Slumber Garden 庭生成 開発ポータル
 
-睡眠評価とシードを入力して庭を生成し、テーマ資料や成長結果を確認するためのローカル開発ポータルです。
+テーマとシードを指定して庭を生成し、テーマ資料や成長結果を確認するためのローカル開発ポータルです。
 
 - ポータル直下に起動スクリプト、配置・成長計算、レンダリング処理があります。
 - `web/` にHTML・JS・CSSと表示用のアセットがあります。
@@ -20,13 +20,11 @@ python3 garden-generation-dev-portal/serve.py
 
 テーマ資料は [web/index.html](web/index.html) をブラウザーで直接開いても閲覧できます。庭の生成と生成履歴の閲覧にはローカルサーバーが必要です。
 
-生成画面では春の英国ローズガーデンも選べます。配置シードで決まる完成配置に、成長シードと7日分の睡眠評価を適用します。ローズガーデンは24種のバラとツゲ・アルケミラの成長モデルを使い、0日目の植え付け前から7日目まで同じ視点で表示します。段階名と基準到達値は `themes/spring-rose/growth.json` にあります。
+「生成を試す」でテーマ・配置シード・成長シードを指定すると、Blenderで0〜7ステップを描画します。習慣の達成1回を1ステップとし、1〜3ステップ目に植え付け、4〜7ステップ目は植えた植物が育ちます。種類や個体ごとに成長が進むタイミングが異なり、7ステップ目で全植栽が最終段階に達します。詳しくは[配置と成長の仕組み](web/seeds.html)を参照してください。
 
-初夏のコテージガーデンの23種類の候補から、配置シードに応じて草丈・配色・役割ごとに選んだ3Dモデルを使います。評価とシードを入力すると0〜7日目を表示し、個体別のポイント・植え付け日・到達段階を確認できます。生成ボタンで進捗を表示する結果ページへ移動し、0〜7日目の8枚をCyclesで新規レンダリングします。同じ入力でも毎回Blenderを実行し、過去のPNGは流用しません。完了後に日別PNG・成長記録JSON・7日目の `garden.blend` を取得できます。並行リクエストは順番に処理します。失敗・中断時は結果ページから再生成へ進めます。結果はテーマ名と東京時刻を含む名前で保存され、左メニューから再表示できます。設定値は `growth-plants.json` と `web/growth-data.js`、計算は `web/growth-engine.js`、保存処理は `growth_web.py` にあります。資料と動作の数値を同時に更新してください。
+結果ページでは各ステップの画像、植栽数、成長段階を確認でき、原寸PNG、成長記録JSON、7ステップ目のBlenderシーンを取得できます。生成ごとにBlenderを実行し、結果は `generated/growth-results/` に保存します。旧方式で保存した画像と成長記録も履歴から確認できます。
 
-成長状態は `simulate_growth.cjs` が共通エンジンで計算し、`render_growth_scene.py` が `original_scene.py` の元シーンと `growth_geometry.py` の成長メッシュを使って描画します。土台・構造物・植物を同じ3Dシーンでレンダリングするため、遮蔽と影も計算されます。資料のアセット一覧のみ、事前に用意したPNGを掲載します。旧画像合成結果は保存したまま履歴から除外し、直接開いた場合は再生成を案内します。
-
-7日間は植物の実時間を圧縮した演出で、ポイントはPoC用です。コテージガーデンの設定版5は「ぐっすり」（植え付け52・成長6）と「すやすや」（植え付け40・成長4）の2段階です。コテージとローズは同じポイントを使い、ナチュラルとホワイトは全配置数の3分の1と5分の1（端数切り上げ）を1日の植え付けに割り当てます。入力の初期値は「ぐっすり」。未記録は「すやすや」と同じポイントで成長し、入力記録としては区別します。個体差を無視した標準計算では、全日「ぐっすり」なら7日目にその完成案の全単位が最終段階へ到達します。実際には株ごと（0.8〜1.2倍）・段階ごと（0.85〜1.15倍）の個体差を適用するため、成長途中の株が残る場合があります。配置シードで区画・構造物・植物の種類と配置を決め、成長シードで植え付け順と個体差を決めます。保存済みの旧設定の結果は当時の計算と画像を保持します。保存先は `generated/growth-results/` です。
+成長状態は `simulate_growth.cjs` が共通エンジン `web/growth-engine.js` で計算し、`render_growth_scene.py` がテーマごとの3Dモデルで描画します。全テーマの成長を確認するには、ポータルに必要なPython環境で `node garden-generation-dev-portal/test_habit_growth.cjs` を実行してください。
 
 ## 既存のBlenderレンダリング試作
 
@@ -61,7 +59,7 @@ blender -b --python-exit-code 1 --python garden-generation-dev-portal/render.py 
 
 サーバーで使う Python に `python3 -m pip install -r garden-generation-dev-portal/requirements.txt` で区画計算の依存パッケージを入れます。Blender の内蔵 Python は生成済みの頂点座標を読み込みます。
 
-`procedural_cottage.py` がシード0を含む全シードについて園路を生成し、土台から舗装を差し引いて芝生・花壇を決定します。 土台の20〜30%を占める外縁の芝生を優先し、園路の半幅だけ縮めると分断される芝生や、植栽の奥行きが不足する区画を除きます。園路に囲まれる芝生は土台の20%以上を必要とします。完成案の実際の植え付け順を保って `check_cottage_completion.cjs` が全日「ぐっすり」の7日間を標準到達値で計算します。採用時の区画と計算結果は結果ページの設定に保存されます。
+`procedural_cottage.py` がシード0を含む全シードについて園路を生成し、土台から舗装を差し引いて芝生・花壇を決定します。 土台の20〜30%を占める外縁の芝生を優先し、園路の半幅だけ縮めると分断される芝生や、植栽の奥行きが不足する区画を除きます。園路に囲まれる芝生は土台の20%以上を必要とします。`check_cottage_completion.cjs` は、個体差を含む成長計算で7ステップ目に完成することを検証します。
 
 芝生はすべてのコテージガーデンの完成案に1面設け、舗装や土台の縁に囲まれた一区画全体を使います。
 
@@ -94,7 +92,7 @@ blender -b --python-exit-code 1 --python garden-generation-dev-portal/render_spr
 
 ローズガーデン専用のツゲ（4段階）とアルケミラ（5段階）は、同じ場所に `rose-foliage-` 接頭辞で保存します。専用モデルと見本の再作成は `blender -b --python-exit-code 1 --python garden-generation-dev-portal/build_rose_foliage.py` を実行します。
 
-[ナチュラルガーデンの生成画面](http://127.0.0.1:8765/generate?theme=spring-natural)では、配置シードと成長シードを指定して0〜7日目を描画できます。[成長段階の図](web/spring-natural.html#growth)を段階別のPNGとして再描画するには `blender -b --python-exit-code 1 --python garden-generation-dev-portal/spring_natural_growth.py` を実行します。
+[ナチュラルガーデンの生成画面](http://127.0.0.1:8765/generate?theme=spring-natural)では、配置シードと成長シードを指定して0〜7ステップを描画できます。[成長段階の図](web/spring-natural.html#growth)を段階別のPNGとして再描画するには `blender -b --python-exit-code 1 --python garden-generation-dev-portal/spring_natural_growth.py` を実行します。
 
 [ホワイトガーデンの成長段階](web/early-summer-white.html#growth)の専用モデルの掲載画像は `blender -b --python-exit-code 1 --python garden-generation-dev-portal/white_garden_growth.py` で段階別に再描画できます。ナチュラルガーデン共通の植物は共通の画像を参照します。
 

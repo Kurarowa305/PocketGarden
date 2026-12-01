@@ -77,7 +77,7 @@ def status(**fields):
 for day in simulation['days']:
  if portal_preview and day['day'] not in (0,2,4,7):
   continue
- status(state='rendering',day=day['day'],message=f"{day['day']}日目の3Dシーンをレンダリングしています（0〜7日目）。")
+ status(state='rendering',day=day['day'],message=f"{day['day']}ステップ目の3Dシーンをレンダリングしています（0〜7ステップ）。")
  temporary_objects=[]
  for unit in day['plants']:
   final=unit['stage']==len(plants[unit['species']]['stages'])-1

@@ -63,6 +63,50 @@
     });
     return {version:data.version,theme:data.theme,seed,ranks:[...ranks],layout,days};
   }
-  root.GardenEngine = {plan,simulate};
+  function simulateGrowth(data, seed) {
+    if (!Number.isInteger(seed) || seed < 0 || seed > 4294967295) {
+      throw new Error('シードは0〜4294967295の整数です。');
+    }
+    const layout = plan(data, seed);
+    if (layout.length < 4) {
+      throw new Error('毎ステップ成長する庭には4つ以上の植栽単位が必要です。');
+    }
+
+    const schedules = layout.map((slot, index) => ({
+      slot,
+      plantedDay: 1 + Math.floor(index * 3 / layout.length),
+      matureDay: null
+    }));
+    // Faster plants and earlier plantings tend to finish earlier. Distribute final
+    // stages over steps 4–7 so every late step has a visible change for any seed.
+    const expectedFinish = ({slot, plantedDay}) => plantedDay + slot.thresholds.at(-1) / 6;
+    const byPace = [...schedules].sort((a, b) => expectedFinish(a) - expectedFinish(b));
+    byPace.forEach((plant, index) => {
+      plant.matureDay = 4 + Math.floor(index * 4 / layout.length);
+    });
+
+    const days = [];
+    for (let day = 0; day <= 7; day++) {
+      let newPlants = 0;
+      let advanced = 0;
+      const plants = schedules.map(({slot, plantedDay, matureDay}, index) => {
+        let stage = -1;
+        if (day >= matureDay) {
+          stage = slot.thresholds.length - 1;
+        } else if (day >= plantedDay) {
+          const progress = (day - plantedDay) / (matureDay - plantedDay);
+          const target = slot.thresholds.at(-1) * progress;
+          stage = slot.thresholds.filter(value => value <= target).length - 1;
+        }
+        if (day === plantedDay) newPlants++;
+        if (day > plantedDay && stage > days[day - 1].plants[index].stage) advanced++;
+        return {...slot, plantedDay: day >= plantedDay ? plantedDay : null, matureDay, stage};
+      });
+      days.push({day, newPlants, advanced, plants});
+    }
+    return {version:data.version, growthRule:'habit-steps-v1', theme:data.theme, seed, layout, days};
+  }
+
+  root.GardenEngine = {plan, simulate, simulateGrowth};
   if (typeof module !== 'undefined') module.exports = root.GardenEngine;
 })(globalThis);

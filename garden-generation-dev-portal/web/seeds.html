@@ -4,36 +4,30 @@
 <link rel="stylesheet" href="report.css"><link rel="stylesheet" href="growth.css">
 </head>
 <body><a class="skip" href="#main">本文へ移動</a><aside class="page-sidebar"><nav aria-label="ページメニュー"><p class="sidebar-title">Slumber-Garden</p><p class="sidebar-category">仕組み</p><a href="seeds.html">配置と成長の仕組み</a><p class="sidebar-category">テーマ</p><a href="index.html">初夏の英国コテージガーデン</a><a href="spring-natural.html">春の英国ナチュラルガーデン</a><a href="spring-rose.html">春の英国ローズガーデン</a><a href="early-summer-white.html">初夏の英国ホワイトガーデン</a><a href="autumn-border.html">秋の英国ボーダーガーデン</a><p class="sidebar-category">試す</p><a href="generate.html">生成を試す</a><div id="sidebar-results" class="sidebar-results" aria-label="生成結果"></div></nav></aside>
-<main class="wrap" id="main"><h1>配置と成長の仕組み</h1>
+<main class="wrap" id="main">
+<h1>配置と成長の仕組み</h1>
 <nav class="toc" aria-label="目次"><h2>目次</h2><ol>
-<li><a href="#concepts">1. 庭と成長の仕組み</a></li>
-<li><a href="#score">2. 睡眠の記録と庭の成長</a></li>
-<li><a href="#seeds">3. 配置シードと成長シード</a><ol><li><a href="#theme-layouts">3-1. テーマ別の配置生成手順</a></li></ol></li>
-<li><a href="#growth">4. 1日の成長と植え付け</a></li>
+<li><a href="#concepts">1. 庭の完成形</a></li>
+<li><a href="#score">2. 習慣の達成と7ステップ</a></li>
+<li><a href="#seeds">3. 配置シードと成長シード</a></li>
+<li><a href="#growth">4. 植物ごとの育ち方</a></li>
 </ol></nav>
-<section id="concepts"><h2>1. 庭と成長の仕組み</h2>
-<p>0日目に、全単位が最終段階に達したときの配置を決めます。土台・園路・構造物を表示し、植物は1日目から順に現れます。7日目には、未植栽や成長途中の株を含め、その週に到達した庭の姿を保存します。</p>
-<div class="table-wrap"><table><thead><tr><th scope="col">用語</th><th scope="col">意味</th></tr></thead><tbody>
-<tr><th scope="row">植え付けポイント</th><td>新しく植えるための残高。1ポイントで完成配置の1単位を植えます。コテージガーデンの芝生は1面で1単位です。</td></tr>
-<tr><th scope="row">成長ポイント</th><td>植え付け済みの単位ごとに翌日から加算する値。</td></tr>
-<tr><th scope="row">成長段階</th><td>苗・葉・つぼみ・開花など、3Dモデルが切り替わる状態。4段階なら移行は3回です。</td></tr>
-<tr><th scope="row">到達値</th><td>各段階へ進むために必要な累積成長ポイント。</td></tr>
-</tbody></table></div>
-<p>植物の形態変化を7日間へ圧縮し、ポイントを試作用に設定しています。モデルは種類に応じて葉量・花茎・つぼみ・花などを変えます。</p></section>
-<section id="score"><h2>2. 睡眠の記録と庭の成長</h2>
-<p>試作では7日分の記録を手動で選びます。初期値は「ぐっすり」です。未記録は入力にそのまま保存し、成長計算には「すやすや」と同じ値を使います。</p>
-<div class="table-wrap"><table><thead><tr><th scope="col">1日あたりに加算するポイント</th><th scope="col">ぐっすり</th><th scope="col">すやすや・未記録</th></tr></thead><tbody>
-<tr><th scope="row">成長（各テーマ共通、植え付け済みの各単位）</th><td>6</td><td>4</td></tr>
-<tr><th scope="row">植え付け（コテージ・ローズ）</th><td>52</td><td>40</td></tr>
-<tr><th scope="row">植え付け（ナチュラル・ホワイト）</th><td>全配置数の3分の1</td><td>全配置数の5分の1</td></tr>
-</tbody></table></div>
-<p>全配置数に対する割合で計算する場合は、小数点以下を切り上げます。</p></section>
+<section id="concepts"><h2>1. 庭の完成形</h2>
+<p>テーマと配置シードから、土台・園路・構造物と、植栽の種類や位置を決めます。0ステップ目では土台・園路・構造物が見えます。完成形では、すべての植栽が所定の場所で最終段階に達しています。</p></section>
+<section id="score"><h2>2. 習慣の達成と7ステップ</h2>
+<p>習慣の達成を1回記録するごとに庭が1ステップ進みます。達成の間隔や習慣の種類にかかわらず、同じステップでは同じ姿になります。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">ステップ</th><th scope="col">庭の変化</th></tr></thead><tbody>
+<tr><th scope="row">0</th><td>植え付け前の庭。</td></tr>
+<tr><th scope="row">1〜3</th><td>植栽をおおむね3等分して順に植えます。先に植えた植物も育ちます。</td></tr>
+<tr><th scope="row">4〜6</th><td>植えた植物がそれぞれのペースで育ち、一部は最終段階に達します。</td></tr>
+<tr><th scope="row">7</th><td>残りの植栽が最終段階に達し、庭が完成します。</td></tr>
+</tbody></table></div></section>
 <section id="seeds"><h2>3. 配置シードと成長シード</h2>
-<div class="table-wrap"><table><thead><tr><th scope="col">入力</th><th scope="col">決まること</th><th scope="col">比較のしかた</th></tr></thead><tbody>
-<tr><th scope="row">配置シード</th><td>テーマごとの区画・構造物・植物の種類と位置。</td><td>成長シードと記録をそろえて配置シードを変え、庭の形や株数を比較する。</td></tr>
-<tr><th scope="row">成長シード</th><td>植え付け順と各単位の到達値の個体差。</td><td>配置シードと記録をそろえて成長シードを変え、先に芽吹く株や7日目に開花する株を比較する。</td></tr>
+<div class="table-wrap"><table><thead><tr><th scope="col">入力</th><th scope="col">決まること</th></tr></thead><tbody>
+<tr><th scope="row">配置シード</th><td>区画・構造物・植栽の種類と位置。</td></tr>
+<tr><th scope="row">成長シード</th><td>植え付け順と、同じ種類の植物の育ち方の違い。</td></tr>
 </tbody></table></div>
-<p>どちらも0〜4294967295の整数です。テーマ・生成ルール・両シード・7日分の記録が同じなら、同じ配置と日別の成長状態を再現できます。</p>
+<p>どちらも0〜4294967295の整数です。テーマ、成長ルール、両方のシード、ステップ数が同じなら、その時点の庭の姿を再現できます。</p>
 <section id="theme-layouts"><h3>3-1. テーマ別の配置生成手順</h3>
 <ul>
 <li><a href="index.html#layout">初夏の英国コテージガーデン</a></li>
@@ -42,14 +36,7 @@
 <li><a href="early-summer-white.html#generation">初夏の英国ホワイトガーデン</a></li>
 <li><a href="autumn-border.html#generation">秋の英国ボーダーガーデンの完成形</a></li>
 </ul></section></section>
-<section id="growth"><h2>4. 1日の成長と植え付け</h2>
-<ol>
-<li>前日までに植えた各単位に、当日の成長ポイントを加算します。</li>
-<li>累積ポイントが到達値以上になった単位を、該当する段階へ進めます。一度に複数段階を進めることもあります。最終段階に達した後も、累積ポイントは加算します。</li>
-<li>植え付けポイントを残高に加算し、決めておいた順で植えます。植え付け当日は最初の段階を表示します。全単位を植えた後のポイントは残高として記録します。</li>
-<li>当日の植え付け数、段階が進んだ単位数、残高、各単位の状態を保存します。</li>
-</ol>
-<p>実際の到達値は、基準値の段階間の差に、単位ごとの係数（0.8〜1.2倍）と段階ごとの係数（0.85〜1.15倍）を掛けて積み上げ、小数第2位までに丸めます。係数は0日目に成長シードで決まります。</p>
-<p>例えば基準到達値が0・3・7・12・18の株を、各係数1.0として1日目に植えます。以後「すやすや」が続くと、2〜6日目の累積ポイントは4・8・12・16・20となり、段階は順に2・3・4・4・5です。</p>
-<p>コテージガーデンは、実際の植え付け順を保ち、全日「ぐっすり」かつ個体差なしで7日目に全単位が最終段階へ届く配置を採用します。通常の生成には個体差を適用するため、同じ記録でも成長途中の株が残ることがあります。<a href="index.html#flow">同じ庭での成長例を見る</a></p>
-</section></main><script src="site-nav.js"></script></body></html>
+<section id="growth"><h2>4. 植物ごとの育ち方</h2>
+<p>同じステップに植えても、種類や個体によって芽吹きや開花のタイミングが異なります。成長の早い植栽から順に最終段階へ進み、完成までの変化が4〜7ステップ目に分かれます。結果ページでは、各ステップの画像と最終段階に達した植栽の数を確認できます。</p>
+<p><a href="generate.html">成長を生成して確認する</a></p></section>
+</main><script src="site-nav.js"></script></body></html>

@@ -2,7 +2,7 @@
 <nav class="toc" aria-label="目次"><h2>目次</h2><ol>
 <li><a href="#layout">1. 配置の生成手順</a><ol><li><a href="#bed-selection">1-1. 園路と花壇の採用条件</a></li><li><a href="#lawn-selection">1-2. 芝生を置く区画の選び方</a></li><li><a href="#rules">1-3. 配置シード0の完成形</a></li></ol></li>
 <li><a href="#assets">2. 植物以外のアセット</a><ol><li><a href="#asset-boundary">2-1. 土台と境界</a></li><li><a href="#asset-paving">2-2. 舗装</a></li><li><a href="#asset-structures">2-3. 入口・目的地・小物</a></li></ol></li>
-<li><a href="#plants">3. 植物と成長段階</a><ol><li><a href="#growth">3-1. 植物ごとの成長段階</a></li><li><a href="#flow">3-2. 庭全体の成長例</a></li></ol></li>
+<li><a href="#plants">3. 植物と成長段階</a><ol><li><a href="#growth">3-1. 植物ごとの成長段階</a></li><li><a href="#flow">3-2. 庭全体の成長</a></li></ol></li>
 <li><a href="#gallery">4. シード別の完成形</a></li>
 </ol></nav>
 
@@ -106,220 +106,221 @@
 
 <section id="plants">
 <h2>3. 植物と成長段階</h2>
-<p>各段階の数値は植え付け後の累積成長ポイントの基準値。草花と木本は種類ごとのコテージガーデンの植物モデルを使い、芝生は専用の芝面モデルを区画の輪郭に合わせて配置する。各画像は同じ種類の代表例。木本は枝葉の充実に多めのポイントを割り当て、草花は展葉から開花を細かく表現する。種間の数値比はPoCで調整する設計値。</p><p>配置シードで各行から1種を選び、同じ役割の株には同じ種類を使う。群植の位置と株数を保ち、草丈と花色のバランスを保つ。</p><div class="table-wrap"><table><thead><tr><th>配置の役割</th><th>候補</th><th>配色・形</th></tr></thead><tbody><tr><td>外周の生け垣</td><td>イチイ／ゴールドクレスト</td><td>緑～黄緑の連続した輪郭</td></tr><tr><td>入口のアーチ</td><td>つるバラ／テイカカズラ</td><td>左右の支柱を同種の淡桃・白花でつなぐ</td></tr><tr><td>後方の青い花穂</td><td>デルフィニウム／ルピナス</td><td>青紫の縦のアクセント</td></tr><tr><td>中段の紫花</td><td>サルビア／セージ</td><td>紫の花穂と緑葉・灰緑葉</td></tr><tr><td>前縁の低い花</td><td>宿根フウロ／ビンカ</td><td>紫系の花と広がる葉</td></tr><tr><td>前縁の群植</td><td>ネペタ／アジュガ／ラムズイヤー</td><td>青紫・淡紫の花と低い葉群</td></tr><tr><td>奥の淡桃色</td><td>シュラブローズ／シャクヤク</td><td>大ぶりな淡桃色の花</td></tr><tr><td>奥の白色</td><td>バイカウツギ／ライラック</td><td>白花の木本</td></tr></tbody></table></div><p>芝生、入口のツゲ、花壇側の舗装角を覆うアルケミラ、ジギタリス、オルレア、鉢植えは従来の役割を引き継ぐ。</p><section id="growth">
+<p>草花と木本は種類ごとのコテージガーデンの植物モデルを使い、芝生は専用の芝面モデルを区画の輪郭に合わせて配置する。各画像は同じ種類の代表例。木本は枝葉の充実、草花は展葉から開花までを種類ごとの段階で表現する。</p><p>配置シードで各行から1種を選び、同じ役割の株には同じ種類を使う。群植の位置と株数を保ち、草丈と花色のバランスを保つ。</p><div class="table-wrap"><table><thead><tr><th>配置の役割</th><th>候補</th><th>配色・形</th></tr></thead><tbody><tr><td>外周の生け垣</td><td>イチイ／ゴールドクレスト</td><td>緑～黄緑の連続した輪郭</td></tr><tr><td>入口のアーチ</td><td>つるバラ／テイカカズラ</td><td>左右の支柱を同種の淡桃・白花でつなぐ</td></tr><tr><td>後方の青い花穂</td><td>デルフィニウム／ルピナス</td><td>青紫の縦のアクセント</td></tr><tr><td>中段の紫花</td><td>サルビア／セージ</td><td>紫の花穂と緑葉・灰緑葉</td></tr><tr><td>前縁の低い花</td><td>宿根フウロ／ビンカ</td><td>紫系の花と広がる葉</td></tr><tr><td>前縁の群植</td><td>ネペタ／アジュガ／ラムズイヤー</td><td>青紫・淡紫の花と低い葉群</td></tr><tr><td>奥の淡桃色</td><td>シュラブローズ／シャクヤク</td><td>大ぶりな淡桃色の花</td></tr><tr><td>奥の白色</td><td>バイカウツギ／ライラック</td><td>白花の木本</td></tr></tbody></table></div><p>芝生、入口のツゲ、花壇側の舗装角を覆うアルケミラ、ジギタリス、オルレア、鉢植えは従来の役割を引き継ぐ。</p><section id="growth">
 <h3>3-1. 植物ごとの成長段階</h3>
 <div class="plant-list">
 <article class="plant-record" id="plant-yew"><h4>イチイ</h4><p>Taxus baccata ／ 木本苗 ／ 外周</p><p>多年性の常緑木本。苗木の枝葉が育つ過程を扱う。刈り込みは樹形を整える管理操作。</p>
 <div class="stages">
-<figure class="stage"><a href="assets/cottage-yew-stage-0.png"><img src="assets/cottage-yew-stage-0.png" alt="イチイの苗木" loading="lazy" width="360" height="360"></a><figcaption>1. 苗木<br>0ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-yew-stage-1.png"><img src="assets/cottage-yew-stage-1.png" alt="イチイの新梢が伸びる" loading="lazy" width="360" height="360"></a><figcaption>2. 新梢が伸びる<br>5ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-yew-stage-2.png"><img src="assets/cottage-yew-stage-2.png" alt="イチイの枝葉が密になる" loading="lazy" width="360" height="360"></a><figcaption>3. 枝葉が密になる<br>12ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-mature-yew.png"><img src="assets/cottage-mature-yew.png" alt="イチイの生垣の樹形" loading="lazy" width="360" height="360"></a><figcaption>4. 生垣の樹形<br>22ポイント</figcaption></figure></div><p><a href="https://www.rhs.org.uk/plants/yew" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p></article>
+<figure class="stage"><a href="assets/cottage-yew-stage-0.png"><img src="assets/cottage-yew-stage-0.png" alt="イチイの苗木" loading="lazy" width="360" height="360"></a><figcaption>1. 苗木</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-yew-stage-1.png"><img src="assets/cottage-yew-stage-1.png" alt="イチイの新梢が伸びる" loading="lazy" width="360" height="360"></a><figcaption>2. 新梢が伸びる</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-yew-stage-2.png"><img src="assets/cottage-yew-stage-2.png" alt="イチイの枝葉が密になる" loading="lazy" width="360" height="360"></a><figcaption>3. 枝葉が密になる</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-mature-yew.png"><img src="assets/cottage-mature-yew.png" alt="イチイの生垣の樹形" loading="lazy" width="360" height="360"></a><figcaption>4. 生垣の樹形</figcaption></figure></div><p><a href="https://www.rhs.org.uk/plants/yew" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p></article>
 
 <article class="plant-record" id="plant-boxwood"><h4>ツゲ</h4><p>Buxus sempervirens ／ 木本苗 ／ 入口左右</p><p>生育の遅い常緑低木。球形への変化には整枝の表現を含める。</p>
 <div class="stages">
-<figure class="stage"><a href="assets/cottage-boxwood-stage-0.png"><img src="assets/cottage-boxwood-stage-0.png" alt="ツゲの苗木" loading="lazy" width="360" height="360"></a><figcaption>1. 苗木<br>0ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-boxwood-stage-1.png"><img src="assets/cottage-boxwood-stage-1.png" alt="ツゲの枝が増える" loading="lazy" width="360" height="360"></a><figcaption>2. 枝が増える<br>6ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-boxwood-stage-2.png"><img src="assets/cottage-boxwood-stage-2.png" alt="ツゲの葉が密になる" loading="lazy" width="360" height="360"></a><figcaption>3. 葉が密になる<br>14ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-mature-boxwood.png"><img src="assets/cottage-mature-boxwood.png" alt="ツゲの球形に整った株" loading="lazy" width="360" height="360"></a><figcaption>4. 球形に整った株<br>24ポイント</figcaption></figure></div><p><a href="https://edis.ifas.ufl.edu/publication/FP080/pdf" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p></article>
+<figure class="stage"><a href="assets/cottage-boxwood-stage-0.png"><img src="assets/cottage-boxwood-stage-0.png" alt="ツゲの苗木" loading="lazy" width="360" height="360"></a><figcaption>1. 苗木</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-boxwood-stage-1.png"><img src="assets/cottage-boxwood-stage-1.png" alt="ツゲの枝が増える" loading="lazy" width="360" height="360"></a><figcaption>2. 枝が増える</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-boxwood-stage-2.png"><img src="assets/cottage-boxwood-stage-2.png" alt="ツゲの葉が密になる" loading="lazy" width="360" height="360"></a><figcaption>3. 葉が密になる</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-mature-boxwood.png"><img src="assets/cottage-mature-boxwood.png" alt="ツゲの球形に整った株" loading="lazy" width="360" height="360"></a><figcaption>4. 球形に整った株</figcaption></figure></div><p><a href="https://edis.ifas.ufl.edu/publication/FP080/pdf" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p></article>
 
 <article class="plant-record" id="plant-delphinium"><h4>デルフィニウム</h4><p>Delphinium・宿根系園芸品種 ／ 宿根草苗 ／ 花壇後方</p><p>宿根草の芽吹きから初夏の花穂まで。冬には地上部が枯れる性質を持つ。</p>
 <div class="stages">
-<figure class="stage"><a href="assets/cottage-delphinium-stage-0.png"><img src="assets/cottage-delphinium-stage-0.png" alt="デルフィニウムの若い株" loading="lazy" width="360" height="360"></a><figcaption>1. 若い株<br>0ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-delphinium-stage-1.png"><img src="assets/cottage-delphinium-stage-1.png" alt="デルフィニウムの葉が広がる" loading="lazy" width="360" height="360"></a><figcaption>2. 葉が広がる<br>3ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-delphinium-stage-2.png"><img src="assets/cottage-delphinium-stage-2.png" alt="デルフィニウムの花茎が伸びる" loading="lazy" width="360" height="360"></a><figcaption>3. 花茎が伸びる<br>7ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-delphinium-stage-3.png"><img src="assets/cottage-delphinium-stage-3.png" alt="デルフィニウムのつぼみ" loading="lazy" width="360" height="360"></a><figcaption>4. つぼみ<br>12ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-mature-delphinium.png"><img src="assets/cottage-mature-delphinium.png" alt="デルフィニウムの花穂が咲く" loading="lazy" width="360" height="360"></a><figcaption>5. 花穂が咲く<br>18ポイント</figcaption></figure></div><p><a href="https://www.rhs.org.uk/plants/delphinium/perennial/growing-guide" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p></article>
+<figure class="stage"><a href="assets/cottage-delphinium-stage-0.png"><img src="assets/cottage-delphinium-stage-0.png" alt="デルフィニウムの若い株" loading="lazy" width="360" height="360"></a><figcaption>1. 若い株</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-delphinium-stage-1.png"><img src="assets/cottage-delphinium-stage-1.png" alt="デルフィニウムの葉が広がる" loading="lazy" width="360" height="360"></a><figcaption>2. 葉が広がる</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-delphinium-stage-2.png"><img src="assets/cottage-delphinium-stage-2.png" alt="デルフィニウムの花茎が伸びる" loading="lazy" width="360" height="360"></a><figcaption>3. 花茎が伸びる</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-delphinium-stage-3.png"><img src="assets/cottage-delphinium-stage-3.png" alt="デルフィニウムのつぼみ" loading="lazy" width="360" height="360"></a><figcaption>4. つぼみ</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-mature-delphinium.png"><img src="assets/cottage-mature-delphinium.png" alt="デルフィニウムの花穂が咲く" loading="lazy" width="360" height="360"></a><figcaption>5. 花穂が咲く</figcaption></figure></div><p><a href="https://www.rhs.org.uk/plants/delphinium/perennial/growing-guide" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p></article>
 
 <article class="plant-record" id="plant-foxglove"><h4>ジギタリス</h4><p>Digitalis purpurea ／ 前年育成の苗 ／ 花壇後方</p><p>通常は初年にロゼット、翌年に開花する二年草。PoCは前年育成苗からの季節を圧縮する。</p>
 <div class="stages">
-<figure class="stage"><a href="assets/cottage-foxglove-stage-0.png"><img src="assets/cottage-foxglove-stage-0.png" alt="ジギタリスのロゼット苗" loading="lazy" width="360" height="360"></a><figcaption>1. ロゼット苗<br>0ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-foxglove-stage-1.png"><img src="assets/cottage-foxglove-stage-1.png" alt="ジギタリスのロゼットが充実" loading="lazy" width="360" height="360"></a><figcaption>2. ロゼットが充実<br>5ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-foxglove-stage-2.png"><img src="assets/cottage-foxglove-stage-2.png" alt="ジギタリスの抽だい" loading="lazy" width="360" height="360"></a><figcaption>3. 抽だい<br>10ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-foxglove-stage-3.png"><img src="assets/cottage-foxglove-stage-3.png" alt="ジギタリスのつぼみ" loading="lazy" width="360" height="360"></a><figcaption>4. つぼみ<br>14ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-foxglove-stage-4.png"><img src="assets/cottage-foxglove-stage-4.png" alt="ジギタリスの下部から開花" loading="lazy" width="360" height="360"></a><figcaption>5. 下部から開花<br>18ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-mature-foxglove.png"><img src="assets/cottage-mature-foxglove.png" alt="ジギタリスの花穂が充実" loading="lazy" width="360" height="360"></a><figcaption>6. 花穂が充実<br>23ポイント</figcaption></figure></div><p><a href="https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/foxglove/" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p></article>
+<figure class="stage"><a href="assets/cottage-foxglove-stage-0.png"><img src="assets/cottage-foxglove-stage-0.png" alt="ジギタリスのロゼット苗" loading="lazy" width="360" height="360"></a><figcaption>1. ロゼット苗</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-foxglove-stage-1.png"><img src="assets/cottage-foxglove-stage-1.png" alt="ジギタリスのロゼットが充実" loading="lazy" width="360" height="360"></a><figcaption>2. ロゼットが充実</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-foxglove-stage-2.png"><img src="assets/cottage-foxglove-stage-2.png" alt="ジギタリスの抽だい" loading="lazy" width="360" height="360"></a><figcaption>3. 抽だい</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-foxglove-stage-3.png"><img src="assets/cottage-foxglove-stage-3.png" alt="ジギタリスのつぼみ" loading="lazy" width="360" height="360"></a><figcaption>4. つぼみ</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-foxglove-stage-4.png"><img src="assets/cottage-foxglove-stage-4.png" alt="ジギタリスの下部から開花" loading="lazy" width="360" height="360"></a><figcaption>5. 下部から開花</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-mature-foxglove.png"><img src="assets/cottage-mature-foxglove.png" alt="ジギタリスの花穂が充実" loading="lazy" width="360" height="360"></a><figcaption>6. 花穂が充実</figcaption></figure></div><p><a href="https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/foxglove/" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p></article>
 
 <article class="plant-record" id="plant-salvia"><h4>サルビア</h4><p>Salvia nemorosaを想定 ／ 宿根草苗 ／ 花壇中段</p><p>宿根性サルビアの春の生育と花穂の形成をモデル化する。</p>
 <div class="stages">
-<figure class="stage"><a href="assets/cottage-salvia-stage-0.png"><img src="assets/cottage-salvia-stage-0.png" alt="サルビアの若い株" loading="lazy" width="360" height="360"></a><figcaption>1. 若い株<br>0ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-salvia-stage-1.png"><img src="assets/cottage-salvia-stage-1.png" alt="サルビアの分枝" loading="lazy" width="360" height="360"></a><figcaption>2. 分枝<br>3ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-salvia-stage-2.png"><img src="assets/cottage-salvia-stage-2.png" alt="サルビアの花穂が伸びる" loading="lazy" width="360" height="360"></a><figcaption>3. 花穂が伸びる<br>6ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-salvia-stage-3.png"><img src="assets/cottage-salvia-stage-3.png" alt="サルビアのつぼみ" loading="lazy" width="360" height="360"></a><figcaption>4. つぼみ<br>10ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-mature-salvia.png"><img src="assets/cottage-mature-salvia.png" alt="サルビアの開花" loading="lazy" width="360" height="360"></a><figcaption>5. 開花<br>16ポイント</figcaption></figure></div><p><a href="https://www.rhs.org.uk/plants/salvia/growing-guide" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p></article>
+<figure class="stage"><a href="assets/cottage-salvia-stage-0.png"><img src="assets/cottage-salvia-stage-0.png" alt="サルビアの若い株" loading="lazy" width="360" height="360"></a><figcaption>1. 若い株</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-salvia-stage-1.png"><img src="assets/cottage-salvia-stage-1.png" alt="サルビアの分枝" loading="lazy" width="360" height="360"></a><figcaption>2. 分枝</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-salvia-stage-2.png"><img src="assets/cottage-salvia-stage-2.png" alt="サルビアの花穂が伸びる" loading="lazy" width="360" height="360"></a><figcaption>3. 花穂が伸びる</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-salvia-stage-3.png"><img src="assets/cottage-salvia-stage-3.png" alt="サルビアのつぼみ" loading="lazy" width="360" height="360"></a><figcaption>4. つぼみ</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-mature-salvia.png"><img src="assets/cottage-mature-salvia.png" alt="サルビアの開花" loading="lazy" width="360" height="360"></a><figcaption>5. 開花</figcaption></figure></div><p><a href="https://www.rhs.org.uk/plants/salvia/growing-guide" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p></article>
 
 <article class="plant-record" id="plant-nepeta"><h4>ネペタ</h4><p>Nepeta × faasseniiを想定 ／ 宿根草苗 ／ 園路沿い</p><p>多年草の株の広がりと花の形成を段階化する。</p>
 <div class="stages">
-<figure class="stage"><a href="assets/cottage-nepeta-stage-0.png"><img src="assets/cottage-nepeta-stage-0.png" alt="ネペタの若い株" loading="lazy" width="360" height="360"></a><figcaption>1. 若い株<br>0ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-nepeta-stage-1.png"><img src="assets/cottage-nepeta-stage-1.png" alt="ネペタの葉が広がる" loading="lazy" width="360" height="360"></a><figcaption>2. 葉が広がる<br>2ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-nepeta-stage-2.png"><img src="assets/cottage-nepeta-stage-2.png" alt="ネペタの分枝" loading="lazy" width="360" height="360"></a><figcaption>3. 分枝<br>5ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-nepeta-stage-3.png"><img src="assets/cottage-nepeta-stage-3.png" alt="ネペタのつぼみ" loading="lazy" width="360" height="360"></a><figcaption>4. つぼみ<br>9ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-mature-nepeta.png"><img src="assets/cottage-mature-nepeta.png" alt="ネペタの開花" loading="lazy" width="360" height="360"></a><figcaption>5. 開花<br>14ポイント</figcaption></figure></div><p><a href="https://www.rhs.org.uk/plants/nepeta" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p></article>
+<figure class="stage"><a href="assets/cottage-nepeta-stage-0.png"><img src="assets/cottage-nepeta-stage-0.png" alt="ネペタの若い株" loading="lazy" width="360" height="360"></a><figcaption>1. 若い株</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-nepeta-stage-1.png"><img src="assets/cottage-nepeta-stage-1.png" alt="ネペタの葉が広がる" loading="lazy" width="360" height="360"></a><figcaption>2. 葉が広がる</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-nepeta-stage-2.png"><img src="assets/cottage-nepeta-stage-2.png" alt="ネペタの分枝" loading="lazy" width="360" height="360"></a><figcaption>3. 分枝</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-nepeta-stage-3.png"><img src="assets/cottage-nepeta-stage-3.png" alt="ネペタのつぼみ" loading="lazy" width="360" height="360"></a><figcaption>4. つぼみ</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-mature-nepeta.png"><img src="assets/cottage-mature-nepeta.png" alt="ネペタの開花" loading="lazy" width="360" height="360"></a><figcaption>5. 開花</figcaption></figure></div><p><a href="https://www.rhs.org.uk/plants/nepeta" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p></article>
 
 <article class="plant-record" id="plant-geranium"><h4>宿根フウロ</h4><p>Geranium・耐寒性園芸品種 ／ 宿根草苗 ／ 花壇前縁</p><p>耐寒性の多年草。葉の展開から花の形成へ進む。</p>
 <div class="stages">
-<figure class="stage"><a href="assets/cottage-geranium-stage-0.png"><img src="assets/cottage-geranium-stage-0.png" alt="宿根フウロの若い株" loading="lazy" width="360" height="360"></a><figcaption>1. 若い株<br>0ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-geranium-stage-1.png"><img src="assets/cottage-geranium-stage-1.png" alt="宿根フウロの葉が広がる" loading="lazy" width="360" height="360"></a><figcaption>2. 葉が広がる<br>3ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-geranium-stage-2.png"><img src="assets/cottage-geranium-stage-2.png" alt="宿根フウロの株が充実" loading="lazy" width="360" height="360"></a><figcaption>3. 株が充実<br>6ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-geranium-stage-3.png"><img src="assets/cottage-geranium-stage-3.png" alt="宿根フウロのつぼみ" loading="lazy" width="360" height="360"></a><figcaption>4. つぼみ<br>10ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-mature-geranium.png"><img src="assets/cottage-mature-geranium.png" alt="宿根フウロの開花" loading="lazy" width="360" height="360"></a><figcaption>5. 開花<br>16ポイント</figcaption></figure></div><p><a href="https://www.rhs.org.uk/plants/geranium/growing-guide" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p></article>
+<figure class="stage"><a href="assets/cottage-geranium-stage-0.png"><img src="assets/cottage-geranium-stage-0.png" alt="宿根フウロの若い株" loading="lazy" width="360" height="360"></a><figcaption>1. 若い株</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-geranium-stage-1.png"><img src="assets/cottage-geranium-stage-1.png" alt="宿根フウロの葉が広がる" loading="lazy" width="360" height="360"></a><figcaption>2. 葉が広がる</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-geranium-stage-2.png"><img src="assets/cottage-geranium-stage-2.png" alt="宿根フウロの株が充実" loading="lazy" width="360" height="360"></a><figcaption>3. 株が充実</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-geranium-stage-3.png"><img src="assets/cottage-geranium-stage-3.png" alt="宿根フウロのつぼみ" loading="lazy" width="360" height="360"></a><figcaption>4. つぼみ</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-mature-geranium.png"><img src="assets/cottage-mature-geranium.png" alt="宿根フウロの開花" loading="lazy" width="360" height="360"></a><figcaption>5. 開花</figcaption></figure></div><p><a href="https://www.rhs.org.uk/plants/geranium/growing-guide" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p></article>
 
 <article class="plant-record" id="plant-alchemilla"><h4>アルケミラ</h4><p>Alchemilla mollis ／ 宿根草苗 ／ 花壇前縁</p><p>長命な多年草。葉のまとまりと小さな花の集まりを表現する。</p>
 <div class="stages">
-<figure class="stage"><a href="assets/cottage-alchemilla-stage-0.png"><img src="assets/cottage-alchemilla-stage-0.png" alt="アルケミラの若い株" loading="lazy" width="360" height="360"></a><figcaption>1. 若い株<br>0ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-alchemilla-stage-1.png"><img src="assets/cottage-alchemilla-stage-1.png" alt="アルケミラの丸い葉が展開" loading="lazy" width="360" height="360"></a><figcaption>2. 丸い葉が展開<br>2ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-alchemilla-stage-2.png"><img src="assets/cottage-alchemilla-stage-2.png" alt="アルケミラの株が広がる" loading="lazy" width="360" height="360"></a><figcaption>3. 株が広がる<br>5ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-alchemilla-stage-3.png"><img src="assets/cottage-alchemilla-stage-3.png" alt="アルケミラの花茎" loading="lazy" width="360" height="360"></a><figcaption>4. 花茎<br>9ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-mature-alchemilla.png"><img src="assets/cottage-mature-alchemilla.png" alt="アルケミラの黄緑の花" loading="lazy" width="360" height="360"></a><figcaption>5. 黄緑の花<br>14ポイント</figcaption></figure></div><p><a href="https://www.rhs.org.uk/plants/alchemilla/growing-guide" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p></article>
+<figure class="stage"><a href="assets/cottage-alchemilla-stage-0.png"><img src="assets/cottage-alchemilla-stage-0.png" alt="アルケミラの若い株" loading="lazy" width="360" height="360"></a><figcaption>1. 若い株</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-alchemilla-stage-1.png"><img src="assets/cottage-alchemilla-stage-1.png" alt="アルケミラの丸い葉が展開" loading="lazy" width="360" height="360"></a><figcaption>2. 丸い葉が展開</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-alchemilla-stage-2.png"><img src="assets/cottage-alchemilla-stage-2.png" alt="アルケミラの株が広がる" loading="lazy" width="360" height="360"></a><figcaption>3. 株が広がる</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-alchemilla-stage-3.png"><img src="assets/cottage-alchemilla-stage-3.png" alt="アルケミラの花茎" loading="lazy" width="360" height="360"></a><figcaption>4. 花茎</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-mature-alchemilla.png"><img src="assets/cottage-mature-alchemilla.png" alt="アルケミラの黄緑の花" loading="lazy" width="360" height="360"></a><figcaption>5. 黄緑の花</figcaption></figure></div><p><a href="https://www.rhs.org.uk/plants/alchemilla/growing-guide" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p></article>
 
 <article class="plant-record" id="plant-orlaya"><h4>オルレア</h4><p>Orlaya grandiflora ／ 種 ／ 花壇中段</p><p>一年草。発芽から開花する一生の前半を圧縮して表現する。</p>
 <div class="stages">
-<figure class="stage"><a href="assets/cottage-orlaya-stage-0.png"><img src="assets/cottage-orlaya-stage-0.png" alt="オルレアの種まき" loading="lazy" width="360" height="360"></a><figcaption>1. 種まき<br>0ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-orlaya-stage-1.png"><img src="assets/cottage-orlaya-stage-1.png" alt="オルレアの双葉" loading="lazy" width="360" height="360"></a><figcaption>2. 双葉<br>2ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-orlaya-stage-2.png"><img src="assets/cottage-orlaya-stage-2.png" alt="オルレアの本葉" loading="lazy" width="360" height="360"></a><figcaption>3. 本葉<br>5ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-orlaya-stage-3.png"><img src="assets/cottage-orlaya-stage-3.png" alt="オルレアの分枝・花茎" loading="lazy" width="360" height="360"></a><figcaption>4. 分枝・花茎<br>8ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-orlaya-stage-4.png"><img src="assets/cottage-orlaya-stage-4.png" alt="オルレアのつぼみ" loading="lazy" width="360" height="360"></a><figcaption>5. つぼみ<br>12ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-mature-orlaya.png"><img src="assets/cottage-mature-orlaya.png" alt="オルレアの白い花" loading="lazy" width="360" height="360"></a><figcaption>6. 白い花<br>16ポイント</figcaption></figure></div><p><a href="https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A845513-1/general-information" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p></article>
+<figure class="stage"><a href="assets/cottage-orlaya-stage-0.png"><img src="assets/cottage-orlaya-stage-0.png" alt="オルレアの種まき" loading="lazy" width="360" height="360"></a><figcaption>1. 種まき</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-orlaya-stage-1.png"><img src="assets/cottage-orlaya-stage-1.png" alt="オルレアの双葉" loading="lazy" width="360" height="360"></a><figcaption>2. 双葉</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-orlaya-stage-2.png"><img src="assets/cottage-orlaya-stage-2.png" alt="オルレアの本葉" loading="lazy" width="360" height="360"></a><figcaption>3. 本葉</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-orlaya-stage-3.png"><img src="assets/cottage-orlaya-stage-3.png" alt="オルレアの分枝・花茎" loading="lazy" width="360" height="360"></a><figcaption>4. 分枝・花茎</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-orlaya-stage-4.png"><img src="assets/cottage-orlaya-stage-4.png" alt="オルレアのつぼみ" loading="lazy" width="360" height="360"></a><figcaption>5. つぼみ</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-mature-orlaya.png"><img src="assets/cottage-mature-orlaya.png" alt="オルレアの白い花" loading="lazy" width="360" height="360"></a><figcaption>6. 白い花</figcaption></figure></div><p><a href="https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A845513-1/general-information" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p></article>
 
 <article class="plant-record" id="plant-rose"><h4>シュラブローズ</h4><p>Rosa・シュラブ系園芸品種 ／ 育成済みの苗木 ／ 奥左</p><p>木本の育成済み苗から新葉、花芽、開花へ進む。品種による開花習性の違いを持つ。</p>
 <div class="stages">
-<figure class="stage"><a href="assets/cottage-rose-stage-0.png"><img src="assets/cottage-rose-stage-0.png" alt="シュラブローズの苗木" loading="lazy" width="360" height="360"></a><figcaption>1. 苗木<br>0ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-rose-stage-1.png"><img src="assets/cottage-rose-stage-1.png" alt="シュラブローズの新葉" loading="lazy" width="360" height="360"></a><figcaption>2. 新葉<br>4ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-rose-stage-2.png"><img src="assets/cottage-rose-stage-2.png" alt="シュラブローズの枝葉が充実" loading="lazy" width="360" height="360"></a><figcaption>3. 枝葉が充実<br>9ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-rose-stage-3.png"><img src="assets/cottage-rose-stage-3.png" alt="シュラブローズのつぼみ" loading="lazy" width="360" height="360"></a><figcaption>4. つぼみ<br>14ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-mature-rose.png"><img src="assets/cottage-mature-rose.png" alt="シュラブローズの開花" loading="lazy" width="360" height="360"></a><figcaption>5. 開花<br>20ポイント</figcaption></figure></div><p><a href="https://www.rhs.org.uk/plants/roses/shrub/pruning-guide" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p></article>
+<figure class="stage"><a href="assets/cottage-rose-stage-0.png"><img src="assets/cottage-rose-stage-0.png" alt="シュラブローズの苗木" loading="lazy" width="360" height="360"></a><figcaption>1. 苗木</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-rose-stage-1.png"><img src="assets/cottage-rose-stage-1.png" alt="シュラブローズの新葉" loading="lazy" width="360" height="360"></a><figcaption>2. 新葉</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-rose-stage-2.png"><img src="assets/cottage-rose-stage-2.png" alt="シュラブローズの枝葉が充実" loading="lazy" width="360" height="360"></a><figcaption>3. 枝葉が充実</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-rose-stage-3.png"><img src="assets/cottage-rose-stage-3.png" alt="シュラブローズのつぼみ" loading="lazy" width="360" height="360"></a><figcaption>4. つぼみ</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-mature-rose.png"><img src="assets/cottage-mature-rose.png" alt="シュラブローズの開花" loading="lazy" width="360" height="360"></a><figcaption>5. 開花</figcaption></figure></div><p><a href="https://www.rhs.org.uk/plants/roses/shrub/pruning-guide" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p></article>
 
 <article class="plant-record" id="plant-mock"><h4>バイカウツギ</h4><p>Philadelphus coronarius ／ 育成済みの苗木 ／ 奥右</p><p>落葉低木。初夏に主な開花期があり、成熟した枝を含む苗からの変化を扱う。</p>
 <div class="stages">
-<figure class="stage"><a href="assets/cottage-mock-stage-0.png"><img src="assets/cottage-mock-stage-0.png" alt="バイカウツギの苗木" loading="lazy" width="360" height="360"></a><figcaption>1. 苗木<br>0ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-mock-stage-1.png"><img src="assets/cottage-mock-stage-1.png" alt="バイカウツギの新葉" loading="lazy" width="360" height="360"></a><figcaption>2. 新葉<br>5ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-mock-stage-2.png"><img src="assets/cottage-mock-stage-2.png" alt="バイカウツギの枝葉が充実" loading="lazy" width="360" height="360"></a><figcaption>3. 枝葉が充実<br>11ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-mock-stage-3.png"><img src="assets/cottage-mock-stage-3.png" alt="バイカウツギのつぼみ" loading="lazy" width="360" height="360"></a><figcaption>4. つぼみ<br>16ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-mature-mock.png"><img src="assets/cottage-mature-mock.png" alt="バイカウツギの白い花" loading="lazy" width="360" height="360"></a><figcaption>5. 白い花<br>22ポイント</figcaption></figure></div><p><a href="https://www.rhs.org.uk/plants/philadelphus" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p></article>
+<figure class="stage"><a href="assets/cottage-mock-stage-0.png"><img src="assets/cottage-mock-stage-0.png" alt="バイカウツギの苗木" loading="lazy" width="360" height="360"></a><figcaption>1. 苗木</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-mock-stage-1.png"><img src="assets/cottage-mock-stage-1.png" alt="バイカウツギの新葉" loading="lazy" width="360" height="360"></a><figcaption>2. 新葉</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-mock-stage-2.png"><img src="assets/cottage-mock-stage-2.png" alt="バイカウツギの枝葉が充実" loading="lazy" width="360" height="360"></a><figcaption>3. 枝葉が充実</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-mock-stage-3.png"><img src="assets/cottage-mock-stage-3.png" alt="バイカウツギのつぼみ" loading="lazy" width="360" height="360"></a><figcaption>4. つぼみ</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-mature-mock.png"><img src="assets/cottage-mature-mock.png" alt="バイカウツギの白い花" loading="lazy" width="360" height="360"></a><figcaption>5. 白い花</figcaption></figure></div><p><a href="https://www.rhs.org.uk/plants/philadelphus" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p></article>
 
 <article class="plant-record" id="plant-climber"><h4>つるバラ</h4><p>Rosa・クライミング系園芸品種 ／ 育成済みの苗木 ／ アーチ両脚</p><p>伸びた枝を支持物へ誘引する管理を含む。つるの伸長と花の形成を段階化する。</p>
 <div class="stages">
-<figure class="stage"><a href="assets/cottage-climber-stage-0.png"><img src="assets/cottage-climber-stage-0.png" alt="つるバラの苗木" loading="lazy" width="360" height="360"></a><figcaption>1. 苗木<br>0ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-climber-stage-1.png"><img src="assets/cottage-climber-stage-1.png" alt="つるバラのつるが伸びる" loading="lazy" width="360" height="360"></a><figcaption>2. つるが伸びる<br>4ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-climber-stage-2.png"><img src="assets/cottage-climber-stage-2.png" alt="つるバラの支柱に誘引" loading="lazy" width="360" height="360"></a><figcaption>3. 支柱に誘引<br>8ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-climber-stage-3.png"><img src="assets/cottage-climber-stage-3.png" alt="つるバラの葉が茂る" loading="lazy" width="360" height="360"></a><figcaption>4. 葉が茂る<br>12ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-climber-stage-4.png"><img src="assets/cottage-climber-stage-4.png" alt="つるバラのつぼみ" loading="lazy" width="360" height="360"></a><figcaption>5. つぼみ<br>16ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-mature-climber.png"><img src="assets/cottage-mature-climber.png" alt="つるバラの開花" loading="lazy" width="360" height="360"></a><figcaption>6. 開花<br>22ポイント</figcaption></figure></div><p><a href="https://www.rhs.org.uk/plants/roses/climbing/" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p></article>
+<figure class="stage"><a href="assets/cottage-climber-stage-0.png"><img src="assets/cottage-climber-stage-0.png" alt="つるバラの苗木" loading="lazy" width="360" height="360"></a><figcaption>1. 苗木</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-climber-stage-1.png"><img src="assets/cottage-climber-stage-1.png" alt="つるバラのつるが伸びる" loading="lazy" width="360" height="360"></a><figcaption>2. つるが伸びる</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-climber-stage-2.png"><img src="assets/cottage-climber-stage-2.png" alt="つるバラの支柱に誘引" loading="lazy" width="360" height="360"></a><figcaption>3. 支柱に誘引</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-climber-stage-3.png"><img src="assets/cottage-climber-stage-3.png" alt="つるバラの葉が茂る" loading="lazy" width="360" height="360"></a><figcaption>4. 葉が茂る</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-climber-stage-4.png"><img src="assets/cottage-climber-stage-4.png" alt="つるバラのつぼみ" loading="lazy" width="360" height="360"></a><figcaption>5. つぼみ</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-mature-climber.png"><img src="assets/cottage-mature-climber.png" alt="つるバラの開花" loading="lazy" width="360" height="360"></a><figcaption>6. 開花</figcaption></figure></div><p><a href="https://www.rhs.org.uk/plants/roses/climbing/" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p></article>
 
 <article class="plant-record" id="plant-lawn"><h4>芝生</h4><p>温帯の芝草混合を想定 ／ 発芽した芝草 ／ 舗装と土台の縁で囲まれた区画</p><p>植え付けた日は、最初からある土の表面に短い緑の芽が現れる。成長すると若葉が伸び、草の房が広がって地表を覆う。下の画像は区画の一部を切り出した見本。</p>
 <div class="stages">
-<figure class="stage"><a href="assets/cottage-lawn-stage-0.png"><img src="assets/cottage-lawn-stage-0.png" alt="芝生の発芽" loading="lazy" width="360" height="360"></a><figcaption>1. 発芽<br>0ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-lawn-stage-1.png"><img src="assets/cottage-lawn-stage-1.png" alt="芝生の若葉が伸びる" loading="lazy" width="360" height="360"></a><figcaption>2. 若葉が伸びる<br>2ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-lawn-stage-2.png"><img src="assets/cottage-lawn-stage-2.png" alt="芝生の葉が広がる" loading="lazy" width="360" height="360"></a><figcaption>3. 葉が広がる<br>5ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-mature-lawn.png"><img src="assets/cottage-mature-lawn.png" alt="芝生の芝面がつながる" loading="lazy" width="360" height="360"></a><figcaption>4. 芝面がつながる<br>10ポイント</figcaption></figure></div><p><a href="https://www.rhs.org.uk/lawns/lawns-from-seed" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p></article>
+<figure class="stage"><a href="assets/cottage-lawn-stage-0.png"><img src="assets/cottage-lawn-stage-0.png" alt="芝生の発芽" loading="lazy" width="360" height="360"></a><figcaption>1. 発芽</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-lawn-stage-1.png"><img src="assets/cottage-lawn-stage-1.png" alt="芝生の若葉が伸びる" loading="lazy" width="360" height="360"></a><figcaption>2. 若葉が伸びる</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-lawn-stage-2.png"><img src="assets/cottage-lawn-stage-2.png" alt="芝生の葉が広がる" loading="lazy" width="360" height="360"></a><figcaption>3. 葉が広がる</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-mature-lawn.png"><img src="assets/cottage-mature-lawn.png" alt="芝生の芝面がつながる" loading="lazy" width="360" height="360"></a><figcaption>4. 芝面がつながる</figcaption></figure></div><p><a href="https://www.rhs.org.uk/lawns/lawns-from-seed" target="_blank" rel="noopener noreferrer">植物の性質を参照した資料</a></p></article>
 
 <article class="plant-record" id="plant-potted"><h4>鉢植えの白い草花</h4><p>目的地の両脇にある鉢2個の植物部分。種は元モデルで未指定のため、成長過程は仮設定。</p>
 <div class="stages">
-<figure class="stage"><a href="assets/cottage-potted-stage-0.png"><img src="assets/cottage-potted-stage-0.png" alt="鉢植えの白い草花・苗"></a><figcaption>1. 苗<br>0ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-potted-stage-1.png"><img src="assets/cottage-potted-stage-1.png" alt="鉢植えの白い草花・葉が茂る"></a><figcaption>2. 葉が茂る<br>3ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-potted-stage-2.png"><img src="assets/cottage-potted-stage-2.png" alt="鉢植えの白い草花・つぼみ"></a><figcaption>3. つぼみ<br>7ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-mature-potted.png"><img src="assets/cottage-mature-potted.png" alt="鉢植えの白い草花・開花"></a><figcaption>4. 開花<br>12ポイント</figcaption></figure></div></article>
+<figure class="stage"><a href="assets/cottage-potted-stage-0.png"><img src="assets/cottage-potted-stage-0.png" alt="鉢植えの白い草花・苗"></a><figcaption>1. 苗</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-potted-stage-1.png"><img src="assets/cottage-potted-stage-1.png" alt="鉢植えの白い草花・葉が茂る"></a><figcaption>2. 葉が茂る</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-potted-stage-2.png"><img src="assets/cottage-potted-stage-2.png" alt="鉢植えの白い草花・つぼみ"></a><figcaption>3. つぼみ</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-mature-potted.png"><img src="assets/cottage-mature-potted.png" alt="鉢植えの白い草花・開花"></a><figcaption>4. 開花</figcaption></figure></div></article>
 
 <article class="plant-record" id="plant-lupin"><h4>ルピナス</h4><p>Lupinus・宿根系園芸品種 ／ 宿根草苗 ／ 花壇後方</p><p>青紫の花を円錐状に密につける。</p>
 <div class="stages">
-<figure class="stage"><a href="assets/cottage-lupin-stage-0.png"><img src="assets/cottage-lupin-stage-0.png" width="360" height="360" loading="lazy" alt="ルピナス・掌状の葉"></a><figcaption>1. 掌状の葉<br>0ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-lupin-stage-1.png"><img src="assets/cottage-lupin-stage-1.png" width="360" height="360" loading="lazy" alt="ルピナス・葉が茂る"></a><figcaption>2. 葉が茂る<br>3ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-lupin-stage-2.png"><img src="assets/cottage-lupin-stage-2.png" width="360" height="360" loading="lazy" alt="ルピナス・花茎が伸びる"></a><figcaption>3. 花茎が伸びる<br>7ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-lupin-stage-3.png"><img src="assets/cottage-lupin-stage-3.png" width="360" height="360" loading="lazy" alt="ルピナス・つぼみ"></a><figcaption>4. つぼみ<br>12ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-mature-lupin.png"><img src="assets/cottage-mature-lupin.png" width="360" height="360" loading="lazy" alt="ルピナス・青紫の花穂"></a><figcaption>5. 青紫の花穂<br>18ポイント</figcaption></figure></div></article>
+<figure class="stage"><a href="assets/cottage-lupin-stage-0.png"><img src="assets/cottage-lupin-stage-0.png" width="360" height="360" loading="lazy" alt="ルピナス・掌状の葉"></a><figcaption>1. 掌状の葉</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-lupin-stage-1.png"><img src="assets/cottage-lupin-stage-1.png" width="360" height="360" loading="lazy" alt="ルピナス・葉が茂る"></a><figcaption>2. 葉が茂る</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-lupin-stage-2.png"><img src="assets/cottage-lupin-stage-2.png" width="360" height="360" loading="lazy" alt="ルピナス・花茎が伸びる"></a><figcaption>3. 花茎が伸びる</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-lupin-stage-3.png"><img src="assets/cottage-lupin-stage-3.png" width="360" height="360" loading="lazy" alt="ルピナス・つぼみ"></a><figcaption>4. つぼみ</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-mature-lupin.png"><img src="assets/cottage-mature-lupin.png" width="360" height="360" loading="lazy" alt="ルピナス・青紫の花穂"></a><figcaption>5. 青紫の花穂</figcaption></figure></div></article>
 
 <article class="plant-record" id="plant-sage"><h4>セージ</h4><p>Salvia officinalis ／ 発根苗 ／ 花壇中段</p><p>コモンセージを採用。灰緑の葉と淡紫の花を合わせる。</p>
 <div class="stages">
-<figure class="stage"><a href="assets/cottage-sage-stage-0.png"><img src="assets/cottage-sage-stage-0.png" width="360" height="360" loading="lazy" alt="セージ・挿し苗"></a><figcaption>1. 挿し苗<br>0ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-sage-stage-1.png"><img src="assets/cottage-sage-stage-1.png" width="360" height="360" loading="lazy" alt="セージ・対生葉が増える"></a><figcaption>2. 対生葉が増える<br>3ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-sage-stage-2.png"><img src="assets/cottage-sage-stage-2.png" width="360" height="360" loading="lazy" alt="セージ・分枝"></a><figcaption>3. 分枝<br>6ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-sage-stage-3.png"><img src="assets/cottage-sage-stage-3.png" width="360" height="360" loading="lazy" alt="セージ・つぼみ"></a><figcaption>4. つぼみ<br>10ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-mature-sage.png"><img src="assets/cottage-mature-sage.png" width="360" height="360" loading="lazy" alt="セージ・淡紫の花"></a><figcaption>5. 淡紫の花<br>16ポイント</figcaption></figure></div></article>
+<figure class="stage"><a href="assets/cottage-sage-stage-0.png"><img src="assets/cottage-sage-stage-0.png" width="360" height="360" loading="lazy" alt="セージ・挿し苗"></a><figcaption>1. 挿し苗</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-sage-stage-1.png"><img src="assets/cottage-sage-stage-1.png" width="360" height="360" loading="lazy" alt="セージ・対生葉が増える"></a><figcaption>2. 対生葉が増える</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-sage-stage-2.png"><img src="assets/cottage-sage-stage-2.png" width="360" height="360" loading="lazy" alt="セージ・分枝"></a><figcaption>3. 分枝</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-sage-stage-3.png"><img src="assets/cottage-sage-stage-3.png" width="360" height="360" loading="lazy" alt="セージ・つぼみ"></a><figcaption>4. つぼみ</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-mature-sage.png"><img src="assets/cottage-mature-sage.png" width="360" height="360" loading="lazy" alt="セージ・淡紫の花"></a><figcaption>5. 淡紫の花</figcaption></figure></div></article>
 
 <article class="plant-record" id="plant-vinca"><h4>ビンカ</h4><p>Vinca minor ／ 発根苗 ／ 花壇前縁</p><p>地面に沿う茎に、風車形の花が点在する。</p>
 <div class="stages">
-<figure class="stage"><a href="assets/cottage-vinca-stage-0.png"><img src="assets/cottage-vinca-stage-0.png" width="360" height="360" loading="lazy" alt="ビンカ・発根苗"></a><figcaption>1. 発根苗<br>0ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-vinca-stage-1.png"><img src="assets/cottage-vinca-stage-1.png" width="360" height="360" loading="lazy" alt="ビンカ・つるが伸びる"></a><figcaption>2. つるが伸びる<br>3ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-vinca-stage-2.png"><img src="assets/cottage-vinca-stage-2.png" width="360" height="360" loading="lazy" alt="ビンカ・葉が広がる"></a><figcaption>3. 葉が広がる<br>6ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-vinca-stage-3.png"><img src="assets/cottage-vinca-stage-3.png" width="360" height="360" loading="lazy" alt="ビンカ・つぼみ"></a><figcaption>4. つぼみ<br>10ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-mature-vinca.png"><img src="assets/cottage-mature-vinca.png" width="360" height="360" loading="lazy" alt="ビンカ・青紫の花"></a><figcaption>5. 青紫の花<br>16ポイント</figcaption></figure></div></article>
+<figure class="stage"><a href="assets/cottage-vinca-stage-0.png"><img src="assets/cottage-vinca-stage-0.png" width="360" height="360" loading="lazy" alt="ビンカ・発根苗"></a><figcaption>1. 発根苗</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-vinca-stage-1.png"><img src="assets/cottage-vinca-stage-1.png" width="360" height="360" loading="lazy" alt="ビンカ・つるが伸びる"></a><figcaption>2. つるが伸びる</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-vinca-stage-2.png"><img src="assets/cottage-vinca-stage-2.png" width="360" height="360" loading="lazy" alt="ビンカ・葉が広がる"></a><figcaption>3. 葉が広がる</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-vinca-stage-3.png"><img src="assets/cottage-vinca-stage-3.png" width="360" height="360" loading="lazy" alt="ビンカ・つぼみ"></a><figcaption>4. つぼみ</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-mature-vinca.png"><img src="assets/cottage-mature-vinca.png" width="360" height="360" loading="lazy" alt="ビンカ・青紫の花"></a><figcaption>5. 青紫の花</figcaption></figure></div></article>
 
 <article class="plant-record" id="plant-ajuga"><h4>アジュガ</h4><p>Ajuga reptans ／ 宿根草苗 ／ 園路沿い</p><p>地際に広がる葉から短い花穂が立つ。</p>
 <div class="stages">
-<figure class="stage"><a href="assets/cottage-ajuga-stage-0.png"><img src="assets/cottage-ajuga-stage-0.png" width="360" height="360" loading="lazy" alt="アジュガ・ロゼット苗"></a><figcaption>1. ロゼット苗<br>0ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-ajuga-stage-1.png"><img src="assets/cottage-ajuga-stage-1.png" width="360" height="360" loading="lazy" alt="アジュガ・子株が広がる"></a><figcaption>2. 子株が広がる<br>2ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-ajuga-stage-2.png"><img src="assets/cottage-ajuga-stage-2.png" width="360" height="360" loading="lazy" alt="アジュガ・花穂が立つ"></a><figcaption>3. 花穂が立つ<br>5ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-ajuga-stage-3.png"><img src="assets/cottage-ajuga-stage-3.png" width="360" height="360" loading="lazy" alt="アジュガ・つぼみ"></a><figcaption>4. つぼみ<br>9ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-mature-ajuga.png"><img src="assets/cottage-mature-ajuga.png" width="360" height="360" loading="lazy" alt="アジュガ・青紫の花"></a><figcaption>5. 青紫の花<br>14ポイント</figcaption></figure></div></article>
+<figure class="stage"><a href="assets/cottage-ajuga-stage-0.png"><img src="assets/cottage-ajuga-stage-0.png" width="360" height="360" loading="lazy" alt="アジュガ・ロゼット苗"></a><figcaption>1. ロゼット苗</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-ajuga-stage-1.png"><img src="assets/cottage-ajuga-stage-1.png" width="360" height="360" loading="lazy" alt="アジュガ・子株が広がる"></a><figcaption>2. 子株が広がる</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-ajuga-stage-2.png"><img src="assets/cottage-ajuga-stage-2.png" width="360" height="360" loading="lazy" alt="アジュガ・花穂が立つ"></a><figcaption>3. 花穂が立つ</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-ajuga-stage-3.png"><img src="assets/cottage-ajuga-stage-3.png" width="360" height="360" loading="lazy" alt="アジュガ・つぼみ"></a><figcaption>4. つぼみ</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-mature-ajuga.png"><img src="assets/cottage-mature-ajuga.png" width="360" height="360" loading="lazy" alt="アジュガ・青紫の花"></a><figcaption>5. 青紫の花</figcaption></figure></div></article>
 
 <article class="plant-record" id="plant-lambsear"><h4>ラムズイヤー</h4><p>Stachys byzantina ／ 宿根草苗 ／ 園路沿い</p><p>厚い銀葉を前縁にまとめ、花色は淡く抑える。</p>
 <div class="stages">
-<figure class="stage"><a href="assets/cottage-lambsear-stage-0.png"><img src="assets/cottage-lambsear-stage-0.png" width="360" height="360" loading="lazy" alt="ラムズイヤー・小さな葉株"></a><figcaption>1. 小さな葉株<br>0ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-lambsear-stage-1.png"><img src="assets/cottage-lambsear-stage-1.png" width="360" height="360" loading="lazy" alt="ラムズイヤー・銀葉が増える"></a><figcaption>2. 銀葉が増える<br>2ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-lambsear-stage-2.png"><img src="assets/cottage-lambsear-stage-2.png" width="360" height="360" loading="lazy" alt="ラムズイヤー・葉株が広がる"></a><figcaption>3. 葉株が広がる<br>5ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-lambsear-stage-3.png"><img src="assets/cottage-lambsear-stage-3.png" width="360" height="360" loading="lazy" alt="ラムズイヤー・花茎が立つ"></a><figcaption>4. 花茎が立つ<br>9ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-mature-lambsear.png"><img src="assets/cottage-mature-lambsear.png" width="360" height="360" loading="lazy" alt="ラムズイヤー・淡紫の花"></a><figcaption>5. 淡紫の花<br>14ポイント</figcaption></figure></div></article>
+<figure class="stage"><a href="assets/cottage-lambsear-stage-0.png"><img src="assets/cottage-lambsear-stage-0.png" width="360" height="360" loading="lazy" alt="ラムズイヤー・小さな葉株"></a><figcaption>1. 小さな葉株</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-lambsear-stage-1.png"><img src="assets/cottage-lambsear-stage-1.png" width="360" height="360" loading="lazy" alt="ラムズイヤー・銀葉が増える"></a><figcaption>2. 銀葉が増える</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-lambsear-stage-2.png"><img src="assets/cottage-lambsear-stage-2.png" width="360" height="360" loading="lazy" alt="ラムズイヤー・葉株が広がる"></a><figcaption>3. 葉株が広がる</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-lambsear-stage-3.png"><img src="assets/cottage-lambsear-stage-3.png" width="360" height="360" loading="lazy" alt="ラムズイヤー・花茎が立つ"></a><figcaption>4. 花茎が立つ</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-mature-lambsear.png"><img src="assets/cottage-mature-lambsear.png" width="360" height="360" loading="lazy" alt="ラムズイヤー・淡紫の花"></a><figcaption>5. 淡紫の花</figcaption></figure></div></article>
 
 <article class="plant-record" id="plant-jasmine"><h4>テイカカズラ</h4><p>Trachelospermum asiaticum ／ 発根苗 ／ アーチ両脚</p><p>左右の支柱に沿って巻き上がり、上部の曲線へ伸びる。</p>
 <div class="stages">
-<figure class="stage"><a href="assets/cottage-jasmine-stage-0.png"><img src="assets/cottage-jasmine-stage-0.png" width="360" height="360" loading="lazy" alt="テイカカズラ・発根苗"></a><figcaption>1. 発根苗<br>0ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-jasmine-stage-1.png"><img src="assets/cottage-jasmine-stage-1.png" width="360" height="360" loading="lazy" alt="テイカカズラ・つるが伸びる"></a><figcaption>2. つるが伸びる<br>4ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-jasmine-stage-2.png"><img src="assets/cottage-jasmine-stage-2.png" width="360" height="360" loading="lazy" alt="テイカカズラ・支柱に巻き付く"></a><figcaption>3. 支柱に巻き付く<br>8ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-jasmine-stage-3.png"><img src="assets/cottage-jasmine-stage-3.png" width="360" height="360" loading="lazy" alt="テイカカズラ・アーチ上部に伸びる"></a><figcaption>4. アーチ上部に伸びる<br>12ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-jasmine-stage-4.png"><img src="assets/cottage-jasmine-stage-4.png" width="360" height="360" loading="lazy" alt="テイカカズラ・つぼみ"></a><figcaption>5. つぼみ<br>16ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-mature-jasmine.png"><img src="assets/cottage-mature-jasmine.png" width="360" height="360" loading="lazy" alt="テイカカズラ・白い花"></a><figcaption>6. 白い花<br>22ポイント</figcaption></figure></div></article>
+<figure class="stage"><a href="assets/cottage-jasmine-stage-0.png"><img src="assets/cottage-jasmine-stage-0.png" width="360" height="360" loading="lazy" alt="テイカカズラ・発根苗"></a><figcaption>1. 発根苗</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-jasmine-stage-1.png"><img src="assets/cottage-jasmine-stage-1.png" width="360" height="360" loading="lazy" alt="テイカカズラ・つるが伸びる"></a><figcaption>2. つるが伸びる</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-jasmine-stage-2.png"><img src="assets/cottage-jasmine-stage-2.png" width="360" height="360" loading="lazy" alt="テイカカズラ・支柱に巻き付く"></a><figcaption>3. 支柱に巻き付く</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-jasmine-stage-3.png"><img src="assets/cottage-jasmine-stage-3.png" width="360" height="360" loading="lazy" alt="テイカカズラ・アーチ上部に伸びる"></a><figcaption>4. アーチ上部に伸びる</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-jasmine-stage-4.png"><img src="assets/cottage-jasmine-stage-4.png" width="360" height="360" loading="lazy" alt="テイカカズラ・つぼみ"></a><figcaption>5. つぼみ</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-mature-jasmine.png"><img src="assets/cottage-mature-jasmine.png" width="360" height="360" loading="lazy" alt="テイカカズラ・白い花"></a><figcaption>6. 白い花</figcaption></figure></div></article>
 
 <article class="plant-record" id="plant-peony"><h4>シャクヤク</h4><p>Paeonia lactiflora ／ 株分け苗 ／ 奥左</p><p>株立ちの茎先に大輪の淡桃花をつける。</p>
 <div class="stages">
-<figure class="stage"><a href="assets/cottage-peony-stage-0.png"><img src="assets/cottage-peony-stage-0.png" width="360" height="360" loading="lazy" alt="シャクヤク・芽出し"></a><figcaption>1. 芽出し<br>0ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-peony-stage-1.png"><img src="assets/cottage-peony-stage-1.png" width="360" height="360" loading="lazy" alt="シャクヤク・展葉"></a><figcaption>2. 展葉<br>4ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-peony-stage-2.png"><img src="assets/cottage-peony-stage-2.png" width="360" height="360" loading="lazy" alt="シャクヤク・茎葉が充実"></a><figcaption>3. 茎葉が充実<br>9ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-peony-stage-3.png"><img src="assets/cottage-peony-stage-3.png" width="360" height="360" loading="lazy" alt="シャクヤク・丸いつぼみ"></a><figcaption>4. 丸いつぼみ<br>14ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-mature-peony.png"><img src="assets/cottage-mature-peony.png" width="360" height="360" loading="lazy" alt="シャクヤク・淡桃の八重花"></a><figcaption>5. 淡桃の八重花<br>20ポイント</figcaption></figure></div></article>
+<figure class="stage"><a href="assets/cottage-peony-stage-0.png"><img src="assets/cottage-peony-stage-0.png" width="360" height="360" loading="lazy" alt="シャクヤク・芽出し"></a><figcaption>1. 芽出し</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-peony-stage-1.png"><img src="assets/cottage-peony-stage-1.png" width="360" height="360" loading="lazy" alt="シャクヤク・展葉"></a><figcaption>2. 展葉</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-peony-stage-2.png"><img src="assets/cottage-peony-stage-2.png" width="360" height="360" loading="lazy" alt="シャクヤク・茎葉が充実"></a><figcaption>3. 茎葉が充実</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-peony-stage-3.png"><img src="assets/cottage-peony-stage-3.png" width="360" height="360" loading="lazy" alt="シャクヤク・丸いつぼみ"></a><figcaption>4. 丸いつぼみ</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-mature-peony.png"><img src="assets/cottage-mature-peony.png" width="360" height="360" loading="lazy" alt="シャクヤク・淡桃の八重花"></a><figcaption>5. 淡桃の八重花</figcaption></figure></div></article>
 
 <article class="plant-record" id="plant-lilac"><h4>ライラック</h4><p>Syringa vulgaris・白花品種 ／ 育成済みの苗木 ／ 奥右</p><p>白花品種の円錐花序を、奥の明るい花色として使う。</p>
 <div class="stages">
-<figure class="stage"><a href="assets/cottage-lilac-stage-0.png"><img src="assets/cottage-lilac-stage-0.png" width="360" height="360" loading="lazy" alt="ライラック・苗木"></a><figcaption>1. 苗木<br>0ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-lilac-stage-1.png"><img src="assets/cottage-lilac-stage-1.png" width="360" height="360" loading="lazy" alt="ライラック・葉が開く"></a><figcaption>2. 葉が開く<br>5ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-lilac-stage-2.png"><img src="assets/cottage-lilac-stage-2.png" width="360" height="360" loading="lazy" alt="ライラック・枝葉が充実"></a><figcaption>3. 枝葉が充実<br>11ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-lilac-stage-3.png"><img src="assets/cottage-lilac-stage-3.png" width="360" height="360" loading="lazy" alt="ライラック・花房のつぼみ"></a><figcaption>4. 花房のつぼみ<br>16ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-mature-lilac.png"><img src="assets/cottage-mature-lilac.png" width="360" height="360" loading="lazy" alt="ライラック・白い花房"></a><figcaption>5. 白い花房<br>22ポイント</figcaption></figure></div></article>
+<figure class="stage"><a href="assets/cottage-lilac-stage-0.png"><img src="assets/cottage-lilac-stage-0.png" width="360" height="360" loading="lazy" alt="ライラック・苗木"></a><figcaption>1. 苗木</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-lilac-stage-1.png"><img src="assets/cottage-lilac-stage-1.png" width="360" height="360" loading="lazy" alt="ライラック・葉が開く"></a><figcaption>2. 葉が開く</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-lilac-stage-2.png"><img src="assets/cottage-lilac-stage-2.png" width="360" height="360" loading="lazy" alt="ライラック・枝葉が充実"></a><figcaption>3. 枝葉が充実</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-lilac-stage-3.png"><img src="assets/cottage-lilac-stage-3.png" width="360" height="360" loading="lazy" alt="ライラック・花房のつぼみ"></a><figcaption>4. 花房のつぼみ</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-mature-lilac.png"><img src="assets/cottage-mature-lilac.png" width="360" height="360" loading="lazy" alt="ライラック・白い花房"></a><figcaption>5. 白い花房</figcaption></figure></div></article>
 
 <article class="plant-record" id="plant-goldcrest"><h4>ゴールドクレスト</h4><p>Cupressus macrocarpa ‘Goldcrest’ ／ 木本苗 ／ 外周</p><p>低く整えた円錐形の株を連ね、黄緑の新梢を見せる。</p>
 <div class="stages">
-<figure class="stage"><a href="assets/cottage-goldcrest-stage-0.png"><img src="assets/cottage-goldcrest-stage-0.png" width="360" height="360" loading="lazy" alt="ゴールドクレスト・苗木"></a><figcaption>1. 苗木<br>0ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-goldcrest-stage-1.png"><img src="assets/cottage-goldcrest-stage-1.png" width="360" height="360" loading="lazy" alt="ゴールドクレスト・新梢が伸びる"></a><figcaption>2. 新梢が伸びる<br>5ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-goldcrest-stage-2.png"><img src="assets/cottage-goldcrest-stage-2.png" width="360" height="360" loading="lazy" alt="ゴールドクレスト・枝葉が密になる"></a><figcaption>3. 枝葉が密になる<br>12ポイント</figcaption></figure>
-<figure class="stage"><a href="assets/cottage-mature-goldcrest.png"><img src="assets/cottage-mature-goldcrest.png" width="360" height="360" loading="lazy" alt="ゴールドクレスト・生け垣の樹形"></a><figcaption>4. 生け垣の樹形<br>22ポイント</figcaption></figure></div></article>
+<figure class="stage"><a href="assets/cottage-goldcrest-stage-0.png"><img src="assets/cottage-goldcrest-stage-0.png" width="360" height="360" loading="lazy" alt="ゴールドクレスト・苗木"></a><figcaption>1. 苗木</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-goldcrest-stage-1.png"><img src="assets/cottage-goldcrest-stage-1.png" width="360" height="360" loading="lazy" alt="ゴールドクレスト・新梢が伸びる"></a><figcaption>2. 新梢が伸びる</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-goldcrest-stage-2.png"><img src="assets/cottage-goldcrest-stage-2.png" width="360" height="360" loading="lazy" alt="ゴールドクレスト・枝葉が密になる"></a><figcaption>3. 枝葉が密になる</figcaption></figure>
+<figure class="stage"><a href="assets/cottage-mature-goldcrest.png"><img src="assets/cottage-mature-goldcrest.png" width="360" height="360" loading="lazy" alt="ゴールドクレスト・生け垣の樹形"></a><figcaption>4. 生け垣の樹形</figcaption></figure></div></article>
 </div>
 </section>
 <section id="flow">
-<h3>3-2. 庭全体の成長例</h3>
-<p>配置シード0、成長シード42、全日「ぐっすり」の例。芝生1面を含む139単位について、同じ植え付け順で基準到達値と個体差を適用した場合を比べる。</p><div class="results-gallery">
+<h3>3-2. 庭全体の成長</h3>
+<p>0ステップ目の土台と園路に、1〜3ステップ目で草花・木本・芝生を順に植える。4〜7ステップ目は植えた植物が育ち、7ステップ目にすべての植栽が最終段階に達する。</p>
+<p>配置シード0、成長シード42で生成した例。芝生1面を含む139の植栽単位を、3ステップ目までに植える。</p>
+<div class="results-gallery">
   <figure class="render">
-    <a class="image-link" href="assets/cottage-preview-day-0.png"><img src="assets/cottage-preview-day-0.png" width="1024" height="1024" loading="lazy" alt="0日目の庭。植え付け前の土台と園路"></a>
-    <figcaption>0日目</figcaption>
+    <a class="image-link" href="assets/cottage-preview-day-0.png"><img src="assets/cottage-preview-day-0.png" width="1024" height="1024" loading="lazy" alt="0ステップ目。植え付け前の土台と園路"></a>
+    <figcaption>0ステップ目</figcaption>
   </figure>
   <figure class="render">
-    <a class="image-link" href="assets/cottage-preview-day-2.png"><img src="assets/cottage-preview-day-2.png" width="1024" height="1024" loading="lazy" alt="2日目の庭。植え付けから間もない株"></a>
-    <figcaption>2日目</figcaption>
+    <a class="image-link" href="assets/cottage-preview-day-2.png"><img src="assets/cottage-preview-day-2.png" width="1024" height="1024" loading="lazy" alt="2ステップ目。草花や木本の植え付けが進んだ庭"></a>
+    <figcaption>2ステップ目</figcaption>
   </figure>
   <figure class="render">
-    <a class="image-link" href="assets/cottage-preview-day-4.png"><img src="assets/cottage-preview-day-4.png" width="1024" height="1024" loading="lazy" alt="4日目の庭。葉が広がった花壇"></a>
-    <figcaption>4日目</figcaption>
+    <a class="image-link" href="assets/cottage-preview-day-4.png"><img src="assets/cottage-preview-day-4.png" width="1024" height="1024" loading="lazy" alt="4ステップ目。植え付けを終えた植物が育つ庭"></a>
+    <figcaption>4ステップ目</figcaption>
   </figure>
   <figure class="render">
-    <a class="image-link" href="assets/cottage-preview-day-7.png"><img src="assets/cottage-preview-day-7.png" width="1024" height="1024" loading="lazy" alt="7日目の庭。その週に到達した庭"></a>
-    <figcaption>7日目</figcaption>
+    <a class="image-link" href="assets/cottage-preview-day-7.png"><img src="assets/cottage-preview-day-7.png" width="1024" height="1024" loading="lazy" alt="7ステップ目。すべての植栽が最終段階に達した庭"></a>
+    <figcaption>7ステップ目</figcaption>
   </figure>
 </div>
-<div class="table-wrap"><table><thead><tr><th>単位数</th><th>0日目</th><th>1日目</th><th>2日目</th><th>3日目</th><th>4日目</th><th>5日目</th><th>6日目</th><th>7日目</th></tr></thead><tbody><tr><th>植栽済み</th><td>0</td><td>52</td><td>104</td><td>139</td><td>139</td><td>139</td><td>139</td><td>139</td></tr><tr><th>完成・個体差なし</th><td>0</td><td>0</td><td>0</td><td>1</td><td>35</td><td>92</td><td>127</td><td>139</td></tr><tr><th>完成・個体差あり</th><td>0</td><td>0</td><td>0</td><td>2</td><td>27</td><td>86</td><td>120</td><td>137</td></tr></tbody></table></div><p><a href="generate.html">評価を変えて生成を試す</a></p>
-<p>日ごとの植え付けと成長を3Dメッシュに反映し、影やアーチとの前後関係も計算する。7日目のBlenderファイルも保存する。</p>
-<p>生成結果はテーマ名・東京時刻を含む名前で保存する。入力した評価・シード・設定版も保存し、履歴から再表示できる。生成の受付に失敗した場合はフォームに入力が残る。受付後にレンダリングが失敗した場合やサーバー停止で中断した場合は、結果ページから生成画面へ戻って再実行する。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">ステップ</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th></tr></thead><tbody><tr><th scope="row">植栽済み</th><td>0</td><td>47</td><td>93</td><td>139</td><td>139</td><td>139</td><td>139</td><td>139</td></tr><tr><th scope="row">最終段階</th><td>0</td><td>0</td><td>0</td><td>0</td><td>35</td><td>70</td><td>105</td><td>139</td></tr></tbody></table></div>
+<p><a href="generate.html?theme=cottage&amp;layoutSeed=0">配置シード0の庭で0〜7ステップを生成する</a></p>
 </section>
 </section>
 
-<section id="gallery"><h2>4. シード別の完成形</h2><p>全範囲から無作為に抽出した10個の配置シードを抽出順に掲載。全株を最終段階にそろえ、仰角45度の同じカメラからBlenderで描画した。画像を選ぶと拡大できる。面積は土台全体に対する割合。7日目の標準計算は成長シード42、全日「ぐっすり」、個体差なし。</p><div id="compare-controls" hidden><label><input type="checkbox" id="compare-two"> 2つの庭を並べて比較</label><div id="compare-pair" hidden><label>1枚目 <select id="first-plan"></select></label> <label>2枚目 <select id="second-plan"></select></label></div></div><div class="results-gallery" id="cottage-gallery">
+<section id="gallery"><h2>4. シード別の完成形</h2><p>全範囲から無作為に抽出した10個の配置シードを抽出順に掲載。全株を最終段階にそろえ、仰角45度の同じカメラからBlenderで描画した。画像を選ぶと拡大できる。面積は土台全体に対する割合。</p><div id="compare-controls" hidden><label><input type="checkbox" id="compare-two"> 2つの庭を並べて比較</label><div id="compare-pair" hidden><label>1枚目 <select id="first-plan"></select></label> <label>2枚目 <select id="second-plan"></select></label></div></div><div class="results-gallery" id="cottage-gallery">
   <figure class="render" id="plan-746711510">
     <a class="image-link" href="assets/cottage-procedural-746711510.png"><img src="assets/cottage-procedural-746711510.png" width="1024" height="1024" alt="配置シード746711510。レンガの園路が石の水盤へ続く。" loading="lazy"></a>
     <figcaption>
@@ -329,8 +330,8 @@
       <p>生け垣はイチイ、アーチはテイカカズラ。</p>
       <p>花壇の花木と草花　ジギタリス、ネペタ、アルケミラ、オルレア、ルピナス、セージ、ビンカ、シャクヤク、ライラック</p>
       <p>まとまって植えられる面積　合計 17.8% ／ 最大の一区画 17.0%</p>
-      <p>7日目の標準計算　151 / 151 単位完成</p>
-      <p><a href="generate.html?theme=cottage&amp;layoutSeed=746711510">この配置で7日間の成長を試す</a></p>
+      <p>7ステップ目の完成数　151 / 151 単位完成</p>
+      <p><a href="generate.html?theme=cottage&amp;layoutSeed=746711510">この配置で7ステップの成長を試す</a></p>
     </figcaption>
   </figure>
   <figure class="render" id="plan-3664040167">
@@ -342,8 +343,8 @@
       <p>生け垣はイチイ、アーチはつるバラ。</p>
       <p>花壇の花木と草花　ジギタリス、サルビア、アルケミラ、オルレア、シュラブローズ、ルピナス、ビンカ、アジュガ、ライラック</p>
       <p>まとまって植えられる面積　合計 16.2% ／ 最大の一区画 15.7%</p>
-      <p>7日目の標準計算　153 / 153 単位完成</p>
-      <p><a href="generate.html?theme=cottage&amp;layoutSeed=3664040167">この配置で7日間の成長を試す</a></p>
+      <p>7ステップ目の完成数　153 / 153 単位完成</p>
+      <p><a href="generate.html?theme=cottage&amp;layoutSeed=3664040167">この配置で7ステップの成長を試す</a></p>
     </figcaption>
   </figure>
   <figure class="render" id="plan-1856154294">
@@ -355,8 +356,8 @@
       <p>生け垣はイチイ、アーチはつるバラ。</p>
       <p>花壇の花木と草花　デルフィニウム、ジギタリス、ネペタ、アルケミラ、オルレア、シュラブローズ、バイカウツギ、セージ、ビンカ</p>
       <p>まとまって植えられる面積　合計 11.3% ／ 最大の一区画 11.3%</p>
-      <p>7日目の標準計算　135 / 135 単位完成</p>
-      <p><a href="generate.html?theme=cottage&amp;layoutSeed=1856154294">この配置で7日間の成長を試す</a></p>
+      <p>7ステップ目の完成数　135 / 135 単位完成</p>
+      <p><a href="generate.html?theme=cottage&amp;layoutSeed=1856154294">この配置で7ステップの成長を試す</a></p>
     </figcaption>
   </figure>
   <figure class="render" id="plan-3836062720">
@@ -368,8 +369,8 @@
       <p>生け垣はゴールドクレスト、アーチはつるバラ。</p>
       <p>花壇の花木と草花　ジギタリス、宿根フウロ、アルケミラ、オルレア、バイカウツギ、ルピナス、セージ、ラムズイヤー、シャクヤク</p>
       <p>まとまって植えられる面積　合計 13.0% ／ 最大の一区画 12.4%</p>
-      <p>7日目の標準計算　146 / 146 単位完成</p>
-      <p><a href="generate.html?theme=cottage&amp;layoutSeed=3836062720">この配置で7日間の成長を試す</a></p>
+      <p>7ステップ目の完成数　146 / 146 単位完成</p>
+      <p><a href="generate.html?theme=cottage&amp;layoutSeed=3836062720">この配置で7ステップの成長を試す</a></p>
     </figcaption>
   </figure>
   <figure class="render" id="plan-1816332912">
@@ -381,8 +382,8 @@
       <p>生け垣はゴールドクレスト、アーチはつるバラ。</p>
       <p>花壇の花木と草花　ジギタリス、ネペタ、宿根フウロ、アルケミラ、オルレア、バイカウツギ、ルピナス、セージ、シャクヤク</p>
       <p>まとまって植えられる面積　合計 13.3% ／ 最大の一区画 13.1%</p>
-      <p>7日目の標準計算　144 / 144 単位完成</p>
-      <p><a href="generate.html?theme=cottage&amp;layoutSeed=1816332912">この配置で7日間の成長を試す</a></p>
+      <p>7ステップ目の完成数　144 / 144 単位完成</p>
+      <p><a href="generate.html?theme=cottage&amp;layoutSeed=1816332912">この配置で7ステップの成長を試す</a></p>
     </figcaption>
   </figure>
   <figure class="render" id="plan-1843427238">
@@ -394,8 +395,8 @@
       <p>生け垣はゴールドクレスト、アーチはテイカカズラ。</p>
       <p>花壇の花木と草花　デルフィニウム、ジギタリス、宿根フウロ、アルケミラ、オルレア、セージ、アジュガ、シャクヤク、ライラック</p>
       <p>まとまって植えられる面積　合計 12.1% ／ 最大の一区画 10.3%</p>
-      <p>7日目の標準計算　142 / 142 単位完成</p>
-      <p><a href="generate.html?theme=cottage&amp;layoutSeed=1843427238">この配置で7日間の成長を試す</a></p>
+      <p>7ステップ目の完成数　142 / 142 単位完成</p>
+      <p><a href="generate.html?theme=cottage&amp;layoutSeed=1843427238">この配置で7ステップの成長を試す</a></p>
     </figcaption>
   </figure>
   <figure class="render" id="plan-2906185526">
@@ -407,8 +408,8 @@
       <p>生け垣はイチイ、アーチはつるバラ。</p>
       <p>花壇の花木と草花　デルフィニウム、ジギタリス、サルビア、宿根フウロ、アルケミラ、オルレア、ラムズイヤー、シャクヤク、ライラック</p>
       <p>まとまって植えられる面積　合計 12.6% ／ 最大の一区画 11.4%</p>
-      <p>7日目の標準計算　143 / 143 単位完成</p>
-      <p><a href="generate.html?theme=cottage&amp;layoutSeed=2906185526">この配置で7日間の成長を試す</a></p>
+      <p>7ステップ目の完成数　143 / 143 単位完成</p>
+      <p><a href="generate.html?theme=cottage&amp;layoutSeed=2906185526">この配置で7ステップの成長を試す</a></p>
     </figcaption>
   </figure>
   <figure class="render" id="plan-3226199044">
@@ -420,8 +421,8 @@
       <p>生け垣はイチイ、アーチはテイカカズラ。</p>
       <p>花壇の花木と草花　ジギタリス、ネペタ、宿根フウロ、アルケミラ、オルレア、シュラブローズ、ルピナス、セージ、ライラック</p>
       <p>まとまって植えられる面積　合計 10.0% ／ 最大の一区画 10.0%</p>
-      <p>7日目の標準計算　136 / 136 単位完成</p>
-      <p><a href="generate.html?theme=cottage&amp;layoutSeed=3226199044">この配置で7日間の成長を試す</a></p>
+      <p>7ステップ目の完成数　136 / 136 単位完成</p>
+      <p><a href="generate.html?theme=cottage&amp;layoutSeed=3226199044">この配置で7ステップの成長を試す</a></p>
     </figcaption>
   </figure>
   <figure class="render" id="plan-1313743448">
@@ -433,8 +434,8 @@
       <p>生け垣はイチイ、アーチはつるバラ。</p>
       <p>花壇の花木と草花　デルフィニウム、ジギタリス、アルケミラ、オルレア、セージ、ビンカ、アジュガ、シャクヤク</p>
       <p>まとまって植えられる面積　合計 11.0% ／ 最大の一区画 9.4%</p>
-      <p>7日目の標準計算　140 / 140 単位完成</p>
-      <p><a href="generate.html?theme=cottage&amp;layoutSeed=1313743448">この配置で7日間の成長を試す</a></p>
+      <p>7ステップ目の完成数　140 / 140 単位完成</p>
+      <p><a href="generate.html?theme=cottage&amp;layoutSeed=1313743448">この配置で7ステップの成長を試す</a></p>
     </figcaption>
   </figure>
   <figure class="render" id="plan-4159184801">
@@ -446,8 +447,8 @@
       <p>生け垣はイチイ、アーチはつるバラ。</p>
       <p>花壇の花木と草花　ジギタリス、サルビア、宿根フウロ、アルケミラ、オルレア、シュラブローズ、ルピナス、アジュガ</p>
       <p>まとまって植えられる面積　合計 15.5% ／ 最大の一区画 13.4%</p>
-      <p>7日目の標準計算　149 / 149 単位完成</p>
-      <p><a href="generate.html?theme=cottage&amp;layoutSeed=4159184801">この配置で7日間の成長を試す</a></p>
+      <p>7ステップ目の完成数　149 / 149 単位完成</p>
+      <p><a href="generate.html?theme=cottage&amp;layoutSeed=4159184801">この配置で7ステップの成長を試す</a></p>
     </figcaption>
   </figure>
 </div></section>

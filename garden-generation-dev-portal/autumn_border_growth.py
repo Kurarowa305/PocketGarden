@@ -88,7 +88,7 @@ def render_days(output, record, simulation):
             stages[kind] = [juvenile(specs[kind],i,full.objects[0]) for i in range(3)] + [full]
     for day in simulation["days"]:
         n = day["day"]
-        write_status(output,state="rendering",day=n,message=f"{n}日目の庭を描画しています。")
+        write_status(output,state="rendering",day=n,message=f"{n}ステップ目の庭を描画しています。")
         for plant in day["plants"]:
             obj = objects[plant["id"]]
             stage = plant["stage"]

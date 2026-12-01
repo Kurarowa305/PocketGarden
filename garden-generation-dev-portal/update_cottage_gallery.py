@@ -35,8 +35,8 @@ for seed in seeds:
       <p>生け垣は{names[hedge]}、アーチは{names[arch]}。</p>
       <p>花壇の花木と草花　{flowers}</p>
       <p>まとまって植えられる面積　合計 {100*plan["bedCore"]:.1f}% ／ 最大の一区画 {100*plan["mainBedCore"]:.1f}%</p>
-      <p>7日目の標準計算　{check["days"][-1]["mature"]} / {check["count"]} 単位完成</p>
-      <p><a href="generate.html?theme=cottage&amp;layoutSeed={seed}">この配置で7日間の成長を試す</a></p>
+      <p>7ステップ目の完成数　{check["days"][-1]["mature"]} / {check["count"]} 単位完成</p>
+      <p><a href="generate.html?theme=cottage&amp;layoutSeed={seed}">この配置で7ステップの成長を試す</a></p>
     </figcaption>
   </figure>''')
 html, changes = re.subn(

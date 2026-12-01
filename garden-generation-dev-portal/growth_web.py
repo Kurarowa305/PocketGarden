@@ -44,7 +44,7 @@ def render_result(directory, blender):
                            stdout=log, stderr=subprocess.STDOUT, check=True, timeout=1800)
         if not all((directory / f'day-{day}.png').is_file() for day in range(8)) or not (directory / 'garden.blend').is_file():
             raise RuntimeError('Blender output is incomplete')
-        write_status(directory, state='complete', message='0〜7日目のレンダリングが完了しました。')
+        write_status(directory, state='complete', message='0〜7ステップのレンダリングが完了しました。')
     except Exception as error:
         print(f'Growth render {directory.name}: {error}', flush=True)
         write_status(directory, state='failed', message='レンダリングに失敗しました。生成を試すページから再実行してください。')
@@ -146,6 +146,29 @@ def render_mature_white(handler):
         WHITE_RENDER_SLOT.release()
 
 
+def prepare_theme(config, theme, layout_seed, seed):
+    if theme == "cottage":
+        from procedural_cottage import prepare
+        config = prepare(config, layout_seed, seed)
+    elif theme == "early-summer-white":
+        from white_garden_layout import prepare_growth
+        config = prepare_growth(config, layout_seed)
+    elif theme == "autumn-border":
+        from autumn_border_layout import prepare_growth
+        config = prepare_growth(config, layout_seed)
+    elif theme == "spring-natural":
+        from spring_natural_layout import prepare_growth
+        config = prepare_growth(config, layout_seed)
+    elif theme == "spring-rose":
+        from rose_layout import layout
+        ground = layout(layout_seed)
+        config["layout"] = ground.pop("plants")
+        for plant in config["layout"]:
+            plant["species"] = plant.pop("asset")
+        config["groundPlan"] = ground
+    return config
+
+
 def handle_post(handler):
     if handler.path == "/white-garden-render":
         render_mature_white(handler)
@@ -161,17 +184,13 @@ def handle_post(handler):
         if not 0 < length <= 4096:
             raise ValueError("Invalid length")
         body = json.loads(handler.rfile.read(length))
-        ranks, seed = body["ranks"], body["seed"]
+        seed = body["seed"]
         theme = body.get("theme", "cottage")
         if theme not in THEMES:
             raise ValueError("Invalid theme")
         config = json.loads(THEMES[theme].read_text(encoding="utf-8"))
         if body.get("version") != config["version"]:
             raise ValueError("Invalid theme or version")
-        if not isinstance(ranks, list) or len(ranks) != 7:
-            raise ValueError("Invalid ranks")
-        if any(not isinstance(rank, str) or rank not in ("gussuri", "suyasuya", "missing") for rank in ranks):
-            raise ValueError("Invalid rank")
         layout_seed = body.get("layoutSeed", 0)
         if type(layout_seed) is not int or not 0 <= layout_seed <= 4294967295:
             raise ValueError("Invalid layout seed")
@@ -185,32 +204,14 @@ def handle_post(handler):
         handler.respond(json.dumps({'error': 'Blenderが見つかりません。サーバーの --blender 設定を確認してください。'}), 503, 'application/json; charset=utf-8')
         return True
     try:
-        if theme == "cottage":
-            from procedural_cottage import prepare
-            config = prepare(config, layout_seed, seed)
-        elif theme == "early-summer-white":
-            from white_garden_layout import prepare_growth
-            config = prepare_growth(config, layout_seed)
-        elif theme == "autumn-border":
-            from autumn_border_layout import prepare_growth
-            config = prepare_growth(config, layout_seed)
-        elif theme == "spring-natural":
-            from spring_natural_layout import prepare_growth
-            config = prepare_growth(config, layout_seed)
-        elif theme == "spring-rose":
-            from rose_layout import layout
-            ground = layout(layout_seed)
-            config["layout"] = ground.pop("plants")
-            for plant in config["layout"]:
-                plant["species"] = plant.pop("asset")
-            config["groundPlan"] = ground
+        config = prepare_theme(config, theme, layout_seed, seed)
     except (ValueError, OSError, subprocess.SubprocessError) as error:
         print(f'{theme} plan generation failed: {error}', flush=True)
         handler.respond(json.dumps({'error': '庭の配置を生成できませんでした。配置シードを変えて再度お試しください。'}), 500, 'application/json; charset=utf-8')
         return True
     created = datetime.now(ZoneInfo("Asia/Tokyo"))
     title = "生成結果_" + config["theme"] + "_" + created.strftime("%Y%m%d %H:%M")
-    record = {"layoutSeed": layout_seed, "theme": theme, "ranks": ranks, "seed": seed, "version": config["version"],
+    record = {"layoutSeed": layout_seed, "theme": theme, "growthRule": "habit-steps-v1", "seed": seed, "version": config["version"],
               "renderMode": "blender", "created": created.isoformat(), "title": title,
               "config": config}
     identifier = uuid4().hex

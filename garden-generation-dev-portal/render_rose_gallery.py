@@ -181,7 +181,7 @@ def render_growth(output, config, simulation):
     instances = {}
     for day in simulation["days"]:
         index = day["day"]
-        status = dict(state="rendering",day=index,message=f"{index}日目の庭をレンダリングしています（0〜7日目）。")
+        status = dict(state="rendering",day=index,message=f"{index}ステップ目の庭をレンダリングしています（0〜7ステップ）。")
         temporary = output/"status.tmp"
         temporary.write_text(json.dumps(status))
         temporary.replace(output/"status.json")
