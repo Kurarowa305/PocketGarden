@@ -1,6 +1,6 @@
 # Issue tracker
 
-Issue と公開する仕様は `Kurarowa305/Slumber-Garden` の GitHub Issues で管理する。
+Issue と公開する仕様は `Kurarowa305/PocketGarden` の GitHub Issues で管理する。
 リポジトリのクローン内で `gh` を使う。
 
 ## Issue 操作

@@ -14,8 +14,8 @@ android = sdk / "platforms/android-36/android.jar"
 keys = Path.home() / ".android/slumber-garden-prototype.keystore"
 keys.parent.mkdir(exist_ok=True)
 if not keys.exists():
-    run(["keytool","-genkeypair","-keystore",keys,"-storepass","android","-keypass","android","-alias","prototype","-keyalg","RSA","-validity","10000","-dname","CN=Slumber Garden Prototype"],check=True)
-out = root / "build/Slumber-Garden.apk"
+    run(["keytool","-genkeypair","-keystore",keys,"-storepass","android","-keypass","android","-alias","prototype","-keyalg","RSA","-validity","10000","-dname","CN=PocketGarden Prototype"],check=True)
+out = root / "build/PocketGarden.apk"
 out.parent.mkdir(exist_ok=True)
 with tempfile.TemporaryDirectory() as temp:
     w = Path(temp)

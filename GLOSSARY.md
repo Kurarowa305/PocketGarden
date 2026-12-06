@@ -1,4 +1,4 @@
-# Slumber Garden
+# PocketGarden
 
 習慣の達成を積み重ねて庭を育て、完成した庭を保存する。
 

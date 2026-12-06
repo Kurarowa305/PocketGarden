@@ -68,7 +68,7 @@ function shareButton(number,stage) {
 }
 function shareGarden(number,stage) {
   const asset=themes[themeKey(number)].image+stage+'.webp';
-  const filename='Slumber-Garden-'+number+'-'+themeKey(number)+'-'+stage+'.webp';
+  const filename='PocketGarden-'+number+'-'+themeKey(number)+'-'+stage+'.webp';
   if(window.GardenDevice) {
     GardenDevice.shareImage(asset,filename);
   }else{
@@ -168,11 +168,11 @@ function render() {
   closePopup();
   const tutorialActive=state.tutorialStep!=null;
   const detail=libraryGarden!==null || calendarHabitId!==null || tab==='menu';
-  const titles={home:'Slumber Garden', habits:'習慣', library:'過去の庭', menu:'メニュー'};
+  const titles={home:'PocketGarden', habits:'習慣', library:'過去の庭', menu:'メニュー'};
   let title=titles[tab];
   if(calendarHabitId!==null)title=state.habits.find(h=>h.id===calendarHabitId).name;
   if(libraryGarden!==null)title=themes[themeKey(libraryGarden)].name;
-  document.querySelector('.wordmark').textContent=tutorialActive?'Slumber Garden':title;
+  document.querySelector('.wordmark').textContent=tutorialActive?'PocketGarden':title;
   const trigger=document.querySelector('#menu');
   trigger.hidden=tutorialActive || (!detail && tab!=='home');
   trigger.textContent=detail?'‹':'☰';
@@ -362,7 +362,7 @@ content.onclick=e=>{
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)changeTab(b.dataset.tab);};
 document.querySelector('#close').onclick=()=>sheet.close();
 function menu() {
-  return '<section><h2>ウィジェット</h2><details><summary>ウィジェットの置き方</summary><p>Androidのホーム画面の空いている場所を長押しし、「ウィジェット」から Slumber Garden を選んで配置します。</p></details></section><section><h2>データ管理</h2><div class="menu-actions"><button class="quiet" disabled>バックアップ</button><button class="quiet" disabled>端末移行</button></div></section><section class="debug"><h2>デバッグ</h2><p>アプリ内の日付　'+dayKey()+'</p><button class="quiet" data-next>次の日に進める</button> <button class="quiet" data-reset>リセット</button></section>';
+  return '<section><h2>ウィジェット</h2><details><summary>ウィジェットの置き方</summary><p>Androidのホーム画面の空いている場所を長押しし、「ウィジェット」から PocketGarden を選んで配置します。</p></details></section><section><h2>データ管理</h2><div class="menu-actions"><button class="quiet" disabled>バックアップ</button><button class="quiet" disabled>端末移行</button></div></section><section class="debug"><h2>デバッグ</h2><p>アプリ内の日付　'+dayKey()+'</p><button class="quiet" data-next>次の日に進める</button> <button class="quiet" data-reset>リセット</button></section>';
 }
 document.querySelector('#menu').onclick=()=>{
   if(tab==='menu' || calendarHabitId!==null || libraryGarden!==null) { goBack(); return; }

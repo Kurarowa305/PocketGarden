@@ -1020,7 +1020,7 @@ const HomeScreen = ({
 }) => (
   <View style={styles.homeScreenRoot}>
     <ScreenShell
-      title="Slumber Garden"
+      title="PocketGarden"
       headerRight={<HeaderIconButton icon="settings-outline" onPress={onOpenSettings} accessibilityLabel="設定を開く" />}
     >
       <AnimatedEntry delay={70}>
@@ -1362,7 +1362,7 @@ const StartupGardenIntro = ({
           />
 
           <Animated.View style={[styles.startupCopyWrap, { opacity: copyOpacity }]}>
-            <Text style={styles.startupEyebrow}>Slumber Garden</Text>
+            <Text style={styles.startupEyebrow}>PocketGarden</Text>
             <Text style={styles.startupTitle}>庭が芽吹く瞬間を準備しています</Text>
             <Text style={styles.startupDescription}>朝の光が差し込むように、最初の庭をゆっくり立ち上げています。</Text>
           </Animated.View>

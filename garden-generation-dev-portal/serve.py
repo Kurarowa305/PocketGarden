@@ -219,8 +219,6 @@ class Handler(BaseHTTPRequestHandler):
             self.file(REPORT / "report.css")
         elif path == "/README.md":
             self.file(TOOL / "README.md")
-        elif path == "/画像生成設計.md":
-            self.file(TOOL.parent / "docs" / "画像生成設計.md")
         else:
             self.send_error(404)
 

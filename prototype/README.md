@@ -86,7 +86,7 @@ prototype/android/app/build/outputs/apk/release/app-release.apk
 ```bash
 cd prototype
 mkdir -p dist
-cp android/app/build/outputs/apk/release/app-release.apk dist/SlumberGarden-release.apk
+cp android/app/build/outputs/apk/release/app-release.apk dist/PocketGarden-release.apk
 ```
 
 ## 注意

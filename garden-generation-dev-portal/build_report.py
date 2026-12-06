@@ -41,9 +41,9 @@ def generation_page(content, css="/report.css", title=PAGE_TITLE):
     title = escape(title)
     return f"""<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} | Slumber Garden ローカルPoC</title><link rel="stylesheet" href="{css}"></head>
+<title>{title} | PocketGarden ローカルPoC</title><link rel="stylesheet" href="{css}"></head>
 <body><a class="skip" href="#main">本文へ移動</a>
-<header class="top"><div class="top-inner"><a class="brand" href="/">Slumber Garden <span>ローカルPoC</span></a>
+<header class="top"><div class="top-inner"><a class="brand" href="/">PocketGarden <span>ローカルPoC</span></a>
 <nav class="site-nav" aria-label="資料のページ"><a href="/index.html">3Dシーン生成の流れ</a>
 <a href="/generate"{active}>{PAGE_TITLE}</a>{HISTORY_MARKER}</nav>
 </div></header><main class="wrap" id="main"><h1>{title}</h1>{content}</main></body></html>"""
