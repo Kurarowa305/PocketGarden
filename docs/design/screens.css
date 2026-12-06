@@ -1,0 +1,36 @@
+/* Keep each annotation aligned with the UI element it describes. */
+.wire { display:block; width:auto; max-width:940px; margin:24px 0 36px; }
+.wire figcaption { font-size:1.12rem; font-weight:700; margin:0 0 14px; }
+.drawing { --paper:#fffefa; --ink:#77847a; --leader:clamp(18px,4vw,62px); }
+.pair { display:grid; grid-template-columns:minmax(0,35%) var(--leader) minmax(0,1fr); align-items:stretch; }
+.phone { grid-column:1; min-width:0; border-inline:2px solid #556359; background:var(--paper); padding:5px 10px; display:flex; align-items:center; position:relative; }
+.pair:first-child .phone { border-top:2px solid #556359; border-radius:12px 12px 0 0; padding-top:12px; }
+.pair:last-child .phone { border-bottom:2px solid #556359; border-radius:0 0 12px 12px; padding-bottom:12px; }
+.pair:only-child .phone {border-radius:12px}
+.part { box-sizing:border-box; width:100%; border:1px solid #aab3a9; background:#f4f4ee; padding:7px; position:relative; font-size:.88rem; line-height:1.55; overflow-wrap:anywhere; }
+.part::after { content:""; position:absolute; left:100%; top:50%; width:calc(var(--leader) + 14px); border-top:1px solid var(--ink); z-index:1; }
+.part::before { content:""; position:absolute; top:calc(50% - 3px); right:-3px; width:6px; height:6px; border-radius:50%; background:var(--ink); z-index:2; }
+.callout { grid-column:3; align-self:center; margin:6px 0; padding:4px 0 4px 12px; border-left:2px solid #819584; font-size:.94rem; line-height:1.6; }
+.callout strong,.callout span,.part small,.item { display:block; }
+.part small { color:#515e56; font-size:.8em; }
+.head,.tabs { text-align:center; background:#e5e9e2; }
+.action { text-align:center; border-color:#788777; }
+.modal { background:#fff; border-style:dashed; }
+.item+.item { margin-top:4px; border-top:1px solid #cdd3c9; }
+.gardenpic { display:grid; align-content:space-between; min-height:86px; padding:8px; border:1px solid #a5afa6; background:repeating-linear-gradient(-45deg,#f2f4ef,#f2f4ef 8px,#e9ede6 8px,#e9ede6 9px); }
+.gardenpic small { align-self:end; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:4px; }
+.two .gardenpic { min-height:64px; padding:3px; }
+.mini-cal { display:grid; grid-template-columns:repeat(7,1fr); text-align:center; gap:2px; }
+.mini-cal i { font-style:normal; font-size:.8em; }
+.mini-cal .hit { background:#55735c; color:white; }
+@media(max-width:650px){.pair{grid-template-columns:minmax(0,42%) 14px minmax(0,1fr)}.drawing{--leader:14px}.phone{padding-inline:4px}.part{padding:4px;font-size:.76rem}.part::after{width:calc(var(--leader) + 7px)}.callout{font-size:.82rem;padding-left:7px}.gardenpic{padding:3px}}
+@media print{.wire{break-inside:avoid;margin:12px 0}.pair{grid-template-columns:32% 24px 1fr}.drawing{--leader:24px}.callout{font-size:9pt}.part{font-size:9pt}.wire figcaption{break-after:avoid}}
+
+.inset { margin-top:.55em; border-left:2px solid #c4cec3; padding-left:.7em; }
+.inset .rough { max-width:18em; margin:.3em 0; padding:.35em; border:1px dashed #aab3a9; }
+.inset p { margin:.25em 0; }
+.screen-scope .part::before,.screen-scope .part::after { display:none; }
+.screen-scope .phone::after { content:""; position:absolute; left:100%; top:50%; width:calc(var(--leader) + 2px); border-top:1px solid var(--ink); }
+.screen-scope .phone::before { content:""; position:absolute; right:-4px; top:calc(50% - 3px); width:6px; height:6px; border-radius:50%; background:var(--ink); }
+#undo th[scope=row] { text-align:left; background:#eef1ea; }
