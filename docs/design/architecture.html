@@ -1,0 +1,45 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>全体構成 | PocketGarden</title><link rel="stylesheet" href="portal.css"><body><script src="portal-menu.js"></script><main><h1>全体構成</h1>
+<nav class="toc" aria-label="目次"><b>目次</b>
+<a href="#components">1. 構成図</a>
+<a href="#allocation">2. 庭の割り当て</a>
+<a href="#rendering">3. 生成・保管・補充</a>
+<a href="#client">4. 端末の表示と移行</a></nav>
+<section id="components"><h2>1. 構成図</h2><figure class="system-map" aria-label="Cloudflare と運営者・利用端末の接続">
+<div class="map-viewport" tabindex="0" role="region" aria-label="全体構成図（狭い画面では横にスクロール）"><svg class="resource-map" viewBox="0 0 1000 435" role="img" aria-labelledby="map-title map-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="map-title">PocketGarden の全体構成</title>
+<desc id="map-desc">PC の画像登録は Access を経由して Workers へ届く。アプリは Workers に達成を記録し、受け取った画像と進捗をウィジェットに反映する。Workers は D1 に記録し、R2 に庭画像を保存する。在庫低下時は Email Service が運営者に通知する。</desc>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="#51685c"/></marker></defs>
+<rect class="cloud-area" x="252" y="7" width="500" height="415" rx="14"/>
+<text class="cloud-title" x="269" y="34">Cloudflare</text>
+<g class="connection"><path d="M838 76 H572" marker-end="url(#arrow)"/><text x="703" y="69">テーマ・庭画像8枚</text></g>
+<g class="connection"><path d="M500 104 V169" marker-end="url(#arrow)"/><text x="500" y="140">許可済みの登録要求</text></g>
+<g class="connection"><path d="M155 189 H428" marker-end="url(#arrow)"/><text x="292" y="182">育成開始・達成記録</text></g>
+<g class="connection"><path d="M428 218 H155" marker-end="url(#arrow)"/><text x="292" y="212">確定ステップ・庭画像</text></g>
+<g class="connection"><path d="M82 235 V330" marker-end="url(#arrow)"/><text x="82" y="287">庭画像・進捗</text></g>
+<g class="connection"><path d="M448 235 V251 Q448 257 442 257 H315 Q309 257 309 263 V334" marker-end="url(#arrow)"/><text x="370" y="251">記録・在庫更新</text></g>
+<g class="connection"><path d="M335 334 V286 Q335 280 341 280 H464 Q470 280 470 274 V235" marker-end="url(#arrow)"/><text x="400" y="277">履歴・在庫</text></g>
+<g class="connection"><path d="M493 235 V334" marker-end="url(#arrow)"/><text x="482" y="303">8枚を保存</text></g>
+<g class="connection"><path d="M523 334 V235" marker-end="url(#arrow)"/><text x="535" y="271">庭画像</text></g>
+<g class="connection"><path d="M554 235 V252 Q554 258 560 258 H673 Q679 258 679 264 V334" marker-end="url(#arrow)"/><text x="619" y="251">在庫低下を通知</text></g>
+<g class="connection"><path d="M742 366 H901 Q908 366 908 359 V111" marker-end="url(#arrow)"/><text x="821" y="358">在庫低下メール</text></g>
+<g class="resource"><rect x="10" y="168" width="145" height="67" rx="8"/><svg class="device-symbol" x="69.5" y="173" width="26" height="26" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 5h4m-3 14h2"/></svg><text x="82.5" y="215">アプリ</text><text class="resource-role" x="82.5" y="230">習慣の記録と庭の表示</text></g>
+<g class="resource"><rect x="10" y="330" width="145" height="67" rx="8"/><svg class="device-symbol" x="69.5" y="335" width="26" height="26" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M8 9v11"/></svg><text x="82.5" y="377">ウィジェット</text><text class="resource-role" x="82.5" y="392">ホーム画面の庭</text></g>
+<g class="resource"><rect x="838" y="42" width="141" height="69" rx="8"/><svg class="device-symbol" x="895.5" y="47" width="26" height="26" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg><text x="908.5" y="89">運営者の PC</text><text class="resource-role" x="908.5" y="104">手動の一括描画</text></g>
+<g class="resource"><rect x="428" y="37" width="144" height="67" rx="8"/><image href="assets/cloudflare/access.svg" x="487" y="42" width="26" height="26"/><text x="500" y="84">Access</text><text class="resource-role" x="500" y="99">接続元 IP の制限</text></g>
+<g class="resource"><rect x="428" y="169" width="144" height="66" rx="8"/><image href="assets/cloudflare/workers.svg" x="487" y="174" width="26" height="26"/><text x="500" y="216">Workers</text><text class="resource-role" x="500" y="231">利用者・管理 API</text></g>
+<g class="resource"><rect x="261" y="334" width="132" height="67" rx="8"/><image href="assets/cloudflare/d1.svg" x="314" y="339" width="26" height="26"/><text x="327" y="381">D1</text><text class="resource-role" x="327" y="396">達成履歴・在庫台帳</text></g>
+<g class="resource"><rect x="436" y="334" width="132" height="67" rx="8"/><image href="assets/cloudflare/r2.svg" x="489" y="339" width="26" height="26"/><text x="502" y="381">R2</text><text class="resource-role" x="502" y="396">成長画像の保管</text></g>
+<g class="resource"><rect x="609" y="334" width="133" height="67" rx="8"/><image href="assets/cloudflare/email-service.svg" x="662.5" y="339" width="26" height="26"/><text x="675.5" y="381">Email Service</text><text class="resource-role" x="675.5" y="396">運営者への通知</text></g>
+</svg></div>
+<figcaption>製品アイコン出典　<a href="https://github.com/cloudflare/cloudflare-docs/tree/production/src/icons" target="_blank" rel="noopener noreferrer">Cloudflare Docs</a></figcaption>
+</figure>
+<p>iOS を先行リリースする。iOS と Android は共通のサーバーに接続し、サーバーが達成記録と1成長ステップを一緒に確定する。オンライン利用を前提にすることで、応答を受け取れなかった端末も確定済みの状態を読み直せる。圏外では各タブに通信エラーを表示する。</p></section>
+<section id="allocation"><h2>2. 庭の割り当て</h2><p>選んだテーマで8枚が揃った配置を対象に、以下を順に確認する。最初に候補がある区分からランダムに1件を選ぶ。</p>
+<ol><li>全ユーザーを通じて未割り当ての配置</li><li>他のユーザーに割り当て済みで、本人には未割り当ての配置</li><li>そのテーマの全配置</li></ol>
+<p>100配置がすべて割り当て済みで、本人が経験したのが2件なら残り98件から選ぶ。手動補充後は新しい配置を優先する。配置を再利用しても、各人の達成履歴と進捗は独立する。</p></section>
+<section id="rendering"><h2>3. 生成・保管・補充</h2><p>運営者が手元の PC でテーマ・配置シード・成長シードから開始〜完成の8枚を手動で一括描画する。配置シードが異なれば別の庭として扱う。割り当てた画像は固定し、絵柄の更新後や端末移行後も当初の姿を保つ。</p>
+<p>事前生成なら、達成後は記録の確定と画像取得で表示できる。都度生成には達成後の描画待ちが加わり、端末内描画には各 OS で同じ姿を再現する実装が要る。初版は手動の事前生成を採用する。</p>
+<p>手元 PC の電気代を除くインフラ費用は0円を目標とする。割り当て済み・旧版も含む総容量と新規画像の容量から、無料枠内で追加できる件数を決める。クラウドは在庫低下をメール通知し、PC 停止中も配布を続ける。</p></section>
+<section id="client"><h2>4. 端末の表示と移行</h2><p>達成確定後はチェックと成長ステップをすぐに反映する。画像取得に失敗したら庭カードに読み込み中と表示して再取得する。ウィジェットは新しい画像が用意できた時点で画像・ステップ数・進捗バーをまとめて更新する。</p>
+<p>普段はアカウント登録なしで使う。iPhone 間の移行では、旧端末で発行した使い切りコードを新端末に入力し、習慣・履歴・育成中の庭・保存済みの庭を引き継ぐ。移行完了後は新端末を利用端末とする。</p></section>
+<p><a href="../adr/0003-preallocate-garden-layouts.md">割り当てと補充の判断理由</a> · <a href="../adr/0002-planting-in-early-steps.md">庭の成長ルール</a> · <a href="https://github.com/Kurarowa305/PocketGarden/issues/13">設計 Issue #13</a></p></main><footer>PocketGarden · 設計資料</footer></html>

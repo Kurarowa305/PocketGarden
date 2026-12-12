@@ -39,3 +39,27 @@ body { --rail: 205px; padding-left: var(--rail); }
 .info-flow { max-width:720px; margin:20px auto; }
 .info-flow > span { display:block; text-align:center; color:#566658; }
 @media print { .info-box { break-inside:avoid; } }
+
+.system-map {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  margin: 1rem 0;
+}
+/* Keep the relationships legible on narrow screens by scrolling the figure. */
+.map-viewport { min-width: 0; overflow-x: auto; }
+.map-viewport:focus-visible { outline: 2px solid #6f8571; outline-offset: 2px; }
+.resource-map { display: block; width: 100%; min-width: 900px; }
+.cloud-area { fill: #e7ede6; stroke: #899e8d; stroke-width: 2; }
+.cloud-title { font-weight: 700; font-size: 18px; fill: #344c3e; }
+.resource rect { fill: white; stroke: #acbcae; }
+.resource text { text-anchor: middle; font-weight: 700; font-size: 15px; fill: #23372f; }
+.resource .resource-role { font-weight: 400; font-size: 12px; }
+.device-symbol { fill: none; stroke: #68716e; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.resource .device-symbol rect { fill: none; stroke: inherit; }
+.connection path { fill: none; stroke: #51685c; stroke-width: 1.6; }
+.connection text { text-anchor: middle; font-size: 13px; fill: #294436; stroke: #f8f7f1; stroke-width: 4px; paint-order: stroke; stroke-linejoin: round; }
+@media print {
+  .resource-map { min-width: 0; }
+  .map-viewport { overflow: visible; }
+}
