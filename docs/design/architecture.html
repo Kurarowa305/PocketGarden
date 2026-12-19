@@ -13,8 +13,8 @@
 <text class="cloud-title" x="269" y="34">Cloudflare</text>
 <g class="connection"><path d="M838 76 H572" marker-end="url(#arrow)"/><text x="703" y="69">テーマ・庭画像8枚</text></g>
 <g class="connection"><path d="M500 104 V169" marker-end="url(#arrow)"/><text x="500" y="140">許可済みの登録要求</text></g>
-<g class="connection"><path d="M155 189 H428" marker-end="url(#arrow)"/><text x="292" y="182">育成開始・達成記録</text></g>
-<g class="connection"><path d="M428 218 H155" marker-end="url(#arrow)"/><text x="292" y="212">確定ステップ・庭画像</text></g>
+<g class="connection"><path d="M155 189 H428" marker-end="url(#arrow)"/><text x="292" y="182">書き込み・取得の各要求</text></g>
+<g class="connection"><path d="M428 218 H155" marker-end="url(#arrow)"/><text x="292" y="212">操作結果／取得データ</text></g>
 <g class="connection"><path d="M82 235 V330" marker-end="url(#arrow)"/><text x="82" y="287">庭画像・進捗</text></g>
 <g class="connection"><path d="M448 235 V251 Q448 257 442 257 H315 Q309 257 309 263 V334" marker-end="url(#arrow)"/><text x="370" y="251">記録・在庫更新</text></g>
 <g class="connection"><path d="M335 334 V286 Q335 280 341 280 H464 Q470 280 470 274 V235" marker-end="url(#arrow)"/><text x="400" y="277">履歴・在庫</text></g>
@@ -33,13 +33,13 @@
 </svg></div>
 <figcaption>製品アイコン出典　<a href="https://github.com/cloudflare/cloudflare-docs/tree/production/src/icons" target="_blank" rel="noopener noreferrer">Cloudflare Docs</a></figcaption>
 </figure>
-<p>iOS を先行リリースする。iOS と Android は共通のサーバーに接続し、サーバーが達成記録と1成長ステップを一緒に確定する。オンライン利用を前提にすることで、応答を受け取れなかった端末も確定済みの状態を読み直せる。圏外では各タブに通信エラーを表示する。</p></section>
+<p>iOS を先行リリースする。iOS と Android は共通のサーバーに接続し、サーバーが達成記録と1成長ステップを一緒に確定する。通信が切れたら各タブに通信エラーを表示する。全操作で書き込みの自動再送は行わず、復旧後に最新の状態をサーバーから再取得する。変更が未反映なら利用者が改めて操作する。<a href="../adr/0006-refresh-after-communication-errors.md">通信復旧時の方針</a></p></section>
 <section id="allocation"><h2>2. 庭の割り当て</h2><p>選んだテーマで8枚が揃った配置を対象に、以下を順に確認する。最初に候補がある区分からランダムに1件を選ぶ。</p>
 <ol><li>全ユーザーを通じて未割り当ての配置</li><li>他のユーザーに割り当て済みで、本人には未割り当ての配置</li><li>そのテーマの全配置</li></ol>
 <p>100配置がすべて割り当て済みで、本人が経験したのが2件なら残り98件から選ぶ。手動補充後は新しい配置を優先する。配置を再利用しても、各人の達成履歴と進捗は独立する。</p></section>
 <section id="rendering"><h2>3. 生成・保管・補充</h2><p>運営者が手元の PC でテーマ・配置シード・成長シードから開始〜完成の8枚を手動で一括描画する。配置シードが異なれば別の庭として扱う。割り当てた画像は固定し、絵柄の更新後や端末移行後も当初の姿を保つ。</p>
-<p>事前生成なら、達成後は記録の確定と画像取得で表示できる。都度生成には達成後の描画待ちが加わり、端末内描画には各 OS で同じ姿を再現する実装が要る。初版は手動の事前生成を採用する。</p>
+<p>事前生成なら、達成後は記録の確定後に成長ステップと対応する庭画像を取得して表示できる。都度生成には達成後の描画待ちが加わり、端末内描画には各 OS で同じ姿を再現する実装が要る。初版は手動の事前生成を採用する。</p>
 <p>手元 PC の電気代を除くインフラ費用は0円を目標とする。割り当て済み・旧版も含む総容量と新規画像の容量から、無料枠内で追加できる件数を決める。クラウドは在庫低下をメール通知し、PC 停止中も配布を続ける。</p></section>
-<section id="client"><h2>4. 端末の表示と移行</h2><p>達成確定後はチェックと成長ステップをすぐに反映する。画像取得に失敗したら庭カードに読み込み中と表示して再取得する。ウィジェットは新しい画像が用意できた時点で画像・ステップ数・進捗バーをまとめて更新する。</p>
+<section id="client"><h2>4. 端末の表示と移行</h2><p><a href="../adr/0007-separate-write-and-read-apis.md">書き込みAPIと取得APIを分ける</a>。作成・更新・削除は成否と失敗時のエラーメッセージだけを返す。達成の記録に成功したら、アプリが取得APIでチェック状態と成長ステップを読み直し、対応する庭画像を取得する。画像取得に失敗したら庭カードに読み込み中と表示して再取得する。ウィジェットは新しい画像が用意できた時点で画像・ステップ数・進捗バーをまとめて更新する。</p>
 <p>普段はアカウント登録なしで使う。iPhone 間の移行では、旧端末で発行した使い切りコードを新端末に入力し、習慣・履歴・育成中の庭・保存済みの庭を引き継ぐ。移行完了後は新端末を利用端末とする。</p></section>
 <p><a href="../adr/0003-preallocate-garden-layouts.md">割り当てと補充の判断理由</a> · <a href="../adr/0002-planting-in-early-steps.md">庭の成長ルール</a> · <a href="https://github.com/Kurarowa305/PocketGarden/issues/13">設計 Issue #13</a></p></main><footer>PocketGarden · 設計資料</footer></html>
