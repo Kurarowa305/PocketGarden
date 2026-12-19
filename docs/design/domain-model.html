@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ドメインモデル | PocketGarden</title>
+<link rel="stylesheet" href="portal.css">
+<style>
+  .er { display: block; width: 100%; margin: 1em 0; }
+  .er-scroll { overflow-x: auto; }
+  .er svg { display: block; width: 100%; min-width: 830px; }
+  .er rect { fill: white; stroke: #819a80; }
+  .er path { fill: none; stroke: #547163; stroke-width: 1.6; }
+  .er text { font: 15px system-ui, sans-serif; text-anchor: middle; fill: #23372f; }
+  .er .name { font-size: 18px; font-weight: bold; fill: #fff; }
+  .er .heading { fill: #375d4c; stroke: none; }
+  .er .count { font-weight: bold; fill: #21563f; }
+  .er-scroll:focus-visible { outline: 3px solid #c27720; }
+  .concepts { table-layout: fixed; min-width: 720px; }
+  .concepts caption { text-align: left; margin-bottom: .8em; color: #405349; }
+  .concepts thead th:first-child { width: 18%; }
+  .concepts thead th:nth-child(2) { width: 27%; }
+  .concepts th[scope="rowgroup"] { background: #eef1e9; }
+  .concepts th[scope="row"] { color: #28543e; }
+  .concepts .subconcept { padding-left: 2.2em; position: relative; font-weight: 400; }
+  .concepts .subconcept::before {
+    content: ""; position: absolute; left: 1.1em; top: 12px;
+    height: .8em; width: .7em; border: solid #819a80; border-width: 0 0 1px 1px;
+  }
+  .concepts tbody + tbody { border-top: 2px solid #819a80; }
+  @media print {
+    .concepts { min-width: 0; font-size: 9pt; }
+    .concepts th, .concepts td { padding: 6px; }
+    .concepts .subconcept::before { top: 6px; }
+    .concepts tbody { break-inside: avoid; }
+  }
+  @media print {
+    .er svg { min-width: 0; }
+    .er-scroll { overflow: visible; }
+    .er .name { fill: #23372f; }
+    .er .heading { fill: #edf3e9; }
+    dt { break-after: avoid; }
+    body { font-size: 10pt; }
+  }
+</style>
+<body>
+<script src="portal-menu.js"></script>
+<main>
+<p class="kicker">システム設計</p>
+<h1>ドメインモデル</h1>
+<nav class="toc" aria-label="目次"><b>目次</b>
+  <a href="#relations">1. 概念の定義とER図</a>
+  <a href="#layout">2. テーマと配置の割り当て</a>
+  <a href="#growth">3. 庭の成長と保存</a>
+  <a href="#history">4. 改名・削除と庭の内訳</a>
+  <a href="#carry">5. 達成の引き継ぎと訂正</a>
+</nav>
+<section id="relations">
+<h2>1. 概念の定義とER図</h2>
+<p>利用者が習慣を達成すると、カレンダーに達成日が残る。その達成がどの庭を育てたかは「庭への貢献」でたどれる。庭の姿は、割り当てられた配置と現在の成長ステップで決まる。</p>
+<h3>概念ER図</h3>
+<figure class="er">
+  <div class="er-scroll" tabindex="0" role="region" aria-label="概念ER図の表示領域">
+    <svg viewBox="0 0 920 540" role="img" aria-labelledby="er-title er-desc">
+      <title id="er-title">習慣の達成から庭への貢献、庭と生成済みの配置の関係</title>
+      <desc id="er-desc">一人の利用者は複数の習慣と庭を持てる。各習慣には日ごとに最大一つの達成があり、各達成は最大一つの庭に貢献する。庭は最大7回の貢献を持つ。各庭には一つの配置を割り当てる。同じ配置を複数の庭が使える。配置は一つのテーマに属し、8枚の庭画像を持つ。</desc>
+      <g transform="translate(10 12)">
+        <rect width="220" height="108" rx="7"/>
+        <rect class="heading" width="220" height="38" rx="6"/>
+        <text class="name" x="110" y="26">習慣</text>
+        <text x="110" y="65">名前</text>
+        <text x="110" y="90">改名後も同じ習慣</text>
+      </g>
+      <g transform="translate(350 12)">
+        <rect width="220" height="108" rx="7"/>
+        <rect class="heading" width="220" height="38" rx="6"/>
+        <text class="name" x="110" y="26">習慣の達成</text>
+        <text x="110" y="65">達成日・記録時の習慣名</text>
+        <text x="110" y="90">引き継ぎ待ちの達成を含む</text>
+      </g>
+      <g transform="translate(690 12)">
+        <rect width="220" height="108" rx="7"/>
+        <rect class="heading" width="220" height="38" rx="6"/>
+        <text class="name" x="110" y="26">庭への貢献</text>
+        <text x="110" y="65">達成1回分</text>
+        <text x="110" y="90">庭を1ステップ育てる</text>
+      </g>
+      <g transform="translate(10 216)">
+        <rect width="220" height="108" rx="7"/>
+        <rect class="heading" width="220" height="38" rx="6"/>
+        <text class="name" x="110" y="26">利用者</text>
+        <text x="110" y="79">習慣と庭の持ち主</text>
+      </g>
+      <g transform="translate(690 216)">
+        <rect width="220" height="108" rx="7"/>
+        <rect class="heading" width="220" height="38" rx="6"/>
+        <text class="name" x="110" y="26">庭</text>
+        <text x="110" y="65">成長ステップ・庭の内訳</text>
+        <text x="110" y="90">庭の完成・庭の保存</text>
+      </g>
+      <g transform="translate(10 420)">
+        <rect width="220" height="108" rx="7"/>
+        <rect class="heading" width="220" height="38" rx="6"/>
+        <text class="name" x="110" y="26">テーマ</text>
+        <text x="110" y="79">景観や植栽の分類</text>
+      </g>
+      <g transform="translate(350 420)">
+        <rect width="220" height="108" rx="7"/>
+        <rect class="heading" width="220" height="38" rx="6"/>
+        <text class="name" x="110" y="26">生成済みの配置</text>
+        <text x="110" y="65">配置シード・植栽の位置</text>
+        <text x="110" y="90">運営者が用意する</text>
+      </g>
+      <g transform="translate(690 420)">
+        <rect width="220" height="108" rx="7"/>
+        <rect class="heading" width="220" height="38" rx="6"/>
+        <text class="name" x="110" y="26">庭画像</text>
+        <text x="110" y="65">成長ステップごとの姿</text>
+        <text x="110" y="90">7ステップ目が完成形</text>
+      </g>
+      <g>
+        <path d="M230 66H350"/>
+        <text class="count" x="246" y="57">1</text>
+        <text class="count" x="326" y="57">0..*</text>
+        <text x="290" y="90">記録</text>
+      </g>
+      <g>
+        <path d="M570 66H690"/>
+        <text class="count" x="586" y="57">1</text>
+        <text class="count" x="666" y="57">0..1</text>
+        <text x="630" y="90">反映</text>
+      </g>
+      <g>
+        <path d="M120 120V216"/>
+        <text class="count" x="93" y="141">0..*</text>
+        <text class="count" x="100" y="205">1</text>
+        <text x="150" y="173">登録</text>
+      </g>
+      <g>
+        <path d="M800 120V216"/>
+        <text class="count" x="778" y="141">0..7</text>
+        <text class="count" x="782" y="205">1</text>
+        <text x="848" y="173">積み上げ</text>
+      </g>
+      <g>
+        <path d="M230 270H690"/>
+        <text class="count" x="246" y="260">1</text>
+        <text class="count" x="664" y="260">0..*</text>
+        <text x="460" y="259">育成</text>
+      </g>
+      <g>
+        <path d="M800 324V372H460V420"/>
+        <text class="count" x="772" y="347">0..*</text>
+        <text class="count" x="443" y="410">1</text>
+        <text x="630" y="361">割り当て</text>
+      </g>
+      <g>
+        <path d="M230 474H350"/>
+        <text class="count" x="246" y="465">1</text>
+        <text class="count" x="326" y="465">0..*</text>
+        <text x="290" y="498">分類</text>
+      </g>
+      <g>
+        <path d="M570 474H690"/>
+        <text class="count" x="586" y="465">1</text>
+        <text class="count" x="674" y="465">8</text>
+        <text x="630" y="498">各段階の姿</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>線の端の数字は、反対側の1件に対する件数を示す。1は必ず1件、0..1は最大1件、0..*は0件以上、0..7は最大7件、8は必ず8枚。枠内の下段には、その概念の特徴や状態を示す。</figcaption>
+</figure>
+<p>たとえば「習慣の達成」から「庭への貢献」を見ると、引き継ぎ待ちの間は0件、庭に反映した時点で1件になる。一つの貢献が結ぶ達成と庭は、必ず同じ利用者に属する。</p>
+<h3>概念の一覧</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="概念の一覧">
+<table class="concepts">
+  <caption>字下げした概念は、直前の大項目に属する。</caption>
+  <thead>
+    <tr><th scope="col">カテゴリ</th><th scope="col">概念</th><th scope="col">概念の説明</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="rowgroup" rowspan="4">利用者と習慣</th>
+      <th scope="row">利用者</th>
+      <td>習慣を登録し、日々の達成を記録して庭を育てる人。</td>
+    </tr>
+    <tr>
+      <th scope="row">習慣</th>
+      <td>利用者が継続して取り組む活動。改名しても同じ習慣として扱い、削除後の再登録で新しい習慣が始まる。</td>
+    </tr>
+    <tr>
+      <th scope="row">習慣の達成</th>
+      <td>ある日に一つの習慣を実行したこと。同じ習慣については1日1回までとし、当日の再チェックはその日の達成を復元する。</td>
+    </tr>
+    <tr>
+      <th scope="row" class="subconcept" aria-label="習慣の達成の下位概念、引き継ぎ待ちの達成">引き継ぎ待ちの達成</th>
+      <td>庭の完成後に記録され、次の庭を始めるときに成長に使える達成。カレンダーに記録があり、貢献先の庭はまだ決まっていない。</td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <th scope="rowgroup" rowspan="6">庭と成長の履歴</th>
+      <th scope="row">庭</th>
+      <td>利用者が一つの配置で育てる、一回の育成の単位。同じ配置で始めるたびに、それぞれの庭に固有の履歴が生まれる。</td>
+    </tr>
+    <tr>
+      <th scope="row" class="subconcept" aria-label="庭の下位概念、成長ステップ">成長ステップ</th>
+      <td>庭の育ち具合を表す単位。その庭に積み上がった貢献の合計が、0〜7の現在の段階を決める。</td>
+    </tr>
+    <tr>
+      <th scope="row" class="subconcept" aria-label="庭の下位概念、庭の内訳">庭の内訳</th>
+      <td>その庭への貢献を、習慣と達成記録時の名前ごとに集計したもの。</td>
+    </tr>
+    <tr>
+      <th scope="row" class="subconcept" aria-label="庭の下位概念、庭の完成">庭の完成</th>
+      <td>7ステップに達して庭が完成形になり、完成日、姿、内訳が固定された状態。</td>
+    </tr>
+    <tr>
+      <th scope="row" class="subconcept" aria-label="庭の下位概念、庭の保存">庭の保存</th>
+      <td>完成した庭を「過去の庭」に加える操作。保存済みの庭は、後から完成時の姿と内訳を振り返れる。</td>
+    </tr>
+    <tr>
+      <th scope="row">庭への貢献</th>
+      <td>一つの達成が一つの庭を1ステップ育てたこと。引き継いだ達成も、記録時の習慣名で貢献する。</td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <th scope="rowgroup" rowspan="6">運営者が用意する配置と画像</th>
+      <th scope="row">運営者</th>
+      <td>テーマに沿って配置と庭画像を用意し、利用者に割り当てられる配置を補充する人。</td>
+    </tr>
+    <tr>
+      <th scope="row">テーマ</th>
+      <td>庭の景観や植栽の特徴による分類。利用者が庭を始めるときに選ぶ。</td>
+    </tr>
+    <tr>
+      <th scope="row">生成済みの配置</th>
+      <td>一つのテーマに沿って決めた植栽の組み合わせと位置。開始から完成までの庭画像が揃っており、複数の庭で使える。</td>
+    </tr>
+    <tr>
+      <th scope="row" class="subconcept" aria-label="生成済みの配置の下位概念、配置シード">配置シード</th>
+      <td>植栽の配置を決める値。配置シードが異なれば、見た目が似ていても別の配置として扱う。</td>
+    </tr>
+    <tr>
+      <th scope="row">庭画像</th>
+      <td>一つの配置の特定の成長ステップでの姿。開始時の0ステップから完成時の7ステップまで各1枚、計8枚で一組になる。</td>
+    </tr>
+    <tr>
+      <th scope="row" class="subconcept" aria-label="庭画像の下位概念、完成形">完成形</th>
+      <td>配置に含まれるすべての植栽が、所定の位置で最終段階に達した姿。</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+<section id="layout">
+<h2>2. テーマと配置の割り当て</h2>
+<p>運営者はテーマごとに植栽の種類や位置を決め、配置ごとに0〜7ステップの画像を用意する。利用者がテーマを選んで庭を始めると、そのテーマから次の優先順で候補を探し、最初に候補が見つかった段階でランダムに一つを割り当てる。</p>
+<ol>
+  <li>全利用者を通じて未割り当ての配置</li>
+  <li>本人がまだ育てたことのない配置</li>
+  <li>そのテーマの全配置</li>
+</ol>
+<p>庭は開始時に割り当てた8枚を使い続ける。絵柄の更新は以後の生成分に適用する。同じ人が同じ配置を再び引いても、庭ごとに進捗・内訳・完成日を持つ。両方を保存すると「過去の庭」に2件並ぶ。</p>
+<a href="../adr/0003-preallocate-garden-layouts.md">配置を事前に用意する理由</a>
+</section>
+<section id="growth">
+<h2>3. 庭の成長と保存</h2>
+<p>利用者が同時に育てる庭は最大一つ。貢献の合計がその庭の成長ステップとなり、対応する庭画像が決まる。</p>
+<dl>
+  <dt>育成中（0〜6ステップ）</dt>
+  <dd>どの習慣の達成も1回で1ステップ進む。1〜3ステップで植え付けを終え、4ステップ目から植栽が育つ。記録の間隔が空いても同じ段階から続けられる。</dd>
+  <dt>完成（7ステップ）</dt>
+  <dd>すべての植栽が最終段階に達する。7回目の貢献が揃った時点で、完成日、庭の姿、7回分の内訳が決まる。</dd>
+  <dt>保存済み</dt>
+  <dd>完成した庭を保存すると、その庭が「過去の庭」に加わる。保存後に次のテーマを選び、新しい庭を始める。</dd>
+</dl>
+</section>
+<section id="history">
+<h2>4. 改名・削除と庭の内訳</h2>
+<p>改名後も一つの習慣としてカレンダーで達成日をたどれる。庭では、習慣と達成記録時の名前ごとに貢献を集計する。習慣を削除するとホームと習慣一覧から消え、同名で再登録すると別の習慣になる。</p>
+<h3>削除後に保存した庭を開く</h3>
+<p>「読書」で2回育て、改名後に「寝る前の読書」で1回、「英語」で4回育てて保存する。その後「寝る前の読書」を削除しても、庭を開くと「読書 2回」「寝る前の読書 1回」「英語 4回」と読める。</p>
+<p>育成中に削除しても貢献は残る。引き継ぎ待ちの間に改名・削除した場合も、引き継ぐと達成記録時の名前で次の庭に加わる。</p>
+<a href="../adr/0005-habit-names-in-garden-history.md">達成時の名前を残す理由</a>
+</section>
+<section id="carry">
+<h2>5. 達成の引き継ぎと訂正</h2>
+<h3>9回分のうち7回分を引き継ぐ</h3>
+<p>庭Aの完成後、庭Bを始めるまでに記録した9回は、カレンダーに印が付き、引き継ぎ待ちになる。庭Bの開始時に引き継ぐと、記録順に先頭7回が庭Bに貢献し、庭Bはその場で完成する。残り2回は庭Cの開始を待つ。</p>
+<p>庭Bを0ステップから始めると、9回すべてが引き継ぎの対象から外れ、カレンダーに残る。この選択は当日の取り消しと再チェックを経ても有効となる。</p>
+<h3>完成に使った当日の達成を取り消す</h3>
+<p>朝の「読書」で庭Aが完成し、昼の「英語」で庭Bが1ステップ育ったとする。夜に「読書」を取り消すと当日のチェックとカレンダーの印が消え、再チェックで両方が戻る。庭Aの7回と庭Bの1回はそのまま保たれる。庭Aの保存前に訂正しても、完成時の内訳は固定されている。</p>
+<h3>育成中や引き継ぎ待ちの達成を訂正する</h3>
+<p>育成中の庭への貢献を取り消すと、その庭の成長と該当する内訳が1回分戻る。同じ庭が育成中に再チェックすると、その1回分が復元される。</p>
+<p>引き継ぎ待ちの達成を取り消すと、待ち件数が1件減る。たとえば朝に待ちから外した「読書」を夜に再チェックすると、次の庭の状況によって結果が決まる。</p>
+<ul>
+  <li>まだ開始前なら、引き継ぎ待ちに1件戻る。</li>
+  <li>昼に始めた庭が育成中なら、その庭を1ステップ育てる。</li>
+  <li>昼に始めた庭もすでに完成していれば、その次の庭への引き継ぎ待ちに1件戻る。</li>
+</ul>
+<p><a href="../adr/0004-completion-and-carryover.md">完成と引き継ぎの判断理由</a></p>
+</section>
+</main>
+<footer>PocketGarden · 設計資料</footer>
+</html>

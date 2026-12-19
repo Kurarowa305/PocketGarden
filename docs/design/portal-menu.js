@@ -11,6 +11,7 @@
       <a href="screens.html">画面情報設計</a>
       <p><a href="index.html#system">システム設計</a></p>
       <a href="architecture.html">全体構成</a>
+      <a href="domain-model.html">ドメインモデル</a>
     </nav>
     <button class="menu-button" popovertarget="mobile-menu" aria-label="メニューを開く">☰</button>`;
 
