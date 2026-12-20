@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>データ設計 | PocketGarden</title>
+<link rel="stylesheet" href="portal.css">
+<style>
+  code { font-size:.94em; overflow-wrap:anywhere }
+  .er { display:block; width:100%; min-width:950px; margin:20px 0 8px; font:15px monospace; fill:#23372f }
+  .er .entity { font:bold 18px monospace; fill:white }
+  .er .jp { font:14px system-ui,sans-serif; fill:white; text-anchor:end }
+  .er .field { font-size:14px }
+  .er .key { fill:#17644d; font-weight:bold }
+  .er .type { text-anchor:end; font-size:14px; fill:#526559 }
+  .er .labels { font:14px system-ui,sans-serif; text-anchor:middle }
+  .er .edges { fill:none; stroke:#385e50; stroke-width:2 }
+  .er .edges circle { fill:#f8f7f1 }
+  .legend { color:#405349; font-size:.94rem }
+  .toc .sub { margin-left:1.3em; font-size:.94em }
+  .definition { margin-top:42px }
+  .definition table { min-width:785px; background:white }
+  .definition tbody th { width:22%; white-space:nowrap }
+  .definition td:nth-child(-n+4) { white-space:nowrap; width:1% }
+  .definition tbody tr:nth-child(even) { background:#f1f5ee }
+  .definition h3 { border-left:4px solid #819a80; padding-left:12px; font-size:1.25rem }
+  @media print {
+    .er { min-width:0; break-inside:avoid }
+    .definition table,table { min-width:0; font-size:9pt }
+    .definition td,.definition th { padding:5px 6px }
+    .definition { break-inside:avoid; margin-top:14px }
+    h2,h3 { break-after:avoid }
+    #tables { break-before:page }
+  }
+</style>
+<body><script src="portal-menu.js"></script>
+<main>
+<p class="kicker">システム設計 ／ <a href="https://github.com/Kurarowa305/PocketGarden/issues/15" target="_blank" rel="noopener noreferrer">Issue #15</a></p>
+<h1>データ設計</h1>
+<nav class="toc" aria-label="目次"><b>目次</b>
+<a href="#tables">1. ER図とテーブル定義</a>
+<a class="sub" href="#users">1-1. 利用者（users）</a>
+<a class="sub" href="#habits">1-2. 習慣（habits）</a>
+<a class="sub" href="#achievements">1-3. 達成記録（achievements）</a>
+<a class="sub" href="#gardens">1-4. 庭（gardens）</a>
+<a class="sub" href="#layouts">1-5. 生成済みの配置（layouts）</a>
+<a class="sub" href="#themes">1-6. テーマ（themes）</a>
+<a href="#record">2. チェックと庭への貢献</a>
+<a href="#save">3. 庭の完成・保存と履歴</a>
+<a href="#images">4. テーマの版と庭画像</a>
+<a href="#transfer">5. 端末移行とデータ削除</a>
+<a href="#format">6. 両OS共通のデータ形式</a></nav>
+
+<section id="tables"><h2>1. ER図とテーブル定義</h2>
+<p>一つの習慣の達成が育てる庭は最大一つ。達成記録に貢献先の庭IDを持たせると、同じ記録からカレンダーと庭の内訳をそれぞれのルールで表示できる。</p>
+<p>一人の利用者には習慣・達成記録・庭がそれぞれ0件以上あり、一つの習慣には日ごとの達成記録が紐付く。一つの庭には0〜7件の達成記録が貢献する。各庭が使う配置は一つで、同じ配置を複数の庭が使える。</p>
+<div class="table-wrap" tabindex="0" aria-label="全6テーブルのER図">
+<svg class="er" viewBox="0 0 1082 654" role="img" aria-labelledby="er-title er-desc">
+<title id="er-title">PocketGarden の ER図</title>
+<desc id="er-desc">利用者に習慣、達成記録、庭がそれぞれ0件以上属する。習慣には達成記録が0件以上ある。達成記録が貢献する庭は0件か1件で、庭には0〜7件の達成記録が結び付く。テーマごとに配置が0件以上あり、各配置を0件以上の庭が参照する。</desc>
+<defs>
+  <g id="one"><path d="M7 -8V8 M13 -8V8"/></g>
+  <g id="optional"><path d="M7 -8V8"/><circle cx="19" cy="0" r="5"/></g>
+  <g id="many"><path d="M0 -9L12 0L0 9"/><circle cx="20" cy="0" r="5"/></g>
+</defs>
+<g class="edges">
+  <g><path d="M314 85H386"/><use href="#many" transform="translate(314 85)"/><use href="#one" transform="translate(386 85) rotate(180)"/></g>
+  <g><path d="M84 222V350"/><use href="#one" transform="translate(84 222) rotate(90)"/><use href="#many" transform="translate(84 350) rotate(-90)"/></g>
+  <g><path d="M462 194V288Q462 298 452 298H242Q232 298 232 308V350"/><use href="#one" transform="translate(462 194) rotate(90)"/><use href="#many" transform="translate(232 350) rotate(-90)"/></g>
+  <g><path d="M615 194V350"/><use href="#one" transform="translate(615 194) rotate(90)"/><use href="#many" transform="translate(615 350) rotate(-90)"/></g>
+  <g><path d="M923 166V350"/><use href="#one" transform="translate(923 166) rotate(90)"/><use href="#many" transform="translate(923 350) rotate(-90)"/></g>
+  <g><path d="M314 462H386"/><use href="#many" transform="translate(314 462)"/><use href="#optional" transform="translate(386 462) rotate(180)"/></g>
+  <g><path d="M696 462H768"/><use href="#many" transform="translate(696 462)"/><use href="#one" transform="translate(768 462) rotate(180)"/></g>
+</g>
+<g class="labels">
+  <text x="350" y="67">登録</text><text x="126" y="305">達成</text>
+  <text x="341" y="287">記録</text><text x="656" y="275">育成</text>
+  <text x="968" y="275">分類</text><text x="350" y="445">貢献</text>
+  <text x="350" y="488">最大7件</text><text x="732" y="445">参照</text>
+</g>
+<g transform="translate(386 8)" data-entity="users">
+  <rect width="310" height="186" fill="white" stroke="#91a89b"/>
+  <rect width="310" height="42" fill="#40574e"/>
+  <text class="entity" x="11" y="27">users</text><text class="jp" x="300" y="27">利用者</text>
+  <g transform="translate(0 42)"><path d="M0 0H310" stroke="#e1e8e3"/><text class="key" x="8" y="19">PK</text><text x="40" y="19" class="field">id</text><text x="300" y="19" class="type">INTEGER</text></g>
+  <g transform="translate(0 70)"><path d="M0 0H310" stroke="#e1e8e3"/><text class="key" x="8" y="19">UK</text><text x="40" y="19" class="field">token_hash</text><text x="300" y="19" class="type">TEXT</text></g>
+  <g transform="translate(0 98)"><path d="M0 0H310" stroke="#e1e8e3"/><text class="key" x="8" y="19">UK</text><text x="40" y="19" class="field">transfer_code_hash</text><text x="300" y="19" class="type">TEXT?</text></g>
+  <g transform="translate(0 126)"><path d="M0 0H310" stroke="#e1e8e3"/><text x="40" y="19" class="field">transfer_expires_at</text><text x="300" y="19" class="type">INTEGER?</text></g>
+  <g transform="translate(0 154)"><path d="M0 0H310" stroke="#e1e8e3"/><text x="40" y="19" class="field">created_at</text><text x="300" y="19" class="type">INTEGER</text></g>
+</g>
+<g transform="translate(4 8)" data-entity="habits">
+  <rect width="310" height="214" fill="white" stroke="#91a89b"/>
+  <rect width="310" height="42" fill="#40574e"/>
+  <text class="entity" x="11" y="27">habits</text><text class="jp" x="300" y="27">習慣</text>
+  <g transform="translate(0 42)"><path d="M0 0H310" stroke="#e1e8e3"/><text class="key" x="8" y="19">PK</text><text x="40" y="19" class="field">id</text><text x="300" y="19" class="type">INTEGER</text></g>
+  <g transform="translate(0 70)"><path d="M0 0H310" stroke="#e1e8e3"/><text class="key" x="8" y="19">FK</text><text x="40" y="19" class="field">user_id</text><text x="300" y="19" class="type">INTEGER</text></g>
+  <g transform="translate(0 98)"><path d="M0 0H310" stroke="#e1e8e3"/><text x="40" y="19" class="field">name</text><text x="300" y="19" class="type">TEXT</text></g>
+  <g transform="translate(0 126)"><path d="M0 0H310" stroke="#e1e8e3"/><text x="40" y="19" class="field">visible</text><text x="300" y="19" class="type">INTEGER</text></g>
+  <g transform="translate(0 154)"><path d="M0 0H310" stroke="#e1e8e3"/><text x="40" y="19" class="field">deleted_at</text><text x="300" y="19" class="type">INTEGER?</text></g>
+  <g transform="translate(0 182)"><path d="M0 0H310" stroke="#e1e8e3"/><text x="40" y="19" class="field">created_at</text><text x="300" y="19" class="type">INTEGER</text></g>
+</g>
+<g transform="translate(4 350)" data-entity="achievements">
+  <rect width="310" height="298" fill="white" stroke="#91a89b"/>
+  <rect width="310" height="42" fill="#285846"/>
+  <text class="entity" x="11" y="27">achievements</text><text class="jp" x="300" y="27">達成記録</text>
+  <g transform="translate(0 42)"><path d="M0 0H310" stroke="#e1e8e3"/><text class="key" x="8" y="19">PK</text><text x="40" y="19" class="field">id</text><text x="300" y="19" class="type">INTEGER</text></g>
+  <g transform="translate(0 70)"><path d="M0 0H310" stroke="#e1e8e3"/><text class="key" x="8" y="19">FK</text><text x="40" y="19" class="field">user_id</text><text x="300" y="19" class="type">INTEGER</text></g>
+  <g transform="translate(0 98)"><path d="M0 0H310" stroke="#e1e8e3"/><text class="key" x="8" y="19">FK</text><text x="40" y="19" class="field">habit_id</text><text x="300" y="19" class="type">INTEGER</text></g>
+  <g transform="translate(0 126)"><path d="M0 0H310" stroke="#e1e8e3"/><text x="40" y="19" class="field">achievement_date</text><text x="300" y="19" class="type">TEXT</text></g>
+  <g transform="translate(0 154)"><path d="M0 0H310" stroke="#e1e8e3"/><text x="40" y="19" class="field">checked</text><text x="300" y="19" class="type">INTEGER</text></g>
+  <g transform="translate(0 182)"><path d="M0 0H310" stroke="#e1e8e3"/><text x="40" y="19" class="field">created_at</text><text x="300" y="19" class="type">INTEGER</text></g>
+  <g transform="translate(0 210)"><path d="M0 0H310" stroke="#e1e8e3"/><text x="40" y="19" class="field">habit_name</text><text x="300" y="19" class="type">TEXT</text></g>
+  <g transform="translate(0 238)"><path d="M0 0H310" stroke="#e1e8e3"/><text x="40" y="19" class="field">garden_reflection_status</text><text x="300" y="19" class="type">TEXT</text></g>
+  <g transform="translate(0 266)"><path d="M0 0H310" stroke="#e1e8e3"/><text class="key" x="8" y="19">FK</text><text x="40" y="19" class="field">garden_id</text><text x="300" y="19" class="type">INTEGER?</text></g>
+</g>
+<g transform="translate(386 350)" data-entity="gardens">
+  <rect width="310" height="242" fill="white" stroke="#91a89b"/>
+  <rect width="310" height="42" fill="#285846"/>
+  <text class="entity" x="11" y="27">gardens</text><text class="jp" x="300" y="27">庭</text>
+  <g transform="translate(0 42)"><path d="M0 0H310" stroke="#e1e8e3"/><text class="key" x="8" y="19">PK</text><text x="40" y="19" class="field">id</text><text x="300" y="19" class="type">INTEGER</text></g>
+  <g transform="translate(0 70)"><path d="M0 0H310" stroke="#e1e8e3"/><text class="key" x="8" y="19">FK</text><text x="40" y="19" class="field">user_id</text><text x="300" y="19" class="type">INTEGER</text></g>
+  <g transform="translate(0 98)"><path d="M0 0H310" stroke="#e1e8e3"/><text class="key" x="8" y="19">FK</text><text x="40" y="19" class="field">layout_id</text><text x="300" y="19" class="type">INTEGER</text></g>
+  <g transform="translate(0 126)"><path d="M0 0H310" stroke="#e1e8e3"/><text x="40" y="19" class="field">started_at</text><text x="300" y="19" class="type">INTEGER</text></g>
+  <g transform="translate(0 154)"><path d="M0 0H310" stroke="#e1e8e3"/><text x="40" y="19" class="field">completed_date</text><text x="300" y="19" class="type">TEXT?</text></g>
+  <g transform="translate(0 182)"><path d="M0 0H310" stroke="#e1e8e3"/><text x="40" y="19" class="field">saved_at</text><text x="300" y="19" class="type">INTEGER?</text></g>
+  <g transform="translate(0 210)"><path d="M0 0H310" stroke="#e1e8e3"/><text x="40" y="19" class="field">completed_at</text><text x="300" y="19" class="type">INTEGER?</text></g>
+</g>
+<g transform="translate(768 350)" data-entity="layouts">
+  <rect width="310" height="214" fill="white" stroke="#91a89b"/>
+  <rect width="310" height="42" fill="#40574e"/>
+  <text class="entity" x="11" y="27">layouts</text><text class="jp" x="300" y="27">生成済みの配置</text>
+  <g transform="translate(0 42)"><path d="M0 0H310" stroke="#e1e8e3"/><text class="key" x="8" y="19">PK</text><text x="40" y="19" class="field">id</text><text x="300" y="19" class="type">INTEGER</text></g>
+  <g transform="translate(0 70)"><path d="M0 0H310" stroke="#e1e8e3"/><text class="key" x="8" y="19">FK</text><text x="40" y="19" class="field">theme_id</text><text x="300" y="19" class="type">INTEGER</text></g>
+  <g transform="translate(0 98)"><path d="M0 0H310" stroke="#e1e8e3"/><text x="40" y="19" class="field">theme_version</text><text x="300" y="19" class="type">INTEGER</text></g>
+  <g transform="translate(0 126)"><path d="M0 0H310" stroke="#e1e8e3"/><text x="40" y="19" class="field">layout_seed</text><text x="300" y="19" class="type">INTEGER</text></g>
+  <g transform="translate(0 154)"><path d="M0 0H310" stroke="#e1e8e3"/><text x="40" y="19" class="field">first_assigned_at</text><text x="300" y="19" class="type">INTEGER?</text></g>
+  <g transform="translate(0 182)"><path d="M0 0H310" stroke="#e1e8e3"/><text x="40" y="19" class="field">created_at</text><text x="300" y="19" class="type">INTEGER</text></g>
+</g>
+<g transform="translate(768 8)" data-entity="themes">
+  <rect width="310" height="158" fill="white" stroke="#91a89b"/>
+  <rect width="310" height="42" fill="#40574e"/>
+  <text class="entity" x="11" y="27">themes</text><text class="jp" x="300" y="27">テーマ</text>
+  <g transform="translate(0 42)"><path d="M0 0H310" stroke="#e1e8e3"/><text class="key" x="8" y="19">PK</text><text x="40" y="19" class="field">id</text><text x="300" y="19" class="type">INTEGER</text></g>
+  <g transform="translate(0 70)"><path d="M0 0H310" stroke="#e1e8e3"/><text x="40" y="19" class="field">name</text><text x="300" y="19" class="type">TEXT</text></g>
+  <g transform="translate(0 98)"><path d="M0 0H310" stroke="#e1e8e3"/><text x="40" y="19" class="field">theme_version</text><text x="300" y="19" class="type">INTEGER</text></g>
+  <g transform="translate(0 126)"><path d="M0 0H310" stroke="#e1e8e3"/><text x="40" y="19" class="field">created_at</text><text x="300" y="19" class="type">INTEGER</text></g>
+</g>
+</svg>
+</div>
+<p class="legend">線の両端は多重度を表す。二重線は必ず1件、丸と縦線は0〜1件、丸と三つ又の組み合わせは0件以上。庭への貢献は最大7件。型の末尾の「?」は NULL 可。</p>
+<p>PK は主キー、FK は外部キー、UK は単一カラムの一意キー。複数カラムや条件付きの制約は各表に併記する。日付・日時の表現は<a href="#format">共通のデータ形式</a>に従う。</p>
+<p>各テーブルの主キーはサーバーが採番する<a href="../adr/0022-integer-identifiers.md">連番整数の id</a>。IDは識別に使い、操作権限は認証済みの利用者に基づいて確認する。</p>
+<p>以下は初版の設計上の定義。ハッシュと反映状態を TEXT、真偽値を INTEGER の 0 と 1、テーマの版と配置シードを INTEGER として表す。NULL 可の日時は、該当する操作がまだ行われていない場合などに値を持たない。</p>
+<p>庭の内訳は達成記録から集計し、庭側への転記を省く。<a href="garden-contribution-comparison.md">JSONで保存する案との比較</a></p>
+<section id="users" class="definition">
+<h3>1-1. 利用者（users）</h3>
+<p>有効な認証情報は利用者ごとに一組。トークンと有効な移行コードはそれぞれ一人に対応する。</p>
+<div class="table-wrap" tabindex="0" aria-label="users のカラム定義">
+<table aria-label="利用者（users）">
+<thead><tr><th scope="col">カラム名</th><th scope="col">型</th><th scope="col">NULL</th><th scope="col">キー・参照先</th><th scope="col">意味・制約</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>id</code></th><td>INTEGER</td><td>不可</td><td>PK</td><td>利用者ID。端末移行後も同じ値を使う。</td></tr>
+<tr><th scope="row"><code>token_hash</code></th><td>TEXT</td><td>不可</td><td>UK</td><td>有効な認証トークンのハッシュ。利用者ごとに一つ。移行完了時に更新する。</td></tr>
+<tr><th scope="row"><code>transfer_code_hash</code></th><td>TEXT</td><td>可</td><td>UK</td><td>使い切りコードのハッシュ。発行中のコードを一意に識別し、失効・消費時に消去する。</td></tr>
+<tr><th scope="row"><code>transfer_expires_at</code></th><td>INTEGER</td><td>可</td><td>—</td><td>引き継ぎコードの有効期限。コードがないときは NULL。</td></tr>
+<tr><th scope="row"><code>created_at</code></th><td>INTEGER</td><td>不可</td><td>—</td><td>匿名利用者を作成した日時。認証情報の更新や端末移行では変更しない。</td></tr>
+</tbody>
+</table></div>
+<p>移行コードのハッシュと有効期限は対で設定・解除する。使用済み、期限切れのコードは受け付けない。</p>
+</section>
+<section id="habits" class="definition">
+<h3>1-2. 習慣（habits）</h3>
+<p>同じ利用者の登録中の習慣名は一意。非表示も含み、削除済みは除く。空白だけの名前は不可。</p>
+<div class="table-wrap" tabindex="0" aria-label="habits のカラム定義">
+<table aria-label="習慣（habits）">
+<thead><tr><th scope="col">カラム名</th><th scope="col">型</th><th scope="col">NULL</th><th scope="col">キー・参照先</th><th scope="col">意味・制約</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>id</code></th><td>INTEGER</td><td>不可</td><td>PK</td><td>習慣ID。改名しても維持し、削除後の再登録では新たに採番する。</td></tr>
+<tr><th scope="row"><code>user_id</code></th><td>INTEGER</td><td>不可</td><td>FK → <a href="#users"><code>users.id</code></a></td><td>習慣を登録した利用者。</td></tr>
+<tr><th scope="row"><code>name</code></th><td>TEXT</td><td>不可</td><td>—</td><td>現在の習慣名。空白だけの名前は登録できない。</td></tr>
+<tr><th scope="row"><code>visible</code></th><td>INTEGER</td><td>不可</td><td>—</td><td>ホームの表示設定。1 は表示、0 は非表示。習慣一覧と履歴には影響しない。</td></tr>
+<tr><th scope="row"><code>deleted_at</code></th><td>INTEGER</td><td>可</td><td>—</td><td>論理削除した日時。NULL は登録中。削除後も達成記録を保持する。</td></tr>
+<tr><th scope="row"><code>created_at</code></th><td>INTEGER</td><td>不可</td><td>—</td><td>習慣を登録した日時。削除後に再登録した場合は新しい習慣の登録日時。</td></tr>
+</tbody>
+</table></div>
+<p><code>deleted_at IS NULL</code> の行だけに <code>UNIQUE(user_id, name)</code> を適用する。達成記録からの参照用に <code>UNIQUE(user_id, id)</code> も設ける。</p>
+</section>
+<section id="achievements" class="definition">
+<h3>1-3. 達成記録（achievements）</h3>
+<p>習慣IDと達成日の組で一意。習慣・庭はそれぞれ利用者IDと対象IDの組で参照し、別の利用者の記録と結び付けない。</p>
+<div class="table-wrap" tabindex="0" aria-label="achievements のカラム定義">
+<table aria-label="達成記録（achievements）">
+<thead><tr><th scope="col">カラム名</th><th scope="col">型</th><th scope="col">NULL</th><th scope="col">キー・参照先</th><th scope="col">意味・制約</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>id</code></th><td>INTEGER</td><td>不可</td><td>PK</td><td>達成ID。同日の取り消しと再チェックには同じ行を使う。</td></tr>
+<tr><th scope="row"><code>user_id</code></th><td>INTEGER</td><td>不可</td><td>FK → <a href="#users"><code>users.id</code></a></td><td>達成を記録した利用者。習慣と貢献先の庭の所有者に一致する。</td></tr>
+<tr><th scope="row"><code>habit_id</code></th><td>INTEGER</td><td>不可</td><td>FK → <a href="#habits"><code>habits.id</code></a></td><td>達成した習慣。削除後も元の習慣を参照する。</td></tr>
+<tr><th scope="row"><code>achievement_date</code></th><td>TEXT</td><td>不可</td><td>—</td><td><a href="../adr/0012-local-achievement-date.md">達成日</a>。記録時の端末のタイムゾーンで決めた年月日。移動後も固定する。</td></tr>
+<tr><th scope="row"><code>checked</code></th><td>INTEGER</td><td>不可</td><td>—</td><td>当日のチェック状態。1 は達成、0 は取り消し。カレンダーには1だけを表示する。</td></tr>
+<tr><th scope="row"><code>created_at</code></th><td>INTEGER</td><td>不可</td><td>—</td><td>その習慣・達成日の最初のチェックで行を作成した日時。取り消し、再チェック、引き継ぎでは変更しない。</td></tr>
+<tr><th scope="row"><code>habit_name</code></th><td>TEXT</td><td>不可</td><td>—</td><td>達成を記録したときの習慣名。改名後も過去の庭の内訳と引き継ぎに使う。</td></tr>
+<tr><th scope="row"><code>garden_reflection_status</code></th><td>TEXT</td><td>不可</td><td>—</td><td>庭への反映状態。未反映、貢献済み、引き継ぎ待ち、引き継ぎ対象外の4通り。</td></tr>
+<tr><th scope="row"><code>garden_id</code></th><td>INTEGER</td><td>可</td><td>FK → <a href="#gardens"><code>gardens.id</code></a></td><td>貢献先の庭。貢献済みのときだけ必須。保存後はチェックを外しても保持する。</td></tr>
+</tbody>
+</table></div>
+<ul><li><code>UNIQUE(habit_id, achievement_date)</code> で同じ日の同じ習慣を一つにまとめる。</li>
+<li>複合外部キー <code>(user_id, habit_id)</code> は <code>habits(user_id, id)</code> を参照する。</li>
+<li>複合外部キー <code>(user_id, garden_id)</code> は <code>gardens(user_id, id)</code> を参照する。<a href="#record">反映状態と庭IDの組み合わせ</a>を検査する。</li></ul>
+</section>
+<section id="gardens" class="definition">
+<h3>1-4. 庭（gardens）</h3>
+<p>保存日時が空の庭は利用者ごとに最大1件。完成後の未保存も含む。同じ配置を再び使っても庭IDは別になる。</p>
+<div class="table-wrap" tabindex="0" aria-label="gardens のカラム定義">
+<table aria-label="庭（gardens）">
+<thead><tr><th scope="col">カラム名</th><th scope="col">型</th><th scope="col">NULL</th><th scope="col">キー・参照先</th><th scope="col">意味・制約</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>id</code></th><td>INTEGER</td><td>不可</td><td>PK</td><td>庭ID。同じ配置でも開始ごとに新しい値を採番する。</td></tr>
+<tr><th scope="row"><code>user_id</code></th><td>INTEGER</td><td>不可</td><td>FK → <a href="#users"><code>users.id</code></a></td><td>庭を育てる利用者。</td></tr>
+<tr><th scope="row"><code>layout_id</code></th><td>INTEGER</td><td>不可</td><td>FK → <a href="#layouts"><code>layouts.id</code></a></td><td>開始時に割り当てた配置。保存後も同じ8枚の画像を参照する。</td></tr>
+<tr><th scope="row"><code>started_at</code></th><td>INTEGER</td><td>不可</td><td>—</td><td>庭を開始した日時。</td></tr>
+<tr><th scope="row"><code>completed_date</code></th><td>TEXT</td><td>可</td><td>—</td><td>7ステップに達した現地の年月日。未完成の間は NULL。保存前に6に戻れば解除する。</td></tr>
+<tr><th scope="row"><code>saved_at</code></th><td>INTEGER</td><td>可</td><td>—</td><td>庭を保存した日時。NULL は未保存。完成した庭だけに設定できる。</td></tr>
+<tr><th scope="row"><code>completed_at</code></th><td>INTEGER</td><td>可</td><td>—</td><td>7ステップに達した時刻（UTC）。完成日と同時に設定・解除し、保存時に固定する。</td></tr>
+</tbody>
+</table></div>
+<p><code>saved_at IS NULL</code> の行だけに <code>UNIQUE(user_id)</code> を適用する。達成記録からの参照用に <code>UNIQUE(user_id, id)</code> も設ける。<a href="#save">成長ステップと内訳</a>はこの庭に貢献した達成記録から集計する。</p>
+</section>
+<section id="layouts" class="definition">
+<h3>1-5. 生成済みの配置（layouts）</h3>
+<p>テーマID・テーマのバージョン・配置シードの組で一意。画像の保存先に使う配置IDは削除後も再利用しない。</p>
+<div class="table-wrap" tabindex="0" aria-label="layouts のカラム定義">
+<table aria-label="生成済みの配置（layouts）">
+<thead><tr><th scope="col">カラム名</th><th scope="col">型</th><th scope="col">NULL</th><th scope="col">キー・参照先</th><th scope="col">意味・制約</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>id</code></th><td>INTEGER</td><td>不可</td><td>PK</td><td>配置ID。画像の保存先に使うため、削除後も再利用しない。</td></tr>
+<tr><th scope="row"><code>theme_id</code></th><td>INTEGER</td><td>不可</td><td>FK → <a href="#themes"><code>themes.id</code></a></td><td>この配置を用意したテーマ。</td></tr>
+<tr><th scope="row"><code>theme_version</code></th><td>INTEGER</td><td>不可</td><td>—</td><td>生成時のテーマの版。公開版が切り替わっても維持する。</td></tr>
+<tr><th scope="row"><code>layout_seed</code></th><td>INTEGER</td><td>不可</td><td>—</td><td>植栽の種類や位置を決める配置シード。同じテーマ・版での重複を禁止する。</td></tr>
+<tr><th scope="row"><code>first_assigned_at</code></th><td>INTEGER</td><td>可</td><td>—</td><td>全利用者を通じた初回割り当て日時。NULL は未割り当て。再配布時も元の日時を保持する。</td></tr>
+<tr><th scope="row"><code>created_at</code></th><td>INTEGER</td><td>不可</td><td>—</td><td>配置の生成日時。</td></tr>
+</tbody>
+</table></div>
+<p><code>UNIQUE(theme_id, theme_version, layout_seed)</code> を設ける。同じシードを別の版で使うときは新たに採番し、<a href="#images">庭画像の参照先</a>を分ける。</p>
+</section>
+<section id="themes" class="definition">
+<h3>1-6. テーマ（themes）</h3>
+<p>テーマIDごとに公開中の版を一つ指定する。</p>
+<div class="table-wrap" tabindex="0" aria-label="themes のカラム定義">
+<table aria-label="テーマ（themes）">
+<thead><tr><th scope="col">カラム名</th><th scope="col">型</th><th scope="col">NULL</th><th scope="col">キー・参照先</th><th scope="col">意味・制約</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>id</code></th><td>INTEGER</td><td>不可</td><td>PK</td><td>テーマID。版を更新しても維持する。</td></tr>
+<tr><th scope="row"><code>name</code></th><td>TEXT</td><td>不可</td><td>—</td><td>テーマ選択や庭の表示に使う名前。</td></tr>
+<tr><th scope="row"><code>theme_version</code></th><td>INTEGER</td><td>不可</td><td>—</td><td>公開中の版。新しい庭の候補を同じテーマID・同じ版の配置に限定する。</td></tr>
+<tr><th scope="row"><code>created_at</code></th><td>INTEGER</td><td>不可</td><td>—</td><td>テーマを登録した日時。版を切り替えても維持する。</td></tr>
+</tbody>
+</table></div>
+<p>新しい庭の割り当てでは <code>layouts.theme_id = themes.id</code> と <code>layouts.theme_version = themes.theme_version</code> を両方満たす配置だけを使う。既存の庭は開始時の配置IDで参照する。</p>
+</section>
+</section>
+
+<section id="record"><h2>2. チェックと庭への貢献</h2>
+<p>カレンダーは <code>checked</code> が真の達成日を表示する。庭は <code>garden_id</code> が一致する行を数える。この二つを分けると、保存後にチェックを外しても庭の姿と内訳を維持できる。</p>
+<div class="table-wrap" tabindex="0" aria-label="反映状態と取り消し"><table>
+<thead><tr><th>反映状態</th><th>庭ID</th><th>当日取り消したとき</th><th>再チェックしたとき</th></tr></thead><tbody>
+<tr><th scope="row">未反映</th><td>NULL</td><td>すでに取り消した記録は変化なし</td><td>現在の庭の状態に従って判定</td></tr>
+<tr><th scope="row">貢献済み</th><td>必須</td><td>未保存なら庭IDを外し未反映に戻す。保存済みなら貢献を残す</td><td>貢献が残っていればチェックだけ戻す</td></tr>
+<tr><th scope="row">引き継ぎ待ち</th><td>NULL</td><td>未反映に戻す</td><td>現在の庭の状態に従って判定</td></tr>
+<tr><th scope="row">引き継ぎ対象外</th><td>NULL</td><td>対象外のままチェックを外す</td><td>チェックだけ戻す</td></tr>
+</tbody></table></div>
+<p>反映状態が貢献済みのときだけ庭IDを持つことを CHECK 制約で保証する。初回も再チェックも当日の同じ行を使い、チェック済みの連打では増やさない。通常の達成は育成中なら1件貢献し、完成後から次の庭の開始までは引き継ぎ待ちにする。達成と庭の変更を一緒に確定し、8件目の貢献を防ぐ。</p>
+<p>次の庭に引き継ぐ場合、待ち件数と7の小さい方が開始ステップ数になる。内訳と取り消しのために、対象の達成を<a href="../adr/0024-carryover-selection.md">達成IDの昇順で最大7件</a>選び、庭IDを設定する。残りは待ちのままにする。0ステップから始める場合、その時点で待っている全件を対象外にする。いずれもカレンダーの印を保つ。<a href="../adr/0013-daily-achievement-record.md">日ごとに一つの記録を使う理由</a>・<a href="../adr/0017-garden-id-on-achievements.md">庭IDを持つ理由</a></p></section>
+
+<section id="save"><h2>3. 庭の完成・保存と履歴</h2>
+<p>庭を開始した時点で1行を作る。貢献が0〜6件なら育成中、7件で現地の完成日とUTCの完成日時を同時に記録する。引き継ぎだけで7件に達した庭は開始時に完成し、<code>completed_at = started_at</code> となる。保存前に7件から6件へ戻ると両方を NULL にし、再び7件に達した時点で両方を設定する。</p>
+<p>保存できるのは7件の庭だけ。同じ行に保存日時を設定し、配置ID、完成日、完成日時、7件の貢献と各貢献の習慣ID・記録時の習慣名を固定する。過去の庭は保存済みの行を新しい順に表示する。次の庭を始めるまでは保存した庭をホームにも残す。</p>
+<article><h3>「読書」を改名し、庭を保存した後で取り消す</h3>
+<p>「読書」で2回、改名後の「寝る前の読書」で1回、「散歩」で4回育てる。カレンダーでは改名前後の読書は一つの習慣。庭の内訳は習慣IDと記録時の名前でまとめるため、3項目になる。</p>
+<p>保存後に当日の「散歩」を取り消すと、カレンダーから当日の印が消える。庭には散歩4回が残り、再チェックでも次の庭は育たない。読書を削除して同名で登録し直しても、新しい習慣IDには過去の達成を移さない。</p></article>
+<p>ホームで非表示にした習慣は一覧とカレンダーに残す。<a href="../adr/0011-habit-retention.md">論理削除</a>した習慣はどちらからも外し、既存の貢献と引き継ぎ待ちの達成に記録時の名前を残す。<a href="../adr/0014-garden-progress-and-history.md">庭の保存と集計</a></p></section>
+
+<section id="images"><h2>4. テーマの版と庭画像</h2>
+<p>運営者はテーマと配置シードを指定し、開始から完成までの8枚を生成する。成長シードは生成側で固定し、乱数列から個体ごとに異なる値を使う。テーマのバージョンで生成ロジックと画像素材の組み合わせを識別する。</p>
+<p>例えば配置IDが42で貢献が3件なら、表示する画像は <code>gardens/42/3.webp</code>。保存後は <code>gardens/42/7.webp</code> を使う。配置IDとステップから保存先が決まるため、画像別のテーブルは不要。</p>
+<ol><li>8枚が揃った配置を用意し、テーマの公開版を切り替える。新規割り当てはテーマIDと公開版が一致する配置に限る。</li>
+<li>全利用者を通じて未割り当て、本人に未割り当て、公開版の全配置の順に探し、最初に候補がある範囲からランダムに選ぶ。庭の作成と初回割り当て日時の設定を一緒に確定する。</li>
+<li>公開を終えた旧版で初回割り当て日時が空の配置とその画像を削除する。割り当て済みの画像は上書きせず、既存の庭は旧版でも元の配置IDから表示する。</li></ol>
+<p><a href="../adr/0018-layout-images-and-generation-version.md">生成条件</a>・<a href="../adr/0020-latest-theme-version.md">公開版の切り替え</a>・<a href="garden-allocation-research.md">割り当て時間の計測</a></p></section>
+
+<section id="transfer"><h2>5. 端末移行とデータ削除</h2>
+<p>初版の移行は iPhone 間に対応する。サーバーは匿名認証のトークンで利用者を特定する。端末IDは持たない。</p>
+<ol><li>旧端末で使い切りコードを発行し、新端末で入力する。</li>
+<li>新端末に利用データがある場合は移行を止め、コードを消費しない。既存データの統合や自動削除は行わない。</li>
+<li>移行完了時に旧トークンとコードを無効にし、新端末の認証情報に切り替える。同じ利用者IDを使い続ける。</li></ol>
+<p>習慣と表示設定、削除済みの履歴、チェック状態、引き継ぎ待ちや対象外の判断、未保存・保存済みの庭をサーバーに保持する。新端末は画面に必要な情報と画像を取得し直す。旧端末のキャッシュのコピーは不要。</p>
+<p>設定画面から全データ削除を選ぶと、利用者、習慣、達成記録、庭、認証・移行情報と端末上の表示用データを削除する。複数人で使う配置と画像は残す。<a href="../adr/0021-transfer-by-credential-rotation.md">移行時に統合しない理由</a>・<a href="../adr/0016-delete-user-data.md">全データ削除の範囲</a></p></section>
+
+<section id="format"><h2>6. 両OS共通のデータ形式</h2>
+<p>iOS と Android は初版から共通の JSON を使う。日付は記録した時点の端末のタイムゾーンで決める。端末移行や旅行でタイムゾーンが変わっても、過去の達成日と完成日はそのまま表示する。</p>
+<div class="table-wrap" tabindex="0" aria-label="DBとJSONの形式"><table>
+<thead><tr><th>項目</th><th>DB</th><th>JSON の例</th></tr></thead><tbody>
+<tr><th scope="row">達成日・完成日</th><td>TEXT、年月日</td><td><code>"2026-12-20"</code></td></tr>
+<tr><th scope="row">記録・保存などの日時</th><td>INTEGER、Unixミリ秒<br><code>1797768000000</code></td><td><code>"2026-12-20T12:00:00.000Z"</code></td></tr>
+</tbody></table></div>
+<p>API のメジャーバージョンを v1 から始める。任意項目の追加や DB 内部の変更では維持し、既存項目の削除、型・意味の変更、必須項目の追加では版を上げる。テーマの版を更新しても API の版は変わらない。<a href="../adr/0023-common-data-format.md">互換性の方針</a></p></section>
+</main><footer>PocketGarden · 設計資料　<a href="domain-model.html">ドメインモデル</a>　<a href="data-flow.html">データフロー設計</a></footer>
+</body></html>

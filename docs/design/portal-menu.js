@@ -13,6 +13,7 @@
       <a href="architecture.html">全体構成</a>
       <a href="domain-model.html">ドメインモデル</a>
       <a href="data-flow.html">データフロー設計</a>
+      <a href="data-model.html">データ設計</a>
     </nav>
     <button class="menu-button" popovertarget="mobile-menu" aria-label="メニューを開く">☰</button>`;
 
